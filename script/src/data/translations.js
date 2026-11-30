@@ -1,6 +1,7 @@
 /**
  * Localized dictionary for Portuguese (pt-BR), English (en), and Spanish (es).
- * Preserves authentic portfolio biography, projects, experiences, and testimonials.
+ * Preserves authentic portfolio biography, technical stack categories, projects,
+ * career timeline, academic credentials, testimonials, and contact messaging.
  */
 
 export const SUPPORTED_LOCALES = ['pt-BR', 'en', 'es'];
@@ -14,9 +15,9 @@ export const LOCALE_OPTIONS = [
 export const translations = {
   'pt-BR': {
     meta: {
-      title: 'Pedro Fonseca — Desenvolvedor & Adm Banco de Dados',
+      title: 'Pedro Fonseca — Desenvolvedor Back-end & DBA / DBRE Cloud',
       description:
-        'Portfólio de Pedro Fonseca: arquitetura de dados de alta disponibilidade, administração de bancos de dados em nuvem (GCP & OCI) e desenvolvimento backend escalável.',
+        'Portfólio de Pedro Fonseca: desenvolvimento back-end escalável em C#/.NET, Python e Node.js, arquitetura de dados multicloud (GCP, OCI & AWS), DevOps e engenharia AI-First.',
     },
     nav: {
       links: {
@@ -39,25 +40,25 @@ export const translations = {
       availability: 'Disponível para projetos & consultoria',
       prefix: 'Eu sou',
       name: 'Pedro Fonseca',
-      roles: ['Desenvolvedor', 'Adm Banco de dados'],
+      roles: ['Desenvolvedor Back-end', 'DBA / DBRE Multicloud', 'DevOps & AI-First'],
       subtitle:
-        'Arquitetura de dados de alta disponibilidade e desenvolvimento backend escalável em ambientes Cloud.',
+        'Arquitetura de microsserviços e APIs escaláveis em C#/.NET, Python e Node.js, unindo alta disponibilidade em bancos de dados multicloud (GCP, OCI & AWS) e engenharia AI-First.',
       ctaProjects: 'Ver Projetos',
       ctaContact: 'Entrar em contato',
       portraitAlt: 'Retrato de Pedro Fonseca em sua estação de trabalho',
-      badgeLabel: 'CLOUD INFRA',
-      badgeValue: '15+ Instâncias GCP & OCI',
+      badgeLabel: 'BACKEND & MULTICLOUD',
+      badgeValue: 'C# • Python • K8s • GCP & OCI',
     },
     about: {
       indexLabel: '01 // Sobre mim',
-      location: 'Brasília, DF',
+      location: 'Mogi das Cruzes, SP',
       eyebrow: 'Trajetória & Foco',
       title: 'Sobre mim',
       photoAlt: 'Retrato ao ar livre de Pedro Fonseca',
       paragraphs: [
-        'Sou um profissional brasileiro da área de tecnologia, com experiência em administração de Banco de Dados e infraestrutura em nuvem. Minha trajetória começou aos 18 anos, atuando na operação interna de tecnologia e na administração de SGBD (banco de dados) em modelos IaaS e SaaS. Já fui responsável por automações internas e gerenciamento de mais de 15 instâncias distribuídas em mais de 4 SGBDs em Cloud da Google Cloud (GCP) e Oracle Cloud (OCI).',
-        'Atualmente, estou aprimorando minhas habilidades em Java, Python e JavaScript, com o objetivo de integrar backend e infraestrutura de forma estratégica. Além disso, tenho planos de ingressar em uma pós-graduação e MBA, fortalecendo minha base acadêmica e visão de negócios.',
-        'Movido por desafios e pelo aprendizado contínuo, busco oportunidades para aplicar e aprimorar meus conhecimentos.',
+        'Atuando na área de tecnologia desde 2021 e formado em Análise e Desenvolvimento de Sistemas pela Universidade Cruzeiro do Sul (06/2026), hoje trabalho como Desenvolvedor Back-end na Dotz, projetando e sustentando microsserviços, workers, serviços Core e arquiteturas serverless (Cloud Functions) em C# (.NET) e Python sobre Kubernetes em modelo DevOps.',
+        'Construí uma base sólida como Administrador de Banco de Dados (DBA / DBRE) em ambientes multi-SGBD (SQL Server, PostgreSQL, MySQL, OracleDB, MongoDB, ClickHouse e Redis) e multicloud (Google Cloud, Oracle Cloud e AWS) — liderando migrações zero-downtime (AWS RDS para GCP Cloud SQL), Infraestrutura como Código com Terraform e liderança técnica full-stack em integrações com ERP Sankhya.',
+        'Direto e pragmático na resolução de incidentes em produção, aplico engenharia AI-First (Claude, Gemini, orquestração multiagente e MCP) combinada a testes automatizados, revisão de código e observabilidade com Grafana e Prometheus para entregar sistemas confiáveis e escaláveis.',
       ],
       socialHeading: 'Redes sociais',
     },
@@ -65,65 +66,177 @@ export const translations = {
       indexLabel: '02 // Stack Técnica',
       title: 'Tecnologias',
       description:
-        'Ferramentas, linguagens e bancos de dados utilizados no dia a dia para construir sistemas resilientes.',
+        'Linguagens, bancos de dados, plataformas multicloud e práticas de observabilidade e engenharia AI-First aplicadas em produção.',
+      groups: {
+        'backend-frontend': 'Backend & Frontend',
+        databases: 'Dados & Cache',
+        'cloud-devops': 'Cloud & DevOps',
+        'architecture-ai': 'Arquitetura, Observabilidade & AI-First',
+      },
       categories: {
-        javascript: 'Frontend & Runtime',
-        python: 'Automação & Backend',
-        java: 'Sistemas Corporativos',
-        react: 'Interfaces Modernas',
-        nextjs: 'Fullstack SSR',
-        'sql-server': 'SGBD Corporativo',
-        postgresql: 'Open Source RDBMS',
-        mysql: 'Alta Performance',
+        'csharp-dotnet': 'Microsserviços & Core APIs',
+        python: 'FastAPI, Alembic & Automação',
+        nodejs: 'Express & Integrações ERP',
+        javascript: 'Fullstack & ESM',
+        'react-nextjs': 'Interfaces Modernas & SSR',
+        'tailwind-mui': 'Design Systems & UI',
+        'sql-server': 'SGBD Corporativo & T-SQL',
+        postgresql: 'Primário/Réplica & RDBMS',
+        mysql: 'Alta Performance & Cloud SQL',
+        oracledb: 'OCI DB System & SQL',
+        redis: 'Cache & Rate Limiting',
+        'clickhouse-nosql': 'Analytics, BigQuery & NoSQL',
+        gcp: 'Cloud SQL, Functions & Run',
+        oci: 'DB System, Redes & VMs',
+        aws: 'RDS, Migrações & Deploy',
+        docker: 'Containers & Compose',
+        kubernetes: 'Orquestração em Escala',
+        'terraform-cicd': 'IaC, Terragrunt & Jenkins',
+        kong: 'JWT, CORS & Roteamento',
+        observability: 'Métricas & Dashboards',
+        linux: 'Debian, Ubuntu & Rocky',
+        'ai-first': 'Claude, Gemini & Agentes',
       },
     },
     projects: {
       indexLabel: '03 // Portfólio',
       title: 'Projetos',
       description:
-        'Soluções desenvolvidas com foco em clareza arquitetural, usabilidade e código limpo.',
+        'Sistemas distribuídos, produtos em produção e frameworks AI-First desenhados com foco em clareza arquitetural, escala e confiabilidade.',
       statusLabels: {
+        active: 'Ativo',
+        production: 'Em Produção',
         inProgress: 'Em Construção',
-        completed: 'Finalizado',
       },
       codeButton: 'Código',
+      privateCodeLabel: 'Código Privado',
       demoButton: 'Demo',
+      liveSiteButton: 'Site Oficial',
       detailsButton: 'Detalhes',
       modalTechTitle: 'Tecnologias utilizadas',
       closeModalLabel: 'Fechar detalhes do projeto',
       items: {
         'easy-fin': {
-          name: 'Controle de orçamento',
-          summary: 'Serviço de controle de orçamento pessoal.',
+          name: 'Easy Fin',
+          summary:
+            'Plataforma full-stack de finanças pessoais em .NET 10, React 19, Kong API Gateway, PostgreSQL e ClickHouse.',
           description:
-            'Plataforma web PaaS voltada para registro de metas, demonstrativo da evolução ao longo do período e controle de gastos mensais por categorias como Mercado, Jogos e Cuidados pessoais para identificar padrões de consumo.',
+            'Plataforma full-stack de gestão financeira pessoal construída com microsserviços .NET 10 (APIs Auth e Core com EF Core, Dapper, FluentValidation, JWT e Google SSO), 26 migrações versionadas em Python/Alembic e frontend React 19 + Vite + MUI 5. Conta com Kong API Gateway com rate limiting distribuído em Redis, PostgreSQL Primário/Réplica, cluster analítico ClickHouse, Docker Compose e CI com testes xUnit e WireMock.',
         },
-        portfolio: {
-          name: 'Portfolio',
-          summary: 'Portfolio pessoal.',
+        'selo-facil': {
+          name: 'Selo Fácil',
+          summary:
+            'Plataforma corporativa e app mobile (Android/iOS) integrados em tempo real ao ERP Sankhya para descentralização comercial.',
           description:
-            'Portfólio pessoal desenvolvido em JavaScript com React, Next.js e Tailwind CSS apresentando projetos, trajetória técnica e canal direto de contato.',
+            'Plataforma corporativa e aplicativo mobile (Android/iOS) desenvolvidos para a Navya com integração nativa em tempo real ao ERP Sankhya para descentralização comercial, gestão de selos/incentivos e reembolsos em PDV. Atuei na liderança técnica de microsserviços Node.js/Express, modelagem MySQL, pipelines CI/CD com Docker na AWS, observabilidade com Grafana e Prometheus e landing page AI-First via Google Gemini.',
         },
-        'golden-equation': {
-          name: 'Golden Equation',
-          summary: 'Projeto para calcular Bhaskara.',
+        'nievo-ai': {
+          name: 'Nievo-AI',
+          summary:
+            'Framework open-source de engenharia AI-First consumido como Git Submodule com 5 agentes especialistas e 28 skills canônicas.',
           description:
-            'Projeto desenvolvido com Lovable focado em resolver equações quadráticas passo a passo utilizando a fórmula de Bhaskara.',
+            'Framework open-source de engenharia AI-First adotado como Git Submodule nos repositórios NIEVO. Define 5 agentes especialistas (nievo-orchestrator, dotnet-admin, javascript-front-admin, documentation-admin e git-admin), 28 skills canônicas, manifestos YAML anti-misrouting, integração com Docker MCP Gateway (GitHub, Postman, Terraform e Brave) + Google Stitch MCP e code reviews automatizados em PRs via Gemini.',
+        },
+        'nievo-sofia': {
+          name: 'Nievo-Sofia',
+          summary:
+            'Rede social open-source para leitores com microsserviço Auth em Python/FastAPI, SQLAlchemy 2.0, Alembic e PostgreSQL.',
+          description:
+            'Rede social colaborativa open-source para leitores e comunidades acompanharem progresso de leitura, publicarem resenhas e compartilharem avaliações em tempo real. Estruturada com microsserviço Auth em arquitetura limpa (Python, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic, PostgreSQL, bcrypt e pytest), documentação DBML/Mermaid em MkDocs Material e o Design System Midnight Nebula.',
         },
       },
     },
     experience: {
-      indexLabel: '04 // Carreira',
+      indexLabel: '04 // Carreira & Formação',
       title: 'Experiências',
+      description:
+        'Trajetória profissional unindo engenharia back-end, administração de bancos de dados multicloud e liderança técnica.',
       items: {
-        o2b: {
-          eyebrow: 'Tecnologia & Dados',
-          description: 'Administração de bancos de dados e infraestrutura Cloud.',
-        },
         dotz: {
-          eyebrow: 'Fidelidade & Ecossistema',
-          description: 'Operação de ambientes críticos de alta disponibilidade.',
+          companyName: 'Dotz',
+          eyebrow: 'Fidelidade & Ecossistema Digital',
+          period: 'Fev 2024 – Atual',
+          location: 'São Paulo, Brasil',
+          roles: [
+            {
+              title: 'Desenvolvedor Back-end',
+              period: 'Mar 2026 – Atual',
+              current: true,
+              highlights: [
+                'Desenvolvimento e sustentação de microsserviços, workers, serviços Core e arquiteturas serverless (Cloud Functions) em C# (.NET) e Python.',
+                'Gestão do ciclo de vida em modelo DevOps com Kubernetes, CI/CD, revisão de código, testes automatizados e investigação de incidentes complexos em produção.',
+                'Implementação de estratégias de desenvolvimento AI-First integrando Claude e Gemini ao fluxo de engenharia.',
+              ],
+            },
+            {
+              title: 'Administrador de Banco de Dados (DBA / DBRE)',
+              period: 'Fev 2024 – Mar 2026',
+              current: false,
+              highlights: [
+                'Administração e otimização multi-SGBD (SQL Server, PostgreSQL, MySQL, OracleDB, MongoDB e ClickHouse) em Docker, GCP Cloud SQL e Oracle Cloud DB System.',
+                'Execução de migrações críticas zero-downtime (AWS RDS para GCP Cloud SQL com replicação em tempo real via Striim) e ambiente SQL Server 2022 em Debian 12 para expurgo de tabelas massivas.',
+                'Infraestrutura como código (Terraform / Terragrunt) em OCI/GCP e automações com PowerShell, Procedures, Jobs e Triggers.',
+              ],
+            },
+          ],
         },
+        navya: {
+          companyName: 'Navya — Projeto Selo Fácil',
+          eyebrow: 'Tech Lead • Prestação de Serviço',
+          period: 'Set 2025 – Fev 2026',
+          location: 'São Paulo, Brasil',
+          roles: [
+            {
+              title: 'Engenheiro de Software Full Stack (Tech Lead)',
+              period: 'Prestação de serviço',
+              current: false,
+              highlights: [
+                'Liderança técnica e arquitetura de microsserviços Node.js/Express integrados em tempo real ao ERP Sankhya (app mobile Android/iOS).',
+                'Pipelines de CI/CD, builds Docker, modelagem e otimização MySQL e liderança de revisão de Pull Requests.',
+                'Monitoramento com Grafana e Prometheus (dashboards analíticos) e criação de site de captação com abordagem AI-First (Google Gemini).',
+              ],
+            },
+          ],
+        },
+        o2b: {
+          companyName: 'O2B',
+          eyebrow: 'Tecnologia & Dados',
+          period: 'Set 2021 – Fev 2024',
+          location: 'São Paulo, Brasil',
+          roles: [
+            {
+              title: 'Analista de Sistemas / Analista de Suporte',
+              period: 'Mai 2022 – Fev 2024',
+              current: false,
+              highlights: [
+                'Análise e administração SQL (Oracle, MySQL, BigQuery e SQL Server), manutenção de rotinas FTP/SFTP, VisualCron e gestão de PRBs.',
+                'Automações em Python (Selenium) para fechamento de faturamento/demandas e portal web centralizado (LinkTree) via requisições HTTP para consultas internas.',
+              ],
+            },
+            {
+              title: 'Estagiário de Tecnologia',
+              period: 'Set 2021 – Jun 2022',
+              current: false,
+              highlights: [
+                'Controle de Service Desk (FreshWorks Service), gerenciamento de acessos/desligamentos e suporte ao faturamento.',
+              ],
+            },
+          ],
+        },
+      },
+      credentials: {
+        indexLabel: 'Formação, Idiomas & Certificações',
+        educationHeading: 'Formação Acadêmica',
+        completedBadge: 'Concluído',
+        degree: 'Análise e Desenvolvimento de Sistemas (CST)',
+        institution: 'Universidade Cruzeiro do Sul',
+        period: 'Fev 2023 – Jun 2026',
+        languagesHeading: 'Idiomas',
+        languages: [
+          { name: 'Português', level: 'Nativo' },
+          { name: 'Inglês', level: 'Intermediário B1 — CCAA / EF SET' },
+        ],
+        certificationsHeading: 'Certificações',
       },
     },
     testimonials: {
@@ -147,7 +260,7 @@ export const translations = {
       indexLabel: '06 // Vamos conversar',
       title: 'Contato',
       subtitle:
-        'Tem um projeto, desafio de banco de dados ou oportunidade? Envie uma mensagem.',
+        'Tem um desafio de back-end, arquitetura de dados multicloud ou oportunidade de consultoria? Envie uma mensagem.',
       photoAlt: 'Retrato de Pedro Fonseca em evento da Google Cloud Platform',
       fields: {
         subjectLabel: 'Assunto',
@@ -174,15 +287,15 @@ export const translations = {
     },
     footer: {
       copyright: '©pedrovotf',
-      tagline: 'Obsidian Studio • Next.js & Cloud Data Engineering',
+      tagline: 'Obsidian Studio • Backend, Cloud & Data Engineering',
     },
   },
 
   en: {
     meta: {
-      title: 'Pedro Fonseca — Developer & Database Administrator',
+      title: 'Pedro Fonseca — Backend Developer & Cloud DBA / DBRE',
       description:
-        'Portfolio of Pedro Fonseca: high-availability data architecture, cloud database administration (GCP & OCI), and scalable backend engineering.',
+        'Portfolio of Pedro Fonseca: scalable backend engineering in C#/.NET, Python, and Node.js, multicloud database architecture (GCP, OCI & AWS), DevOps, and AI-First development.',
     },
     nav: {
       links: {
@@ -205,25 +318,25 @@ export const translations = {
       availability: 'Available for projects & consulting',
       prefix: "I'm",
       name: 'Pedro Fonseca',
-      roles: ['Developer', 'Database Administrator'],
+      roles: ['Backend Developer', 'Multicloud DBA / DBRE', 'DevOps & AI-First'],
       subtitle:
-        'High-availability data architecture and scalable backend engineering in Cloud environments.',
+        'Scalable microservices and API architecture in C#/.NET, Python, and Node.js, combining high-availability multicloud databases (GCP, OCI & AWS) with AI-First engineering.',
       ctaProjects: 'View Projects',
       ctaContact: 'Get in touch',
       portraitAlt: 'Portrait of Pedro Fonseca at his workstation',
-      badgeLabel: 'CLOUD INFRA',
-      badgeValue: '15+ GCP & OCI Instances',
+      badgeLabel: 'BACKEND & MULTICLOUD',
+      badgeValue: 'C# • Python • K8s • GCP & OCI',
     },
     about: {
       indexLabel: '01 // About Me',
-      location: 'Brasília, DF',
+      location: 'Mogi das Cruzes, SP',
       eyebrow: 'Background & Focus',
       title: 'About Me',
       photoAlt: 'Outdoor portrait of Pedro Fonseca',
       paragraphs: [
-        'I am a Brazilian technology professional with experience in Database Administration and cloud infrastructure. My journey began at the age of 18, working in internal technology operations and managing DBMS (database systems) in IaaS and SaaS models. I have been responsible for internal automations and the management of more than 15 instances distributed across more than 4 DBMS in the cloud, using Google Cloud (GCP) and Oracle Cloud (OCI).',
-        'Currently, I am improving my skills in Java, Python, and JavaScript, aiming to strategically integrate backend development and infrastructure. Additionally, I plan to pursue a postgraduate degree and an MBA to strengthen my academic foundation and business vision.',
-        'Driven by challenges and continuous learning, I seek opportunities to apply and enhance my knowledge.',
+        'Working in technology since 2021 and holding a degree in Systems Analysis and Development from Universidade Cruzeiro do Sul (06/2026), I currently serve as a Backend Developer at Dotz, designing and maintaining microservices, workers, Core services, and serverless Cloud Functions in C# (.NET) and Python running on Kubernetes under a DevOps model.',
+        'My work is grounded in deep experience as a Database Administrator (DBA / DBRE) across SQL Server, PostgreSQL, MySQL, OracleDB, MongoDB, ClickHouse, and Redis in multicloud environments (Google Cloud, Oracle Cloud, and AWS) — including zero-downtime migrations (AWS RDS to GCP Cloud SQL), Terraform Infrastructure as Code, and full-stack technical leadership on ERP Sankhya integrations.',
+        'Direct and pragmatic when resolving production incidents, I combine AI-First engineering (Claude, Gemini, multi-agent orchestration, and MCP) with automated testing, rigorous code reviews, and Grafana & Prometheus observability to ship reliable, scalable systems.',
       ],
       socialHeading: 'Social profiles',
     },
@@ -231,65 +344,177 @@ export const translations = {
       indexLabel: '02 // Tech Stack',
       title: 'Technologies',
       description:
-        'Tools, languages, and databases used every day to design resilient systems.',
+        'Languages, database engines, multicloud infrastructure, observability tools, and AI-First workflows used in production.',
+      groups: {
+        'backend-frontend': 'Backend & Frontend',
+        databases: 'Data & Caching',
+        'cloud-devops': 'Cloud & DevOps',
+        'architecture-ai': 'Architecture, Observability & AI-First',
+      },
       categories: {
-        javascript: 'Frontend & Runtime',
-        python: 'Automation & Backend',
-        java: 'Enterprise Systems',
-        react: 'Modern Interfaces',
-        nextjs: 'Fullstack SSR',
-        'sql-server': 'Enterprise RDBMS',
-        postgresql: 'Open Source RDBMS',
-        mysql: 'High Performance',
+        'csharp-dotnet': 'Microservices & Core APIs',
+        python: 'FastAPI, Alembic & Automation',
+        nodejs: 'Express & ERP Integrations',
+        javascript: 'Fullstack & ESM',
+        'react-nextjs': 'Modern UI & SSR',
+        'tailwind-mui': 'Design Systems & UI',
+        'sql-server': 'Enterprise RDBMS & T-SQL',
+        postgresql: 'Primary/Replica & RDBMS',
+        mysql: 'High Performance & Cloud SQL',
+        oracledb: 'OCI DB System & SQL',
+        redis: 'Caching & Rate Limiting',
+        'clickhouse-nosql': 'Analytics, BigQuery & NoSQL',
+        gcp: 'Cloud SQL, Functions & Run',
+        oci: 'DB System, Networking & VMs',
+        aws: 'RDS, Migrations & Deploy',
+        docker: 'Containers & Compose',
+        kubernetes: 'Scale Orchestration',
+        'terraform-cicd': 'IaC, Terragrunt & Jenkins',
+        kong: 'JWT, CORS & Routing',
+        observability: 'Metrics & Dashboards',
+        linux: 'Debian, Ubuntu & Rocky',
+        'ai-first': 'Claude, Gemini & Agents',
       },
     },
     projects: {
       indexLabel: '03 // Portfolio',
       title: 'Projects',
       description:
-        'Solutions engineered with a focus on architectural clarity, usability, and clean code.',
+        'Distributed platforms, production products, and AI-First frameworks engineered for architectural clarity, scale, and reliability.',
       statusLabels: {
+        active: 'Active',
+        production: 'In Production',
         inProgress: 'Under Construction',
-        completed: 'Completed',
       },
       codeButton: 'Code',
+      privateCodeLabel: 'Private Code',
       demoButton: 'Demo',
+      liveSiteButton: 'Live Site',
       detailsButton: 'Details',
       modalTechTitle: 'Technologies used',
       closeModalLabel: 'Close project details',
       items: {
         'easy-fin': {
-          name: 'Budget Control',
-          summary: 'Personal budget management service.',
+          name: 'Easy Fin',
+          summary:
+            'Full-stack personal finance platform powered by .NET 10, React 19, Kong API Gateway, PostgreSQL, and ClickHouse.',
           description:
-            'Web PaaS platform designed for goal tracking, progress monitoring over time, and categorizing monthly expenses such as groceries, games, and personal care to uncover spending patterns.',
+            'Full-stack personal finance platform featuring .NET 10 microservices (Auth and Core APIs with EF Core, Dapper, FluentValidation, JWT, and Google SSO), 26 versioned Python/Alembic migrations, and a React 19 + Vite + MUI 5 web app. Runs behind Kong API Gateway with Redis distributed rate limiting, PostgreSQL Primary/Replica, a ClickHouse analytics cluster, Docker Compose, and CI with xUnit and WireMock.',
         },
-        portfolio: {
-          name: 'Portfolio',
-          summary: 'Personal portfolio.',
+        'selo-facil': {
+          name: 'Selo Fácil',
+          summary:
+            'Corporate platform and mobile app (Android/iOS) natively integrated in real time with ERP Sankhya for commercial decentralization.',
           description:
-            'Personal portfolio built in JavaScript with React, Next.js, and Tailwind CSS showcasing projects, technical career, and direct contact.',
+            'Corporate platform and mobile app (Android/iOS) engineered for Navya with native real-time integration to ERP Sankhya for commercial decentralization, incentive stamp management, and POS reimbursements. Led the architecture of Node.js/Express microservices, MySQL modeling, Docker CI/CD pipelines on AWS, Grafana & Prometheus observability, and an AI-First acquisition site powered by Google Gemini.',
         },
-        'golden-equation': {
-          name: 'Golden Equation',
-          summary: "Project to calculate quadratic equations using Bhaskara's formula.",
+        'nievo-ai': {
+          name: 'Nievo-AI',
+          summary:
+            'Open-source AI-First engineering framework consumed as a Git Submodule with 5 specialist agents and 28 canonical skills.',
           description:
-            'Vibe coding project built with Lovable — a quadratic equation solver powered by Bhaskara’s formula.',
+            'Open-source AI-First engineering framework embedded as a Git Submodule across NIEVO repositories. Defines 5 specialist agents (nievo-orchestrator, dotnet-admin, javascript-front-admin, documentation-admin, and git-admin), 28 canonical skills, anti-misrouting YAML manifests, project-scoped Docker MCP Gateway (GitHub, Postman, Terraform, Brave) + Google Stitch MCP integration, and automated Gemini PR code reviews.',
+        },
+        'nievo-sofia': {
+          name: 'Nievo-Sofia',
+          summary:
+            'Open-source reading social network built around a clean-architecture Python/FastAPI Auth service, SQLAlchemy 2.0, and PostgreSQL.',
+          description:
+            'Collaborative open-source social network for readers and communities to track reading progress, publish reviews, and share ratings in real time. Built with a clean-architecture Auth microservice (Python, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic, PostgreSQL, bcrypt, and pytest), DBML/Mermaid documentation in MkDocs Material, and the Midnight Nebula Design System.',
         },
       },
     },
     experience: {
-      indexLabel: '04 // Career',
+      indexLabel: '04 // Career & Education',
       title: 'Work Experiences',
+      description:
+        'Career path uniting scalable backend engineering, multicloud database administration, and full-stack technical leadership.',
       items: {
-        o2b: {
-          eyebrow: 'Technology & Data',
-          description: 'Database administration and cloud infrastructure management.',
-        },
         dotz: {
-          eyebrow: 'Loyalty & Ecosystem',
-          description: 'Operation of mission-critical high-availability data environments.',
+          companyName: 'Dotz',
+          eyebrow: 'Loyalty & Digital Ecosystem',
+          period: 'Feb 2024 – Present',
+          location: 'São Paulo, Brazil',
+          roles: [
+            {
+              title: 'Backend Developer',
+              period: 'Mar 2026 – Present',
+              current: true,
+              highlights: [
+                'Development and maintenance of microservices, workers, Core services, and serverless architectures (Cloud Functions) in C# (.NET) and Python.',
+                'End-to-end DevOps lifecycle management with Kubernetes, CI/CD, code reviews, automated testing, and complex production incident investigation.',
+                'Adoption of AI-First software engineering strategies integrating Claude and Gemini into day-to-day workflows.',
+              ],
+            },
+            {
+              title: 'Database Administrator (DBA / DBRE)',
+              period: 'Feb 2024 – Mar 2026',
+              current: false,
+              highlights: [
+                'Multi-DBMS administration and tuning (SQL Server, PostgreSQL, MySQL, OracleDB, MongoDB, and ClickHouse) across Docker, GCP Cloud SQL, and Oracle Cloud DB System.',
+                'Execution of mission-critical zero-downtime migrations (AWS RDS to GCP Cloud SQL with real-time Striim replication) and a SQL Server 2022 environment on Debian 12 for massive table purging.',
+                'Infrastructure as Code (Terraform / Terragrunt) across OCI/GCP and operational automation with PowerShell, Stored Procedures, Jobs, and Triggers.',
+              ],
+            },
+          ],
         },
+        navya: {
+          companyName: 'Navya — Selo Fácil Project',
+          eyebrow: 'Tech Lead • Consulting Engagement',
+          period: 'Sep 2025 – Feb 2026',
+          location: 'São Paulo, Brazil',
+          roles: [
+            {
+              title: 'Full Stack Software Engineer (Tech Lead)',
+              period: 'Consulting engagement',
+              current: false,
+              highlights: [
+                'Technical leadership and architecture of Node.js/Express microservices integrated in real time with ERP Sankhya (Android/iOS mobile app).',
+                'CI/CD pipelines, Docker builds, MySQL schema modeling and tuning, and Pull Request review leadership.',
+                'Grafana and Prometheus observability dashboards and AI-First lead-generation landing page built with Google Gemini.',
+              ],
+            },
+          ],
+        },
+        o2b: {
+          companyName: 'O2B',
+          eyebrow: 'Technology & Data',
+          period: 'Sep 2021 – Feb 2024',
+          location: 'São Paulo, Brazil',
+          roles: [
+            {
+              title: 'Systems Analyst / Support Analyst',
+              period: 'May 2022 – Feb 2024',
+              current: false,
+              highlights: [
+                'SQL analysis and database administration (Oracle, MySQL, BigQuery, and SQL Server), FTP/SFTP routines, VisualCron scheduling, and PRB management.',
+                'Python (Selenium) automations for billing closure workflows and a centralized internal HTTP lookup web portal (LinkTree).',
+              ],
+            },
+            {
+              title: 'Technology Intern',
+              period: 'Sep 2021 – Jun 2022',
+              current: false,
+              highlights: [
+                'Service Desk operations (FreshWorks Service), user access provisioning/offboarding, and billing support.',
+              ],
+            },
+          ],
+        },
+      },
+      credentials: {
+        indexLabel: 'Education, Languages & Certifications',
+        educationHeading: 'Academic Education',
+        completedBadge: 'Completed',
+        degree: 'Systems Analysis and Development (Associate Degree / CST)',
+        institution: 'Universidade Cruzeiro do Sul',
+        period: 'Feb 2023 – Jun 2026',
+        languagesHeading: 'Languages',
+        languages: [
+          { name: 'Portuguese', level: 'Native' },
+          { name: 'English', level: 'Intermediate B1 — CCAA / EF SET' },
+        ],
+        certificationsHeading: 'Certifications',
       },
     },
     testimonials: {
@@ -313,7 +538,7 @@ export const translations = {
       indexLabel: '06 // Let us talk',
       title: 'Contact',
       subtitle:
-        'Have a project, database challenge, or opportunity? Send me a message.',
+        'Have a backend engineering challenge, multicloud data architecture need, or consulting opportunity? Send me a message.',
       photoAlt: 'Portrait of Pedro Fonseca at a Google Cloud Platform event',
       fields: {
         subjectLabel: 'Subject',
@@ -340,15 +565,15 @@ export const translations = {
     },
     footer: {
       copyright: '©pedrovotf',
-      tagline: 'Obsidian Studio • Next.js & Cloud Data Engineering',
+      tagline: 'Obsidian Studio • Backend, Cloud & Data Engineering',
     },
   },
 
   es: {
     meta: {
-      title: 'Pedro Fonseca — Desarrollador y Administrador de Bases de Datos',
+      title: 'Pedro Fonseca — Desarrollador Backend y DBA / DBRE Cloud',
       description:
-        'Portafolio de Pedro Fonseca: arquitectura de datos de alta disponibilidad, administración de bases de datos en la nube (GCP y OCI) y desarrollo backend escalable.',
+        'Portafolio de Pedro Fonseca: desarrollo backend escalable en C#/.NET, Python y Node.js, arquitectura de datos multicloud (GCP, OCI y AWS), DevOps e ingeniería AI-First.',
     },
     nav: {
       links: {
@@ -371,25 +596,25 @@ export const translations = {
       availability: 'Disponible para proyectos y consultoría',
       prefix: 'Soy',
       name: 'Pedro Fonseca',
-      roles: ['Desarrollador', 'Adm. de Bases de Datos'],
+      roles: ['Desarrollador Backend', 'DBA / DBRE Multicloud', 'DevOps & AI-First'],
       subtitle:
-        'Arquitectura de datos de alta disponibilidad y desarrollo backend escalable en entornos Cloud.',
+        'Arquitectura de microservicios y APIs escalables en C#/.NET, Python y Node.js, combinando bases de datos multicloud de alta disponibilidad (GCP, OCI y AWS) e ingeniería AI-First.',
       ctaProjects: 'Ver Proyectos',
       ctaContact: 'Ponerse en contacto',
       portraitAlt: 'Retrato de Pedro Fonseca en su estación de trabajo',
-      badgeLabel: 'CLOUD INFRA',
-      badgeValue: '15+ Instancias GCP y OCI',
+      badgeLabel: 'BACKEND & MULTICLOUD',
+      badgeValue: 'C# • Python • K8s • GCP & OCI',
     },
     about: {
       indexLabel: '01 // Sobre mí',
-      location: 'Brasilia, DF',
+      location: 'Mogi das Cruzes, SP',
       eyebrow: 'Trayectoria y Enfoque',
       title: 'Sobre mí',
       photoAlt: 'Retrato al aire libre de Pedro Fonseca',
       paragraphs: [
-        'Soy un profesional brasileño del área de tecnología, con experiencia en Administración de Bases de Datos e infraestructura en la nube. Mi trayectoria comenzó a los 18 años, trabajando en operaciones internas de tecnología y en la administración de SGBD (sistemas de bases de datos) en modelos IaaS y SaaS. He sido responsable de automatizaciones internas y de la gestión de más de 15 instancias distribuidas en más de 4 SGBD en la nube de Google Cloud (GCP) y Oracle Cloud (OCI).',
-        'Actualmente, estoy mejorando mis habilidades en Java, Python y JavaScript, con el objetivo de integrar estratégicamente el backend y la infraestructura. Además, tengo planes de cursar un posgrado y un MBA para fortalecer mi base académica y mi visión de negocios.',
-        'Impulsado por los desafíos y el aprendizaje continuo, busco oportunidades para aplicar y mejorar mis conocimientos.',
+        'Actuando en tecnología desde 2021 y graduado en Análisis y Desarrollo de Sistemas por la Universidade Cruzeiro do Sul (06/2026), hoy me desempeño como Desarrollador Backend en Dotz, diseñando y manteniendo microservicios, workers, servicios Core y arquitecturas serverless (Cloud Functions) en C# (.NET) y Python sobre Kubernetes en un modelo DevOps.',
+        'Cuento con una sólida trayectoria como Administrador de Bases de Datos (DBA / DBRE) en múltiples SGBD (SQL Server, PostgreSQL, MySQL, OracleDB, MongoDB, ClickHouse y Redis) en entornos multicloud (Google Cloud, Oracle Cloud y AWS) — incluyendo migraciones zero-downtime (AWS RDS a GCP Cloud SQL), Infraestructura como Código con Terraform y liderazgo técnico full-stack en integraciones con ERP Sankhya.',
+        'Directo y pragmático al resolver incidentes en producción, aplico ingeniería AI-First (Claude, Gemini, orquestación multiagente y MCP) junto con pruebas automatizadas, revisiones de código y observabilidad con Grafana y Prometheus para entregar sistemas confiables y escalables.',
       ],
       socialHeading: 'Redes sociales',
     },
@@ -397,65 +622,177 @@ export const translations = {
       indexLabel: '02 // Stack Técnico',
       title: 'Tecnologías',
       description:
-        'Herramientas, lenguajes y bases de datos utilizadas a diario para construir sistemas resilientes.',
+        'Lenguajes, motores de bases de datos, plataformas multicloud, observabilidad e ingeniería AI-First aplicadas en producción.',
+      groups: {
+        'backend-frontend': 'Backend y Frontend',
+        databases: 'Datos y Caché',
+        'cloud-devops': 'Cloud y DevOps',
+        'architecture-ai': 'Arquitectura, Observabilidad e AI-First',
+      },
       categories: {
-        javascript: 'Frontend y Runtime',
-        python: 'Automatización y Backend',
-        java: 'Sistemas Corporativos',
-        react: 'Interfaces Modernas',
-        nextjs: 'Fullstack SSR',
-        'sql-server': 'SGBD Corporativo',
-        postgresql: 'Open Source RDBMS',
-        mysql: 'Alto Rendimiento',
+        'csharp-dotnet': 'Microservicios y Core APIs',
+        python: 'FastAPI, Alembic y Automatización',
+        nodejs: 'Express e Integraciones ERP',
+        javascript: 'Fullstack y ESM',
+        'react-nextjs': 'Interfaces Modernas y SSR',
+        'tailwind-mui': 'Design Systems y UI',
+        'sql-server': 'SGBD Corporativo y T-SQL',
+        postgresql: 'Primario/Réplica y RDBMS',
+        mysql: 'Alto Rendimiento y Cloud SQL',
+        oracledb: 'OCI DB System y SQL',
+        redis: 'Caché y Rate Limiting',
+        'clickhouse-nosql': 'Analytics, BigQuery y NoSQL',
+        gcp: 'Cloud SQL, Functions y Run',
+        oci: 'DB System, Redes y VMs',
+        aws: 'RDS, Migraciones y Deploy',
+        docker: 'Contenedores y Compose',
+        kubernetes: 'Orquestación a Escala',
+        'terraform-cicd': 'IaC, Terragrunt y Jenkins',
+        kong: 'JWT, CORS y Enrutamiento',
+        observability: 'Métricas y Dashboards',
+        linux: 'Debian, Ubuntu y Rocky',
+        'ai-first': 'Claude, Gemini y Agentes',
       },
     },
     projects: {
       indexLabel: '03 // Portafolio',
       title: 'Proyectos',
       description:
-        'Soluciones desarrolladas con enfoque en claridad arquitectónica, usabilidad y código limpio.',
+        'Sistemas distribuidos, productos en producción y frameworks AI-First diseñados con foco en claridad arquitectónica, escala y confiabilidad.',
       statusLabels: {
-        inProgress: 'En construcción',
-        completed: 'Finalizado',
+        active: 'Activo',
+        production: 'En Producción',
+        inProgress: 'En Construcción',
       },
       codeButton: 'Código',
+      privateCodeLabel: 'Código Privado',
       demoButton: 'Demo',
+      liveSiteButton: 'Sitio Oficial',
       detailsButton: 'Detalles',
       modalTechTitle: 'Tecnologías utilizadas',
       closeModalLabel: 'Cerrar detalles del proyecto',
       items: {
         'easy-fin': {
-          name: 'Control de presupuesto',
-          summary: 'Servicio de control de presupuesto personal.',
+          name: 'Easy Fin',
+          summary:
+            'Plataforma full-stack de finanzas personales con .NET 10, React 19, Kong API Gateway, PostgreSQL y ClickHouse.',
           description:
-            'Plataforma web PaaS orientada al registro de metas, seguimiento de evolución y control de gastos mensuales por categorías como Mercado, Juegos y Cuidado personal para identificar patrones de gasto.',
+            'Plataforma full-stack de finanzas personales construida con microservicios .NET 10 (APIs Auth y Core con EF Core, Dapper, FluentValidation, JWT y Google SSO), 26 migraciones en Python/Alembic y aplicación web React 19 + Vite + MUI 5. Opera tras Kong API Gateway con rate limiting distribuido en Redis, PostgreSQL Primario/Réplica, clúster ClickHouse, Docker Compose y CI con xUnit y WireMock.',
         },
-        portfolio: {
-          name: 'Portafolio',
-          summary: 'Portafolio personal.',
+        'selo-facil': {
+          name: 'Selo Fácil',
+          summary:
+            'Plataforma corporativa y app móvil (Android/iOS) integradas en tiempo real al ERP Sankhya para descentralización comercial.',
           description:
-            'Portafolio personal desarrollado en JavaScript con React, Next.js y Tailwind CSS que presenta proyectos, experiencia técnica y contacto directo.',
+            'Plataforma corporativa y aplicación móvil (Android/iOS) desarrolladas para Navya con integración nativa en tiempo real al ERP Sankhya para descentralización comercial, gestión de sellos/incentivos y reembolsos en PDV. Liderazgo técnico de microservicios Node.js/Express, modelado MySQL, pipelines CI/CD con Docker en AWS, observabilidad con Grafana y Prometheus y landing page AI-First con Google Gemini.',
         },
-        'golden-equation': {
-          name: 'Golden Equation',
-          summary: 'Proyecto para calcular ecuaciones cuadráticas con Bhaskara.',
+        'nievo-ai': {
+          name: 'Nievo-AI',
+          summary:
+            'Framework open-source de ingeniería AI-First consumido como Git Submodule con 5 agentes especialistas y 28 skills canónicas.',
           description:
-            'Proyecto creado con Lovable enfocado en resolver ecuaciones cuadráticas mediante la fórmula de Bhaskara.',
+            'Framework open-source de ingeniería AI-First integrado como Git Submodule en los repositorios NIEVO. Define 5 agentes especialistas (nievo-orchestrator, dotnet-admin, javascript-front-admin, documentation-admin y git-admin), 28 skills canónicas, manifiestos YAML anti-misrouting, Docker MCP Gateway (GitHub, Postman, Terraform y Brave) + Google Stitch MCP y revisiones automatizadas de PR con Gemini.',
+        },
+        'nievo-sofia': {
+          name: 'Nievo-Sofia',
+          summary:
+            'Red social open-source para lectores con microservicio Auth en Python/FastAPI, SQLAlchemy 2.0, Alembic y PostgreSQL.',
+          description:
+            'Red social colaborativa open-source para que lectores y comunidades sigan su progreso de lectura, publiquen reseñas y compartan calificaciones en tiempo real. Construida con microservicio Auth en arquitectura limpia (Python, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic, PostgreSQL, bcrypt y pytest), documentación DBML/Mermaid en MkDocs Material y el Design System Midnight Nebula.',
         },
       },
     },
     experience: {
-      indexLabel: '04 // Carrera',
+      indexLabel: '04 // Carrera y Formación',
       title: 'Experiencias',
+      description:
+        'Trayectoria profesional combinando ingeniería backend, administración de bases de datos multicloud y liderazgo técnico.',
       items: {
-        o2b: {
-          eyebrow: 'Tecnología y Datos',
-          description: 'Administración de bases de datos e infraestructura en la nube.',
-        },
         dotz: {
-          eyebrow: 'Fidelidad y Ecosistema',
-          description: 'Operación de entornos críticos de alta disponibilidad.',
+          companyName: 'Dotz',
+          eyebrow: 'Fidelidad y Ecosistema Digital',
+          period: 'Feb 2024 – Actualidad',
+          location: 'São Paulo, Brasil',
+          roles: [
+            {
+              title: 'Desarrollador Backend',
+              period: 'Mar 2026 – Actualidad',
+              current: true,
+              highlights: [
+                'Desarrollo y mantenimiento de microservicios, workers, servicios Core y arquitecturas serverless (Cloud Functions) en C# (.NET) y Python.',
+                'Gestión del ciclo de vida en modelo DevOps con Kubernetes, CI/CD, revisión de código, pruebas automatizadas e investigación de incidentes complejos en producción.',
+                'Implementación de estrategias de ingeniería AI-First integrando Claude y Gemini al flujo de desarrollo.',
+              ],
+            },
+            {
+              title: 'Administrador de Bases de Datos (DBA / DBRE)',
+              period: 'Feb 2024 – Mar 2026',
+              current: false,
+              highlights: [
+                'Administración y optimización multi-SGBD (SQL Server, PostgreSQL, MySQL, OracleDB, MongoDB y ClickHouse) en Docker, GCP Cloud SQL y Oracle Cloud DB System.',
+                'Ejecución de migraciones críticas zero-downtime (AWS RDS hacia GCP Cloud SQL con replicación en tiempo real mediante Striim) y entorno SQL Server 2022 en Debian 12 para depuración de tablas masivas.',
+                'Infraestructura como código (Terraform / Terragrunt) en OCI/GCP y automatizaciones con PowerShell, Procedures, Jobs y Triggers.',
+              ],
+            },
+          ],
         },
+        navya: {
+          companyName: 'Navya — Proyecto Selo Fácil',
+          eyebrow: 'Tech Lead • Prestación de Servicios',
+          period: 'Sep 2025 – Feb 2026',
+          location: 'São Paulo, Brasil',
+          roles: [
+            {
+              title: 'Ingeniero de Software Full Stack (Tech Lead)',
+              period: 'Prestación de servicios',
+              current: false,
+              highlights: [
+                'Liderazgo técnico y arquitectura de microservicios Node.js/Express integrados en tiempo real al ERP Sankhya (app móvil Android/iOS).',
+                'Pipelines CI/CD, builds Docker, modelado y optimización MySQL y liderazgo en revisión de Pull Requests.',
+                'Monitoreo con Grafana y Prometheus (dashboards analíticos) y creación de sitio de captación con enfoque AI-First (Google Gemini).',
+              ],
+            },
+          ],
+        },
+        o2b: {
+          companyName: 'O2B',
+          eyebrow: 'Tecnología y Datos',
+          period: 'Sep 2021 – Feb 2024',
+          location: 'São Paulo, Brasil',
+          roles: [
+            {
+              title: 'Analista de Sistemas / Analista de Soporte',
+              period: 'May 2022 – Feb 2024',
+              current: false,
+              highlights: [
+                'Análisis y administración SQL (Oracle, MySQL, BigQuery y SQL Server), mantenimiento de rutinas FTP/SFTP, VisualCron y gestión de PRBs.',
+                'Automatizaciones en Python (Selenium) para cierre de facturación/demandas y portal web centralizado (LinkTree) vía solicitudes HTTP para consultas internas.',
+              ],
+            },
+            {
+              title: 'Becario de Tecnología',
+              period: 'Sep 2021 – Jun 2022',
+              current: false,
+              highlights: [
+                'Control de Service Desk (FreshWorks Service), gestión de accesos y bajas, y soporte a facturación.',
+              ],
+            },
+          ],
+        },
+      },
+      credentials: {
+        indexLabel: 'Formación, Idiomas y Certificaciones',
+        educationHeading: 'Formación Académica',
+        completedBadge: 'Finalizado',
+        degree: 'Análisis y Desarrollo de Sistemas (CST)',
+        institution: 'Universidade Cruzeiro do Sul',
+        period: 'Feb 2023 – Jun 2026',
+        languagesHeading: 'Idiomas',
+        languages: [
+          { name: 'Portugués', level: 'Nativo' },
+          { name: 'Inglés', level: 'Intermedio B1 — CCAA / EF SET' },
+        ],
+        certificationsHeading: 'Certificaciones',
       },
     },
     testimonials: {
@@ -479,7 +816,7 @@ export const translations = {
       indexLabel: '06 // Conversemos',
       title: 'Contacto',
       subtitle:
-        '¿Tienes un proyecto, desafío de bases de datos u oportunidad? Envía un mensaje.',
+        '¿Tienes un desafío backend, arquitectura de datos multicloud u oportunidad de consultoría? Envía un mensaje.',
       photoAlt: 'Retrato de Pedro Fonseca en un evento de Google Cloud Platform',
       fields: {
         subjectLabel: 'Asunto',
@@ -506,7 +843,7 @@ export const translations = {
     },
     footer: {
       copyright: '©pedrovotf',
-      tagline: 'Obsidian Studio • Next.js & Cloud Data Engineering',
+      tagline: 'Obsidian Studio • Ingeniería Backend, Cloud y Datos',
     },
   },
 };

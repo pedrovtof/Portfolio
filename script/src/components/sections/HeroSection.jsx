@@ -1,15 +1,17 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowDown, Cloud, Code2, Database } from 'lucide-react';
+import { ArrowDown, Cloud, Code2, Database, Sparkles } from 'lucide-react';
 import { PORTFOLIO_PHOTOS } from '@/data/portfolioData';
 import { useLanguage } from '@/providers/LanguageProvider';
 
+const ROLE_ICONS = [Code2, Database, Sparkles];
+
 /**
  * Hero banner section implementing the Obsidian Studio above-the-fold layout.
- * Presents availability status, display typography, engineering role chips,
+ * Presents availability status, display typography, three engineering role chips,
  * primary/secondary CTAs, ambient cyan radial glows, and Pedro Fonseca's
- * workstation portrait framed with a floating cloud infrastructure highlight.
+ * workstation portrait framed with a floating multicloud engineering highlight.
  *
  * @returns {JSX.Element} Portfolio hero section.
  */
@@ -53,14 +55,18 @@ export function HeroSection() {
 
           {/* Engineering role chips */}
           <div className="flex flex-wrap items-center gap-3">
-            <span className="px-4 py-2 rounded-lg bg-surface-container/90 border border-hairline text-on-surface font-mono text-label-md flex items-center gap-2 shadow-obsidian-card">
-              <Code2 className="w-4 h-4 text-primary" aria-hidden="true" />
-              {t.hero.roles[0]}
-            </span>
-            <span className="px-4 py-2 rounded-lg bg-surface-container/90 border border-hairline text-on-surface font-mono text-label-md flex items-center gap-2 shadow-obsidian-card">
-              <Database className="w-4 h-4 text-primary" aria-hidden="true" />
-              {t.hero.roles[1]}
-            </span>
+            {t.hero.roles.map((role, index) => {
+              const Icon = ROLE_ICONS[index] || Code2;
+              return (
+                <span
+                  key={role}
+                  className="px-4 py-2 rounded-lg bg-surface-container/90 border border-hairline text-on-surface font-mono text-label-md flex items-center gap-2 shadow-obsidian-card"
+                >
+                  <Icon className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                  {role}
+                </span>
+              );
+            })}
           </div>
 
           <p className="font-sans text-body-lg text-on-surface-variant max-w-xl">
@@ -97,7 +103,7 @@ export function HeroSection() {
               />
             </div>
 
-            {/* Floating Cloud Infrastructure metric badge */}
+            {/* Floating Backend & Multicloud highlight badge */}
             <div className="obsidian-card absolute -bottom-4 -left-2 sm:-left-4 bg-surface-container/95 px-4 py-3 flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary shrink-0">
                 <Cloud className="w-5 h-5" aria-hidden="true" />

@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ### Changelog
 
+2026-11-30 - [NEW] - Update portfolio 2026 profile, grouped tech stack, featured projects artwork, multi-role experience, and Vitest suites
+
+Detalhes:
+
+- Update portfolio data and i18n translations (pt-BR, en, es) with Pedro Fonseca 2026 profile (Backend Developer at Dotz, Multicloud DBA/DBRE, DevOps & AI-First), 4 tech domains (22 technologies), 4 featured projects (Easy Fin, Selo Facil, Nievo-AI, Nievo-Sofia), reverse-chronological multi-role timeline (Dotz, Navya, O2B), and credentials block - pedrovotf - 2026-11-30 - N/A - PENDING
+- Add ProjectArtwork schematic component, auto-sync document.title in LanguageProvider, update SEO metadata in RootLayout, and refine HeroSection, TechSection, ProjectsSection, ProjectModal, and ExperienceSection - pedrovotf - 2026-11-30 - N/A - PENDING
+- Add Vitest suites for TechSection, ExperienceSection, and translations, and update PortfolioPage and ProjectsSection tests (11 files, 40 passing tests) - pedrovotf - 2026-11-30 - N/A - PENDING
+
 2026-11-30 - [DOC] - Add MkDocs documentation, Mermaid diagrams, Postman LOCAL collection, and update README
 
 Detalhes:

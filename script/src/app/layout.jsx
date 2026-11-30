@@ -24,9 +24,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: 'Pedro Fonseca — Desenvolvedor & Adm Banco de Dados',
+  title: 'Pedro Fonseca — Desenvolvedor Back-end & DBA / DBRE Cloud',
   description:
-    'Portfólio de Pedro Fonseca: arquitetura de dados de alta disponibilidade, administração de bancos de dados em nuvem (GCP & OCI) e desenvolvimento backend escalável.',
+    'Portfólio de Pedro Fonseca: desenvolvimento back-end escalável em C#/.NET, Python e Node.js, arquitetura de dados multicloud (GCP, OCI & AWS), DevOps e engenharia AI-First.',
   icons: {
     icon: '/favicon.ico',
   },

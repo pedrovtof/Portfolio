@@ -13,13 +13,18 @@ const LanguageContext = createContext({
 });
 
 /**
- * Updates the HTML document lang attribute to match the active locale.
+ * Updates the HTML document lang attribute and localized page title
+ * to match the active locale.
  *
  * @param {string} locale - Active BCP-47 locale tag.
  */
 function applyDocumentLocale(locale) {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = locale;
+  const bundle = getTranslations(locale);
+  if (bundle?.meta?.title) {
+    document.title = bundle.meta.title;
+  }
 }
 
 /**

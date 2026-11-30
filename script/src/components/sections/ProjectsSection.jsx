@@ -1,55 +1,34 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight, Code2, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, Code2, ExternalLink, Lock } from 'lucide-react';
 import { PROJECTS_META } from '@/data/portfolioData';
 import { useLanguage } from '@/providers/LanguageProvider';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { ProjectArtwork } from '@/components/ui/ProjectArtwork';
 import { ProjectModal } from '@/components/ui/ProjectModal';
 
 /**
- * Renders the bespoke Obsidian Studio technical graphic for each project card header.
+ * Returns the Obsidian Studio status badge styling for each lifecycle status.
  *
- * @param {object} props - Component properties.
- * @param {'budgetChart' | 'portfolioCode' | 'bhaskaraFormula'} props.type - Artwork variant identifier.
- * @returns {JSX.Element} Decorative project card artwork.
+ * @param {'active' | 'production' | 'inProgress'} statusType - Project lifecycle status key.
+ * @returns {string} Tailwind classes for the status badge.
  */
-function ProjectArtwork({ type }) {
-  if (type === 'budgetChart') {
-    return (
-      <svg aria-hidden="true" className="w-full h-16 text-primary/50" fill="none" viewBox="0 0 240 60">
-        <path
-          d="M0 45 L40 38 L80 42 L120 22 L160 28 L200 12 L240 18"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeWidth="2"
-        />
-        <circle cx="120" cy="22" fill="currentColor" r="3.5" />
-        <circle cx="200" cy="12" fill="currentColor" r="3.5" />
-      </svg>
-    );
+function getCardStatusClasses(statusType) {
+  if (statusType === 'inProgress') {
+    return 'bg-tertiary-container/20 text-tertiary border border-tertiary-container/30';
   }
-
-  if (type === 'portfolioCode') {
-    return (
-      <div className="flex flex-col gap-1.5 font-mono text-label-sm text-on-surface-variant/80">
-        <span>&lt;Portfolio /&gt;</span>
-        <span className="text-primary">Next.js + TailwindCSS</span>
-      </div>
-    );
+  if (statusType === 'production') {
+    return 'bg-primary-container/25 text-primary border border-primary-container/40';
   }
-
-  return (
-    <div className="font-mono text-label-md text-primary/80">
-      x = (-b ± √Δ) / 2a
-    </div>
-  );
+  return 'bg-primary-container/15 text-primary border border-primary-container/30';
 }
 
 /**
- * Portfolio projects section ("03 // Portfólio") showcasing featured software
- * projects with Obsidian Studio status badges, direct Code/Demo links, and an
- * interactive detail modal displaying real screenshots and full tech stacks.
+ * Portfolio projects section ("03 // Portfólio") showcasing four featured
+ * software engineering projects in a balanced 2x2 grid with Obsidian Studio
+ * status badges, bespoke architectural artwork, repository or privacy actions,
+ * and an interactive detail modal.
  *
  * @returns {JSX.Element} Projects showcase section.
  */
@@ -83,9 +62,12 @@ export function ProjectsSection() {
           description={t.projects.description}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {projects.map((project) => {
-            const isInProgress = project.statusType === 'inProgress';
+            const externalLabel = project.isPrivateCode
+              ? t.projects.liveSiteButton
+              : t.projects.demoButton;
+
             return (
               <article
                 key={project.id}
@@ -96,15 +78,13 @@ export function ProjectsSection() {
                   type="button"
                   onClick={() => setSelectedProjectId(project.id)}
                   aria-label={`${t.projects.detailsButton}: ${project.name}`}
-                  className="h-44 w-full text-left bg-surface-container-lowest border-b border-hairline p-6 flex flex-col justify-between relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-container"
+                  className="min-h-[12rem] w-full text-left bg-surface-container-lowest border-b border-hairline p-6 flex flex-col justify-between gap-4 relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-container"
                 >
                   <div className="flex items-center justify-between w-full relative z-10">
                     <span
-                      className={`px-2.5 py-1 rounded font-mono text-label-sm ${
-                        isInProgress
-                          ? 'bg-tertiary-container/20 text-tertiary'
-                          : 'bg-primary-container/20 text-primary'
-                      }`}
+                      className={`px-2.5 py-1 rounded font-mono text-label-sm ${getCardStatusClasses(
+                        project.statusType
+                      )}`}
                     >
                       {project.statusLabel}
                     </span>
@@ -113,40 +93,50 @@ export function ProjectsSection() {
                       aria-hidden="true"
                     />
                   </div>
-                  <ProjectArtwork type={project.artworkType} />
+                  <ProjectArtwork type={project.artworkType} variant="compact" />
                 </button>
 
-                {/* Project body and external repository/demo actions */}
+                {/* Project body and repository/production actions */}
                 <div className="p-6 flex flex-col flex-1 justify-between gap-5">
-                  <div className="flex flex-col gap-2">
+                  <div className="flex flex-col gap-2.5">
                     <h3 className="font-display text-headline-sm text-on-surface group-hover:text-primary transition-colors">
                       {project.name}
                     </h3>
-                    <p className="font-sans text-body-sm text-on-surface-variant">
+                    <p className="font-sans text-body-sm text-on-surface-variant leading-relaxed">
                       {project.summary}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-hairline/70">
-                    <div className="flex items-center gap-2">
-                      <a
-                        href={project.linkCode}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-hairline font-mono text-label-sm text-on-surface-variant hover:text-primary hover:border-primary-container/50 transition-colors"
-                      >
-                        <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        {t.projects.codeButton}
-                      </a>
-                      <a
-                        href={project.linkDemo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-hairline font-mono text-label-sm text-on-surface-variant hover:text-primary hover:border-primary-container/50 transition-colors"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                        {t.projects.demoButton}
-                      </a>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {project.linkCode ? (
+                        <a
+                          href={project.linkCode}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-hairline font-mono text-label-sm text-on-surface-variant hover:text-primary hover:border-primary-container/50 transition-colors"
+                        >
+                          <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          {t.projects.codeButton}
+                        </a>
+                      ) : project.isPrivateCode ? (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-hairline font-mono text-label-sm text-on-surface-variant">
+                          <Lock className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+                          {t.projects.privateCodeLabel}
+                        </span>
+                      ) : null}
+
+                      {project.linkDemo ? (
+                        <a
+                          href={project.linkDemo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-hairline font-mono text-label-sm text-on-surface-variant hover:text-primary hover:border-primary-container/50 transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                          {externalLabel}
+                        </a>
+                      ) : null}
                     </div>
 
                     <button
@@ -168,7 +158,9 @@ export function ProjectsSection() {
         project={activeProject}
         labels={{
           codeButton: t.projects.codeButton,
+          privateCodeLabel: t.projects.privateCodeLabel,
           demoButton: t.projects.demoButton,
+          liveSiteButton: t.projects.liveSiteButton,
           modalTechTitle: t.projects.modalTechTitle,
           closeModalLabel: t.projects.closeModalLabel,
         }}
