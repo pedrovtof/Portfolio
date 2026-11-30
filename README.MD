@@ -1,216 +1,267 @@
 # PT-BR
 
-Esse projeto assim como os mencionados utilizam-se de ferramentas como KongGateway, Docker entre outros sem quaisquer afiliações exceto os mencionados na lista abaixo.
+Esse projeto, assim como os mencionados, utiliza ferramentas como Docker, Kong API Gateway e provedores de nuvem sem quaisquer afiliações, exceto os mencionados na lista abaixo.
 
 Lista:
 
-* Nenhuma exceção até momento.
+* Nenhuma exceção até o momento.
 
 ## Introdução
 
-O codigo anexo a esse repositorio consiste no portifolio do Desenvolvedor Pedro Fonseca,
-Tem como objetivo mostrar os principais projetos e suas tecnologias.
+O código contido neste repositório corresponde ao **Portfólio do Desenvolvedor e Administrador de Banco de Dados Pedro Fonseca** (`v2.0.0`), localizado em `script/`.
+
+A aplicação foi reconstruída sobre **Next.js 15 (App Router)**, **React 19**, **JavaScript** e **Tailwind CSS**, seguindo o Design System **Obsidian Studio** (Google Stitch MCP `projects/10916442710989272651`), preservando os 29 ativos reais do portfólio, com suporte a **tema escuro/claro**, **três idiomas (`pt-BR`, `en`, `es`)**, navegação flutuante com **scroll spy**, modal interativo de projetos, carrossel acessível de recomendações e endpoint dedicado **`POST /api/contact`**.
 
 ---
 
 ## Tecnologias
 
-As principais tecnologias envolvidas na construção:
+Principais linguagens e estilização:
 
-* JavaScript
-* Css
+* JavaScript (ESM)
+* Tailwind CSS (`Obsidian Studio` design tokens em CSS variables)
+* CSS
 
-Principais frameworks:
+Principais frameworks e runtime:
 
-* Node.js
-* Next.js
+* Node.js (20+)
+* Next.js 15 (App Router)
+* React 19
 
-Principais bibliotecas:
+Principais bibliotecas e ferramentas de qualidade:
 
-* React
-* Material Desing
-* React-router
-* Next
-* React-scroll
+* `lucide-react` (ícones vetoriais)
+* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (suíte com 8 arquivos e 31 testes automatizados)
+* `eslint` + `eslint-config-next` (`next/core-web-vitals`)
+* `postcss` + `autoprefixer`
 
 Principais auxiliares:
 
 * Visual Studio Code
-* Npm
-* Github
+* npm
+* GitHub Actions (`.github/workflows/nextjs.yml`)
 
-### Versionamento =>
+### Versionamento (`script/package.json`)
 
 ```json
 "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@mui/icons-material": "^6.4.11",
-    "@mui/material": "^6.4.11",
-    "next": "15.3.1",
-    "react": "^19.0.0",
-    "react-dom": "^19.1.0",
-    "react-scroll": "^1.9.3"
+  "lucide-react": "^0.475.0",
+  "next": "^15.5.12",
+  "react": "^19.1.2",
+  "react-dom": "^19.1.2"
+},
+"devDependencies": {
+  "@eslint/eslintrc": "^3.3.0",
+  "@testing-library/jest-dom": "^6.6.3",
+  "@testing-library/react": "^16.3.0",
+  "@testing-library/user-event": "^14.6.1",
+  "@vitejs/plugin-react": "^4.3.4",
+  "autoprefixer": "^10.4.20",
+  "eslint": "^9.22.0",
+  "eslint-config-next": "15.5.12",
+  "jsdom": "^26.0.0",
+  "postcss": "^8.5.3",
+  "tailwindcss": "^3.4.17",
+  "vitest": "^3.1.1"
 }
 ```
 
+*(No `script/package-lock.json`, o Next.js está resolvido na versão `15.5.29`.)*
+
 ---
 
-## Como fazer deploy
+## Endpoint `POST /api/contact`
 
-É necessário fazer download e instalação do [Node JS](https://nodejs.org/en/download) para execução do projeto.
+A aplicação expõe um Route Handler stateless em `script/src/app/api/contact/route.js` com:
 
-Após isso, baixar o arquivo do projeto, acesse a pasta script e execute
-`npm ci`
+* **Contrato JSON**: `{ subject, name, email?, message, locale? }`
+* **Proteções**: rate limiting em memória de **5 requisições a cada 60 segundos por IP** (`Retry-After`) e teto de **10 KB** (`10.240` bytes UTF-8)
+* **Códigos de erro estruturados (`ContactErrorCode`)**: `1001 INVALID_JSON` (`400`), `1002 MISSING_REQUIRED_FIELDS` (`400`), `1003 INVALID_SUBJECT_LENGTH` (`400`), `1004 INVALID_NAME_LENGTH` (`400`), `1005 INVALID_MESSAGE_LENGTH` (`400`), `1006 INVALID_EMAIL_FORMAT` (`400`), `1007 PAYLOAD_TOO_LARGE` (`413`) e `1008 RATE_LIMIT_EXCEEDED` (`429`)
+* **Resposta de sucesso (`200 OK`)**: retorna `requestId`, `recipient`, `formattedSubject`, `mailtoUrl` pré-formatado e `submittedAt`
+* **Configuração opcional**: copie `script/.env.example` para definir `CONTACT_RECIPIENT_EMAIL` (padrão: `pedrovotf@gmail.com`)
 
-Isso baixara as dependencias, com tudo instalado rode o comando
-`npm run dev`
-dentro da pasta do repositorio, irá subir algumas informações, caso apareça como
+---
+
+## Como executar, testar e fazer build
+
+Instale o [Node.js 20+](https://nodejs.org/en/download), acesse a pasta `script` e execute:
 
 ```bash
-Next.js 15.1.6
+cd script
+npm ci
+```
+
+Com as dependências instaladas, utilize os comandos abaixo:
+
+| Comando | Finalidade |
+| :--- | :--- |
+| `npm run dev` | Inicia o servidor de desenvolvimento em `http://localhost:3000` |
+| `npm run lint` | Executa a validação ESLint (`next/core-web-vitals`) |
+| `npm test` | Executa a suíte completa Vitest + React Testing Library (`vitest run`) |
+| `npm run build` | Gera o build de produção otimizado do Next.js (`/`, `/_not-found`, `/api/contact`) |
+| `npm start` | Inicia o servidor de produção após o build |
+
+Ao rodar `npm run dev`, a saída esperada indica o servidor ativo:
+
+```bash
+Next.js 15.5.29
    - Local:        http://localhost:3000
 ```
 
-Seguida de nenhuma mensagem de erro, significa que o codigo subiu corretamente,
-basta colocar o link no seu navegador e acessar a aplicação
+Abra `http://localhost:3000` no navegador para visualizar a aplicação.
+
+---
+
+## Documentação Técnica e Diagramas (MkDocs)
+
+A arquitetura detalhada, os diagramas Mermaid e a coleção Postman estão versionados em `Documentation/config/`:
+
+* [Índice da Documentação](Documentation/config/docs/index.md) (configuração MkDocs em [mkdocs.yml](Documentation/config/mkdocs.yml))
+* [Arquitetura de Módulos e Componentes (`classDiagram`)](Documentation/config/docs/backend/domain/portfolio-architecture.md)
+* [Contrato e Fluxo de `POST /api/contact` (`sequenceDiagram`)](Documentation/config/docs/api/endpoints/contact.md)
+* [Coleção Postman v2.1.0, Ambiente `LOCAL` e Referência `cURL`](Documentation/config/docs/api/postman/index.md)
+* [Casos de Uso do Portfólio (`flowchart LR`)](Documentation/config/docs/business-rules/portfolio-use-cases.md)
+* [Política de Validação e Rate Limit (`flowchart TD`)](Documentation/config/docs/business-rules/contact-policy-decision-flow.md)
 
 ## Documentação oficial
 
-[Material Desing](https://mui.com/material-ui/getting-started/installation/)
+* [Next.js (App Router)](https://nextjs.org/docs/app/getting-started/installation)
+* [React](https://react.dev/)
+* [Tailwind CSS](https://tailwindcss.com/docs)
+* [Lucide Icons](https://lucide.dev/)
+* [Vitest](https://vitest.dev/)
+* [Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
+* [Node.js](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs)
+* [npm](https://docs.npmjs.com/)
+* [JavaScript (MDN)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 
-[Node Js](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs)
-
-[React Router](https://reactrouter.com/home)
-
-[Next Js](https://nextjs.org/docs/app/getting-started/installation)
-
-[React](https://react.dev/)
-
-[NPM](https://docs.npmjs.com/)
-
-[JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-
-```bash
-$ npx create-next-app@latest portifolio
-Need to install the following packages:
-create-next-app@15.1.6
-Ok to proceed? (y) y
-
-√ Would you like to use TypeScript? ... No  
-√ Would you like to use ESLint? ... No 
-√ Would you like to use Tailwind CSS? ... No 
-√ Would you like your code inside a `src/` directory? ... No
-√ Would you like to use App Router? (recommended) ... No 
-√ Would you like to use Turbopack for `next dev`? ... No 
-√ Would you like to customize the import alias (`@/*` by default)? ... No 
-```
+---
 
 # EN
 
 ## Introduction
 
-All this project and any other that may be mentioned, can use tools such as KongGateway, Docker and similar, without any affiliation, unless otherwise specified.
+This project and any others mentioned may reference tools such as Docker, Kong API Gateway, and cloud providers without any affiliation, unless explicitly listed below.
 
 This project has an official partnership with:
 
 * None
 
-The code attached to this repository is the portfolio of Developer Pedro Fonseca.
-Its goal is to showcase his main projects and the technologies used to build them.
+The code in this repository is the **Developer & Database Administrator Portfolio of Pedro Fonseca** (`v2.0.0`), located inside `script/`.
+
+The application has been rebuilt using **Next.js 15 (App Router)**, **React 19**, **JavaScript**, and **Tailwind CSS**, implementing the **Obsidian Studio** Design System (Google Stitch MCP `projects/10916442710989272651`), preserving all 29 original static assets, with **dark/light theme persistence**, **trilingual localization (`pt-BR`, `en`, `es`)**, a floating glassmorphic **scroll-spy navbar**, an accessible project detail modal, a recommendations carousel, and a dedicated **`POST /api/contact`** API endpoint.
 
 ## Technologies
 
-Main technologies used in development:
+Main languages and styling:
 
-* JavaScript
+* JavaScript (ESM)
+* Tailwind CSS (`Obsidian Studio` semantic CSS variable tokens)
 * CSS
 
-Main frameworks:
+Main frameworks and runtime:
 
-* Node.js
-* Next.js
+* Node.js (20+)
+* Next.js 15 (App Router)
+* React 19
 
-Key libraries:
+Key libraries and quality tooling:
 
-* React
-* Material Design
-* React Router
-* Next
-* React Scroll
+* `lucide-react` (vector iconography)
+* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (8 test suites / 31 automated tests)
+* `eslint` + `eslint-config-next` (`next/core-web-vitals`)
+* `postcss` + `autoprefixer`
 
 Development tools:
 
 * Visual Studio Code
 * npm
-* GitHub
+* GitHub Actions (`.github/workflows/nextjs.yml`)
 
-### Versioning
+### Versioning (`script/package.json`)
 
 ```json
 "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@mui/icons-material": "^6.4.11",
-    "@mui/material": "^6.4.11",
-    "next": "15.3.1",
-    "react": "^19.0.0",
-    "react-dom": "^19.1.0",
-    "react-scroll": "^1.9.3"
+  "lucide-react": "^0.475.0",
+  "next": "^15.5.12",
+  "react": "^19.1.2",
+  "react-dom": "^19.1.2"
+},
+"devDependencies": {
+  "@eslint/eslintrc": "^3.3.0",
+  "@testing-library/jest-dom": "^6.6.3",
+  "@testing-library/react": "^16.3.0",
+  "@testing-library/user-event": "^14.6.1",
+  "@vitejs/plugin-react": "^4.3.4",
+  "autoprefixer": "^10.4.20",
+  "eslint": "^9.22.0",
+  "eslint-config-next": "15.5.12",
+  "jsdom": "^26.0.0",
+  "postcss": "^8.5.3",
+  "tailwindcss": "^3.4.17",
+  "vitest": "^3.1.1"
 }
 ```
 
-## How to deploy
+*(Next.js resolves to `15.5.29` in `script/package-lock.json`.)*
 
-To run this project, you need to download and install Node.js.
+## `POST /api/contact` Endpoint
 
-Once installed, download the project files, navigate to the script folder, and run:
+The app exposes a stateless Next.js App Router handler at `script/src/app/api/contact/route.js`:
 
-`npm ci`
+* **JSON Contract**: `{ subject, name, email?, message, locale? }`
+* **Guards**: in-memory sliding-window rate limiter (**5 requests / 60s per IP** with `Retry-After`) and a **10 KB** (`10,240` UTF-8 bytes) body size ceiling
+* **Structured Error Codes (`ContactErrorCode`)**: `1001 INVALID_JSON` (`400`), `1002 MISSING_REQUIRED_FIELDS` (`400`), `1003 INVALID_SUBJECT_LENGTH` (`400`), `1004 INVALID_NAME_LENGTH` (`400`), `1005 INVALID_MESSAGE_LENGTH` (`400`), `1006 INVALID_EMAIL_FORMAT` (`400`), `1007 PAYLOAD_TOO_LARGE` (`413`), and `1008 RATE_LIMIT_EXCEEDED` (`429`)
+* **Success Response (`200 OK`)**: returns `requestId`, `recipient`, `formattedSubject`, a ready-to-open `mailtoUrl`, and `submittedAt`
+* **Optional Configuration**: reference `script/.env.example` to set `CONTACT_RECIPIENT_EMAIL` (defaults to `pedrovotf@gmail.com`)
 
-This will install the required dependencies.
+## How to Run, Test & Build
 
-Then, inside the project folder, run:
-
-`npm run dev`
-
-If everything is working correctly, you’ll see something like:
+Install [Node.js 20+](https://nodejs.org/en/download), navigate to the `script` folder, and install dependencies:
 
 ```bash
-Next.js 15.1.6
+cd script
+npm ci
+```
+
+Available commands:
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Starts the local development server at `http://localhost:3000` |
+| `npm run lint` | Runs ESLint validation (`next/core-web-vitals`) |
+| `npm test` | Runs the full Vitest + React Testing Library suite (`vitest run`) |
+| `npm run build` | Builds the production Next.js bundle (`/`, `/_not-found`, `/api/contact`) |
+| `npm start` | Starts the production server after building |
+
+When running `npm run dev`, you should see:
+
+```bash
+Next.js 15.5.29
    - Local:        http://localhost:3000
 ```
 
-If no error message appears, it means the project is running.
-Open the provided URL in your browser to access the application.
+Open `http://localhost:3000` in your browser to access the application.
 
-## Official documentation
+## Technical Documentation & Diagrams (MkDocs)
 
-[Material Desing](https://mui.com/material-ui/getting-started/installation/)
+Full architecture docs, Mermaid diagrams, and Postman artifacts are available under `Documentation/config/`:
 
-[Node Js](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs)
+* [Documentation Home](Documentation/config/docs/index.md) (MkDocs configuration at [mkdocs.yml](Documentation/config/mkdocs.yml))
+* [Module & Component Architecture (`classDiagram`)](Documentation/config/docs/backend/domain/portfolio-architecture.md)
+* [`POST /api/contact` Contract & Sequence (`sequenceDiagram`)](Documentation/config/docs/api/endpoints/contact.md)
+* [Postman v2.1.0 Collection, `LOCAL` Environment & `cURL` Reference](Documentation/config/docs/api/postman/index.md)
+* [Portfolio Use Cases (`flowchart LR`)](Documentation/config/docs/business-rules/portfolio-use-cases.md)
+* [Contact Validation & Rate-Limit Policy (`flowchart TD`)](Documentation/config/docs/business-rules/contact-policy-decision-flow.md)
 
-[React Router](https://reactrouter.com/home)
+## Official Documentation
 
-[Next Js](https://nextjs.org/docs/app/getting-started/installation)
-
-[React](https://react.dev/)
-
-[NPM](https://docs.npmjs.com/)
-
-[JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-
-```bash
-$ npx create-next-app@latest portifolio
-Need to install the following packages:
-create-next-app@15.1.6
-Ok to proceed? (y) y
-
-√ Would you like to use TypeScript? ... No  
-√ Would you like to use ESLint? ... No 
-√ Would you like to use Tailwind CSS? ... No 
-√ Would you like your code inside a `src/` directory? ... No
-√ Would you like to use App Router? (recommended) ... No 
-√ Would you like to use Turbopack for `next dev`? ... No 
-√ Would you like to customize the import alias (`@/*` by default)? ... No 
-```
+* [Next.js (App Router)](https://nextjs.org/docs/app/getting-started/installation)
+* [React](https://react.dev/)
+* [Tailwind CSS](https://tailwindcss.com/docs)
+* [Lucide Icons](https://lucide.dev/)
+* [Vitest](https://vitest.dev/)
+* [Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
+* [Node.js](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs)
+* [npm](https://docs.npmjs.com/)
+* [JavaScript (MDN)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)

@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ### Changelog
 
+2026-11-30 - [DOC] - Add MkDocs documentation, Mermaid diagrams, Postman LOCAL collection, and update README
+
+Detalhes:
+
+- Create MkDocs portal configuration (Documentation/config/mkdocs.yml) and Mermaid documentation covering architecture class diagram, POST /api/contact sequence diagram, portfolio use cases, and contact policy decision flow - pedrovotf - 2026-11-30 - N/A - PENDING
+- Add Postman v2.1.0 collection and LOCAL environment JSON templates with cURL documentation under Documentation/config/docs/api/postman/ - pedrovotf - 2026-11-30 - N/A - PENDING
+- Update README.MD in PT-BR and EN with the Next.js 15 App Router architecture, Obsidian Studio design system, testing commands, and documentation map - pedrovotf - 2026-11-30 - N/A - PENDING
+
 2026-11-30 - [NEW] - Recreate Pedro Fonseca Portfolio with Next.js 15 App Router, Obsidian Studio design system, contact API, and Vitest suite
 
 Detalhes:
