@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Obsidian Studio — Dark Mode (Default) */
+:root,
+.dark {
+  --color-canvas: 10 13 18;
+  --color-surface: 17 19 25;
+  --color-surface-low: 17 22 34;
+  --color-surface-card: 22 29 43;
+  --color-surface-high: 39 42 48;
+  --color-surface-lowest: 11 14 19;
+  --color-border: 36 48 68;
+  --color-outline-variant: 62 72 79;
+  --color-primary: 142 213 255;
+  --color-primary-container: 56 189 248;
+  --color-on-primary: 0 53 74;
+  --color-on-primary-container: 10 13 18;
+  --color-on-surface: 241 245 249;
+  --color-on-surface-variant: 148 163 184;
+  --color-tertiary: 255 193 118;
+  --color-tertiary-container: 241 160 43;
+  --color-error: 255 180 171;
+  --color-error-container: 147 0 10;
+  --shadow-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Obsidian Studio — Light Mode Harmonic Palette */
+.light {
+  --color-canvas: 248 250 252;
+  --color-surface: 248 250 252;
+  --color-surface-low: 241 245 249;
+  --color-surface-card: 255 255 255;
+  --color-surface-high: 226 232 240;
+  --color-surface-lowest: 241 245 249;
+  --color-border: 203 213 225;
+  --color-outline-variant: 148 163 184;
+  --color-primary: 2 132 199;
+  --color-primary-container: 14 165 233;
+  --color-on-primary: 255 255 255;
+  --color-on-primary-container: 255 255 255;
+  --color-on-surface: 15 23 42;
+  --color-on-surface-variant: 71 85 105;
+  --color-tertiary: 180 83 9;
+  --color-tertiary-container: 245 158 11;
+  --color-error: 185 28 28;
+  --color-error-container: 254 226 226;
+  --shadow-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-canvas text-on-surface font-sans text-body-md antialiased transition-colors duration-200;
+    overscroll-behavior-y: none;
+  }
+}
+
+@layer components {
+  .obsidian-card {
+    @apply bg-surface-container/80 backdrop-blur-md border border-hairline rounded-xl shadow-obsidian-card;
+  }
+
+  .obsidian-pill {
+    @apply bg-surface-container/80 backdrop-blur-xl border border-hairline rounded-full shadow-obsidian-pill;
+  }
+
+  .obsidian-input {
+    @apply w-full px-4 py-3 rounded-lg bg-surface-container-lowest border border-hairline text-on-surface placeholder:text-on-surface-variant/60 font-sans text-body-md transition-all focus:outline-none focus:border-primary-container focus:ring-[3px] focus:ring-primary-container/20;
+  }
+
+  .obsidian-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary-container text-on-primary-container font-sans text-body-sm font-semibold transition-all hover:brightness-110 hover:shadow-cyan-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .obsidian-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-surface-container/80 border border-hairline text-on-surface font-sans text-body-sm font-medium transition-all hover:border-primary-container/50 hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+}
