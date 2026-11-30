@@ -12,7 +12,7 @@ Este documento estabelece o perímetro funcional do **Pedro Fonseca Portfolio** 
 flowchart LR
     %% Atores externos ao sistema
     actor_visitor["👤 Visitante / Recrutador"]
-    actor_external_platforms["🌐 GitHub, Demos e Redes Sociais (Externo)"]
+    actor_external_platforms["🌐 GitHub, Site em Produção e Redes Sociais (Externo)"]
     actor_email_client["📧 Cliente de E-mail (Externo)"]
 
     %% Perimetro do sistema
@@ -23,10 +23,10 @@ flowchart LR
         uc_toggle_theme(["Alternar Tema Escuro e Claro"])
         uc_select_locale(["Selecionar Idioma (PT-BR, EN, ES)"])
         uc_view_profile(["Consultar Hero, Trajetória e Redes Sociais"])
-        uc_view_stack(["Explorar Stack Técnica e Categorias"])
+        uc_view_stack(["Explorar Stack Técnica por Domínios"])
         uc_view_projects(["Visualizar Projetos em Destaque"])
         uc_project_modal(["Inspecionar Detalhes do Projeto no Modal"])
-        uc_view_experience(["Consultar Experiências Profissionais"])
+        uc_view_experience(["Consultar Carreira, Formação e Certificações"])
         uc_testimonials(["Navegar no Carrossel de Recomendações"])
         uc_send_contact(["Enviar Mensagem pelo Formulário de Contato"])
         uc_validate_contact(["Validar Campos e Aplicar Rate Limit"])
@@ -70,12 +70,12 @@ flowchart LR
 | **Abrir Menu Mobile Responsivo** | Navegar em telas menores que `md`. | Alterna o drawer `#mobile-navigation-drawer` (`aria-expanded`), fechando automaticamente ao selecionar uma âncora ou pressionar `Escape`. |
 | **Retornar ao Topo da Página** | Voltar imediatamente ao Hero. | Botão de perfil na `Navbar` executa `window.scrollTo({ top: 0, behavior: 'smooth' })` e fecha o menu mobile se aberto. |
 | **Alternar Tema Escuro e Claro** | Ajustar o contraste visual conforme preferência. | `ThemeProvider` inicia em `dark` (padrão Obsidian Studio), alterna classe `dark`/`light` e `colorScheme` no elemento raiz `<html>` e persiste em `localStorage` (`portfolio-theme`). |
-| **Selecionar Idioma (PT-BR, EN, ES)** | Ler o portfólio no idioma preferido. | `LanguageProvider` alterna dinamicamente todo o conteúdo via `translations.js`, atualiza `<html lang="...">` e persiste em `localStorage` (`portfolio-locale`). Fecha menu ao clicar fora ou pressionar `Escape`. |
-| **Consultar Hero, Trajetória e Redes Sociais** | Conhecer o perfil técnico, disponibilidade em nuvem (GCP e OCI) e redes profissionais. | `HeroSection` apresenta disponibilidade, cargos e CTAs para `#projetos` e `#contato`; `AboutSection` exibe biografia e 6 links externos (`GitHub`, `LinkedIn`, `Instagram`, `Facebook`, `X / Twitter`, `Discord`) com `rel="noopener noreferrer"`. |
-| **Explorar Stack Técnica e Categorias** | Avaliar linguagens, frameworks e SGBDs dominados. | `TechSection` exibe 8 tecnologias (`JavaScript`, `Python`, `Java`, `React`, `Next.js`, `SQL Server`, `PostgreSQL`, `MySQL`) com fallback de badge monoespaçado em caso de erro no ícone. |
-| **Visualizar Projetos em Destaque** | Inspecionar soluções desenvolvidas (`Controle de orçamento`, `Portfolio`, `Golden Equation`). | `ProjectsSection` exibe badges de status (`Em Construção` / `Finalizado`), arte vetorial e acesso direto a **Código** e **Demo**. |
-| **Inspecionar Detalhes do Projeto no Modal** | Ler a descrição completa, preview real e stack integral de um projeto. | `ProjectModal` abre como diálogo acessível (`role="dialog"`, `aria-modal="true"`), fecha via botão fechar, clique no backdrop ou tecla `Escape`. |
-| **Consultar Experiências Profissionais** | Conhecer atuação corporativa em **O2B** e **Dotz**. | `ExperienceSection` renderiza cartões com resumo de atuação e logotipo oficial com fallback tipográfico. |
+| **Selecionar Idioma (PT-BR, EN, ES)** | Ler o portfólio no idioma preferido. | `LanguageProvider` alterna dinamicamente todo o conteúdo via `translations.js`, atualiza `<html lang="...">`, sincroniza `document.title` com `meta.title` e persiste em `localStorage` (`portfolio-locale`). Fecha menu ao clicar fora ou pressionar `Escape`. |
+| **Consultar Hero, Trajetória e Redes Sociais** | Conhecer o perfil técnico, atuação em back-end/multicloud e redes profissionais. | `HeroSection` apresenta disponibilidade, 3 chips dinâmicos de atuação (`Desenvolvedor Back-end`, `DBA / DBRE Multicloud`, `DevOps & AI-First`), badge técnico (`C# • Python • K8s • GCP & OCI`) e CTAs para `#projetos` e `#contato`; `AboutSection` exibe biografia (localização `Mogi das Cruzes, SP`, ADS concluído em `06/2026`) e 6 links externos (`GitHub`, `LinkedIn`, `Instagram`, `Facebook`, `X / Twitter`, `Discord`) com `rel="noopener noreferrer"`. |
+| **Explorar Stack Técnica por Domínios** | Avaliar linguagens, bancos de dados, cloud/DevOps e práticas AI-First dominadas. | `TechSection` exibe **22 tecnologias organizadas em 4 domínios** (`Backend & Frontend`, `Dados & Cache`, `Cloud & DevOps`, `Arquitetura, Observabilidade & AI-First`) a partir de `TECH_GROUPS`, com ícones PNG ou badges monoespaçados nativos (`iconPath: null`) e fallback em `onError`. |
+| **Visualizar Projetos em Destaque** | Inspecionar soluções desenvolvidas (`Easy Fin`, `Selo Fácil`, `Nievo-AI`, `Nievo-Sofia`). | `ProjectsSection` exibe grade 2x2 com badges de status (`Ativo`, `Em Produção`, `Em Construção`), arte esquemática `ProjectArtwork` (`compact`), badge **Código Privado** (`Lock`) quando `isPrivateCode: true` e ações condicionais para **Código** (GitHub) ou **Site Oficial** (`https://selofacil.com/`). |
+| **Inspecionar Detalhes do Projeto no Modal** | Ler a descrição completa, preview visual e stack integral de um projeto. | `ProjectModal` abre como diálogo acessível (`role="dialog"`, `aria-modal="true"`), exibe screenshot real (quando disponível, com fallback para `ProjectArtwork` `large`), chips `ProjectTechChip` (ícone PNG ou badge monoespaçado), indicador de código privado e fecha via botão fechar, clique no backdrop ou tecla `Escape`. |
+| **Consultar Carreira, Formação e Certificações** | Conhecer a trajetória profissional multi-cargo e as credenciais acadêmicas/técnicas. | `ExperienceSection` renderiza cartões em ordem cronológica reversa para **Dotz** (2 cargos: Desenvolvedor Back-end e DBA / DBRE), **Navya — Projeto Selo Fácil** (Tech Lead Full Stack) e **O2B** (2 cargos: Analista de Sistemas/Suporte e Estagiário) com logos ou monograma, além do sub-bloco integrado de **Formação Acadêmica** (ADS — Universidade Cruzeiro do Sul, concluído em Jun/2026), **Idiomas** (Português nativo e Inglês B1) e **4 Certificações técnicas** (`CERTIFICATIONS_META`). |
 | **Navegar no Carrossel de Recomendações** | Ler depoimentos de colegas e lideranças. | `TestimonialsSection` oferece controles anterior/próximo (`#rec-prev`, `#rec-next`), contador acessível (`aria-live="polite"`, formato `01 / 01`), desabilitação automática quando há apenas 1 item e fallback de avatar para iniciais. |
 | **Enviar Mensagem pelo Formulário de Contato** | Iniciar uma proposta ou conversa profissional. | `ContactSection` executa pré-validação via `validateContactPayload`, envia `POST /api/contact`, limpa os campos em caso de sucesso e exibe feedback acessível (`role="status"` ou `role="alert"`). |
 | **Validar Campos e Aplicar Rate Limit** | Proteger o canal contra dados inválidos e spam. | Validação dupla (cliente + servidor) com limites `CONTACT_LIMITS`, sanitização `sanitizeText` e cota de 5 requisições por 60 segundos por IP (`rateLimit.js`). |
@@ -93,6 +93,7 @@ flowchart LR
 - `script/src/components/sections/AboutSection.jsx`
 - `script/src/components/sections/TechSection.jsx`
 - `script/src/components/sections/ProjectsSection.jsx`
+- `script/src/components/ui/ProjectArtwork.jsx`
 - `script/src/components/ui/ProjectModal.jsx`
 - `script/src/components/sections/ExperienceSection.jsx`
 - `script/src/components/sections/TestimonialsSection.jsx`

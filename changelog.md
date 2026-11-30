@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ### Changelog
 
+2026-11-30 - [DOC] - Synchronize MkDocs architecture, use cases, and README with 2026 portfolio profile
+
+Detalhes:
+
+- Update Documentation/config/docs/index.md, portfolio-architecture.md, and portfolio-use-cases.md to document the 2026 profile, ProjectArtwork component, LanguageProvider document.title sync, grouped tech domains, multi-role experience timeline, and expanded 11-suite test coverage - pedrovotf - 2026-11-30 - N/A - PENDING
+- Update README.MD (PT-BR and EN sections) to align project overview, tech stack summary, featured projects, career timeline, and test counts - pedrovotf - 2026-11-30 - N/A - PENDING
+
 2026-11-30 - [NEW] - Update portfolio 2026 profile, grouped tech stack, featured projects artwork, multi-role experience, and Vitest suites
 
 Detalhes:

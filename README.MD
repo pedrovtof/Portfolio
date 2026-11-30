@@ -8,9 +8,9 @@ Lista:
 
 ## Introdução
 
-O código contido neste repositório corresponde ao **Portfólio do Desenvolvedor e Administrador de Banco de Dados Pedro Fonseca** (`v2.0.0`), localizado em `script/`.
+O código contido neste repositório corresponde ao **Portfólio de Pedro Fonseca — Desenvolvedor Back-end, DBA / DBRE Multicloud e Engenharia DevOps & AI-First** (`v2.0.0`), localizado em `script/`.
 
-A aplicação foi reconstruída sobre **Next.js 15 (App Router)**, **React 19**, **JavaScript** e **Tailwind CSS**, seguindo o Design System **Obsidian Studio** (Google Stitch MCP `projects/10916442710989272651`), preservando os 29 ativos reais do portfólio, com suporte a **tema escuro/claro**, **três idiomas (`pt-BR`, `en`, `es`)**, navegação flutuante com **scroll spy**, modal interativo de projetos, carrossel acessível de recomendações e endpoint dedicado **`POST /api/contact`**.
+A aplicação foi reconstruída sobre **Next.js 15 (App Router)**, **React 19**, **JavaScript** e **Tailwind CSS**, seguindo o Design System **Obsidian Studio** (Google Stitch MCP `projects/10916442710989272651`), preservando os 29 ativos reais do portfólio, com suporte a **tema escuro/claro**, **três idiomas (`pt-BR`, `en`, `es`)** com sincronização automática de `document.title`, navegação flutuante com **scroll spy**, **stack técnica agrupada em 4 domínios (22 tecnologias)**, **vitrine 2x2 de 4 projetos em destaque** (`Easy Fin`, `Selo Fácil`, `Nievo-AI` e `Nievo-Sofia`) com arte esquemática `ProjectArtwork` e modal interativo acessível, **linha do tempo profissional multi-cargo (`Dotz`, `Navya — Projeto Selo Fácil` e `O2B`) com formação, idiomas e certificações**, carrossel acessível de recomendações e endpoint dedicado **`POST /api/contact`**.
 
 ---
 
@@ -31,7 +31,7 @@ Principais frameworks e runtime:
 Principais bibliotecas e ferramentas de qualidade:
 
 * `lucide-react` (ícones vetoriais)
-* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (suíte com 8 arquivos e 31 testes automatizados)
+* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (suíte com 11 arquivos e 40 testes automatizados)
 * `eslint` + `eslint-config-next` (`next/core-web-vitals`)
 * `postcss` + `autoprefixer`
 
@@ -147,9 +147,9 @@ This project has an official partnership with:
 
 * None
 
-The code in this repository is the **Developer & Database Administrator Portfolio of Pedro Fonseca** (`v2.0.0`), located inside `script/`.
+The code in this repository is the **Portfolio of Pedro Fonseca — Backend Developer, Multicloud DBA / DBRE & DevOps / AI-First Engineer** (`v2.0.0`), located inside `script/`.
 
-The application has been rebuilt using **Next.js 15 (App Router)**, **React 19**, **JavaScript**, and **Tailwind CSS**, implementing the **Obsidian Studio** Design System (Google Stitch MCP `projects/10916442710989272651`), preserving all 29 original static assets, with **dark/light theme persistence**, **trilingual localization (`pt-BR`, `en`, `es`)**, a floating glassmorphic **scroll-spy navbar**, an accessible project detail modal, a recommendations carousel, and a dedicated **`POST /api/contact`** API endpoint.
+The application has been rebuilt using **Next.js 15 (App Router)**, **React 19**, **JavaScript**, and **Tailwind CSS**, implementing the **Obsidian Studio** Design System (Google Stitch MCP `projects/10916442710989272651`), preserving all 29 original static assets, with **dark/light theme persistence**, **trilingual localization (`pt-BR`, `en`, `es`)** with automatic `document.title` sync, a floating glassmorphic **scroll-spy navbar**, a **4-domain grouped technical stack (22 technologies)**, a **2x2 showcase of 4 featured projects** (`Easy Fin`, `Selo Fácil`, `Nievo-AI`, and `Nievo-Sofia`) with bespoke `ProjectArtwork` schematics and an accessible detail modal, a **reverse-chronological multi-role career timeline (`Dotz`, `Navya — Projeto Selo Fácil`, and `O2B`) with education, languages, and certifications**, an accessible recommendations carousel, and a dedicated **`POST /api/contact`** API endpoint.
 
 ## Technologies
 
@@ -168,7 +168,7 @@ Main frameworks and runtime:
 Key libraries and quality tooling:
 
 * `lucide-react` (vector iconography)
-* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (8 test suites / 31 automated tests)
+* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (11 test suites / 40 automated tests)
 * `eslint` + `eslint-config-next` (`next/core-web-vitals`)
 * `postcss` + `autoprefixer`
 

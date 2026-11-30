@@ -6,7 +6,7 @@ Bem-vindo à documentação arquitetural do **Pedro Fonseca Portfolio** (`v2.0.0
 
 ## 1. Visão Geral da Arquitetura
 
-O portfólio apresenta a trajetória profissional de Pedro Fonseca em Engenharia de Dados, Administração de Bancos de Dados em Nuvem (GCP e OCI) e Desenvolvimento Backend, combinando uma experiência editorial responsiva com um endpoint dedicado de validação e contato (`POST /api/contact`).
+O portfólio apresenta a trajetória profissional de Pedro Fonseca como **Desenvolvedor Back-end** (Dotz), **DBA / DBRE Multicloud** (GCP, OCI e AWS) e engenheiro **DevOps & AI-First**, combinando uma experiência editorial responsiva (stack técnica em 4 domínios, 4 projetos em destaque, linha do tempo profissional multi-cargo e bloco de formação, idiomas e certificações) com um endpoint dedicado de validação e contato (`POST /api/contact`).
 
 | Dimensão | Especificação |
 | :--- | :--- |
@@ -14,12 +14,12 @@ O portfólio apresenta a trajetória profissional de Pedro Fonseca em Engenharia
 | **Linguagem e Estilo** | JavaScript (ESM), Tailwind CSS `^3.4.17` (`3.4.19`) e `lucide-react` |
 | **Design System** | **Obsidian Studio** (Google Stitch MCP `projects/10916442710989272651`) — Dark Mode padrão + paleta harmônica Light Mode |
 | **Tipografia** | `Space Grotesk` (display), `Inter` (corpo/UI) e `JetBrains Mono` (índices técnicos e badges) via `next/font/google` |
-| **Internacionalização** | Suporte nativo a `pt-BR`, `en` e `es` com persistência em `localStorage` (`portfolio-locale`) |
+| **Internacionalização** | Suporte nativo a `pt-BR`, `en` e `es` com persistência em `localStorage` (`portfolio-locale`), atualização de `<html lang>` e sincronização automática de `document.title` (`meta.title`) |
 | **Tema** | Alternância Dark/Light com persistência em `localStorage` (`portfolio-theme`) |
 | **Endpoint HTTP** | `POST /api/contact` com rate limiting em memória (5 req / 60s por IP), limite de 10 KB, sanitização, códigos de erro estruturados e geração de `mailtoUrl` |
 | **Banco de Dados** | **Não aplicável** — aplicação stateless sem persistência SQL/NoSQL ou migrações (sem diagrama DBML) |
 | **Ativos Estáticos** | 29 ativos reais preservados em `script/public/` (`favicon.ico`, retratos, previews de projetos, logos de empresas e ícones de tecnologias) |
-| **Qualidade e CI** | ESLint (`next/core-web-vitals`), Vitest + React Testing Library (8 suites / 31 testes) e workflow `.github/workflows/nextjs.yml` (Node 20) |
+| **Qualidade e CI** | ESLint (`next/core-web-vitals`), Vitest + React Testing Library (11 suítes / 40 testes) e workflow `.github/workflows/nextjs.yml` (Node 20) |
 
 ---
 
@@ -60,9 +60,9 @@ script/
 │   ├── components/
 │   │   ├── layout/                      # Navbar.jsx e Footer.jsx
 │   │   ├── sections/                    # Hero, About, Tech, Projects, Experience, Testimonials, Contact
-│   │   └── ui/                          # SectionHeader.jsx, ProjectModal.jsx, SocialIcons.jsx
+│   │   └── ui/                          # SectionHeader.jsx, ProjectArtwork.jsx, ProjectModal.jsx, SocialIcons.jsx
 │   ├── data/
-│   │   ├── portfolioData.js             # Catálogo estático (links, fotos, stack, projetos, marcas)
+│   │   ├── portfolioData.js             # Catálogo estático (links, fotos, TECH_GROUPS, projetos, marcas e certificações)
 │   │   └── translations.js              # Dicionário i18n (pt-BR, en, es) e getTranslations()
 │   ├── hooks/
 │   │   └── useActiveSection.js          # Scroll spy via IntersectionObserver + fallback scroll
@@ -72,8 +72,8 @@ script/
 │   ├── providers/
 │   │   ├── AppProviders.jsx             # Composição de contextos client-side
 │   │   ├── ThemeProvider.jsx            # Estado de tema dark/light e persistência localStorage
-│   │   └── LanguageProvider.jsx         # Estado de idioma e persistência localStorage
-│   └── __tests__/                       # 8 suítes Vitest + React Testing Library (31 testes)
+│   │   └── LanguageProvider.jsx         # Estado de idioma, sincronização de document.title e persistência localStorage
+│   └── __tests__/                       # 11 suítes Vitest + React Testing Library (40 testes)
 ├── .env.example                         # Modelo não sensível (CONTACT_RECIPIENT_EMAIL)
 ├── eslint.config.mjs                    # Configuração ESLint Flat Compat (next/core-web-vitals)
 ├── next.config.mjs                      # Configuração Next.js (reactStrictMode, images.unoptimized)

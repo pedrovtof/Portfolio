@@ -77,9 +77,11 @@ classDiagram
         +Object PORTFOLIO_PHOTOS
         +List~String~ NAV_SECTION_IDS
         +List~Object~ SOCIAL_LINKS
+        +List~Object~ TECH_GROUPS
         +List~Object~ TECH_STACK
         +List~Object~ PROJECTS_META
         +List~Object~ EXPERIENCE_BRANDS
+        +List~Object~ CERTIFICATIONS_META
     }
 
     class TranslationsCatalog {
@@ -135,6 +137,7 @@ classDiagram
         -String DEFAULT_LOCALE
         -String locale
         +Object t
+        -applyDocumentLocale(locale: String) void
         +setLocale(nextLocale: String) void
         +useLanguage() LanguageContext
     }
@@ -164,6 +167,7 @@ classDiagram
 
     class HeroSection {
         <<service>>
+        -List~Component~ ROLE_ICONS
         +HeroSection() JSX
     }
 
@@ -180,6 +184,7 @@ classDiagram
     class ProjectsSection {
         <<service>>
         -String selectedProjectId
+        -getCardStatusClasses(statusType: String) String
         +ProjectsSection() JSX
     }
 
@@ -209,8 +214,15 @@ classDiagram
         +SectionHeader(eyebrow: String, title: String, description: String, rightSlot: ReactNode) JSX
     }
 
+    class ProjectArtwork {
+        <<value_object>>
+        +ProjectArtwork(type: String, variant: String) JSX
+    }
+
     class ProjectModal {
         <<service>>
+        -boolean previewFailed
+        -getStatusBadgeClasses(statusType: String) String
         +ProjectModal(project: Object, labels: Object, onClose: Function) JSX
     }
 
@@ -240,7 +252,9 @@ classDiagram
     AboutSection ..> SocialIcon : renderiza icones sociais
     TechSection ..> SectionHeader : cabecalho editorial
     ProjectsSection ..> SectionHeader : cabecalho editorial
+    ProjectsSection ..> ProjectArtwork : arte compacta nos cards
     ProjectsSection "1" *-- "0..1" ProjectModal : exibe detalhes
+    ProjectModal ..> ProjectArtwork : fallback visual large
     ExperienceSection ..> SectionHeader : cabecalho editorial
     TestimonialsSection ..> SectionHeader : cabecalho com controles
     ContactSection ..> LanguageProvider : useLanguage
@@ -257,19 +271,23 @@ classDiagram
 | `src/app/api/contact/route.js` | `POST` | Processa `POST /api/contact` aplicando rate limit por IP, limite de tamanho (10 KB), parsing JSON, validação, montagem de `mailtoUrl` e resposta padronizada. |
 | `src/lib/contactValidation.js` | `ContactErrorCode`, `CONTACT_LIMITS`, `sanitizeText`, `getContactErrorMessage`, `validateContactPayload`, `buildContactMailtoUrl` | Contrato compartilhado entre frontend (`ContactSection`) e API (`route.js`), assegurando consistência nos códigos `1001`–`1008` e mensagens em `pt-BR`, `en` e `es`. |
 | `src/lib/rateLimit.js` | `checkRateLimit`, `resetRateLimitStore` | Limitador sliding-window em memória (`DEFAULT_MAX_REQUESTS = 5`, `DEFAULT_WINDOW_MS = 60000`) com cálculo de `retryAfterSeconds` e reset isolado para testes. |
-| `src/data/portfolioData.js` | `DEFAULT_CONTACT_EMAIL`, `PORTFOLIO_PHOTOS`, `NAV_SECTION_IDS`, `SOCIAL_LINKS`, `TECH_STACK`, `PROJECTS_META`, `EXPERIENCE_BRANDS` | Fonte única de verdade para links reais, caminhos de ativos em `/images/*` e âncoras de navegação. |
-| `src/data/translations.js` | `SUPPORTED_LOCALES`, `LOCALE_OPTIONS`, `translations`, `getTranslations` | Dicionário trilíngue (`pt-BR`, `en`, `es`) com fallback seguro para `pt-BR`. |
+| `src/data/portfolioData.js` | `DEFAULT_CONTACT_EMAIL`, `PORTFOLIO_PHOTOS`, `NAV_SECTION_IDS`, `SOCIAL_LINKS`, `TECH_GROUPS`, `TECH_STACK`, `PROJECTS_META`, `EXPERIENCE_BRANDS`, `CERTIFICATIONS_META` | Fonte única de verdade para links reais, caminhos de ativos em `/images/*`, âncoras de navegação, 4 grupos de stack técnica (`TECH_GROUPS`, 22 tecnologias com `TECH_STACK` derivado), 4 projetos em destaque, empresas em ordem cronológica reversa (`dotz`, `navya`, `o2b`) e certificações (`CERTIFICATIONS_META`). |
+| `src/data/translations.js` | `SUPPORTED_LOCALES`, `LOCALE_OPTIONS`, `translations`, `getTranslations` | Dicionário trilíngue (`pt-BR`, `en`, `es`) com paridade completa entre seções, metadados SEO (`meta.title`/`meta.description`) e fallback seguro para `pt-BR`. |
 | `src/providers/ThemeProvider.jsx` | `ThemeProvider`, `useTheme` | Gerencia classe `dark`/`light` em `document.documentElement`, `colorScheme` e persistência sob `portfolio-theme`. |
-| `src/providers/LanguageProvider.jsx` | `LanguageProvider`, `useLanguage` | Gerencia idioma ativo, atualiza `document.documentElement.lang` e persiste sob `portfolio-locale`. |
+| `src/providers/LanguageProvider.jsx` | `LanguageProvider`, `useLanguage` | Gerencia idioma ativo, atualiza `document.documentElement.lang`, sincroniza `document.title` com `meta.title` do idioma selecionado (`applyDocumentLocale`) e persiste sob `portfolio-locale`. |
 | `src/hooks/useActiveSection.js` | `useActiveSection` | Combina `IntersectionObserver` (`rootMargin: '-25% 0px -55% 0px'`) com listener passivo de `scroll` para destacar a âncora visível na `Navbar`. |
-| `src/components/sections/ContactSection.jsx` | `ContactSection` | Formulário controlado (`subject`, `name`, `email`, `message`) com pré-validação client-side via `validateContactPayload`, envio `fetch('/api/contact')`, feedback acessível e link `mailto:`. |
-| `src/components/sections/ProjectsSection.jsx` e `src/components/ui/ProjectModal.jsx` | `ProjectsSection`, `ProjectModal` | Vitrine dos projetos (`easy-fin`, `portfolio`, `golden-equation`) com badges de status, gráficos vetoriais e modal acessível com preview, stack e fechamento via `Escape` ou clique no backdrop. |
+| `src/components/sections/HeroSection.jsx` | `HeroSection` | Banner principal Obsidian Studio com disponibilidade, 3 chips dinâmicos de atuação (`Code2`, `Database`, `Sparkles`), CTAs e badge flutuante Back-end & Multicloud. |
+| `src/components/sections/TechSection.jsx` | `TechSection` | Grade agrupada em 4 domínios (`TECH_GROUPS`, 22 tecnologias) com `TechCard`, suporte direto a badges monoespaçados (`iconPath: null`) e fallback automático em `onError`. |
+| `src/components/ui/ProjectArtwork.jsx` | `ProjectArtwork` | Arte arquitetural esquemática Obsidian Studio (`easyFinArchitecture`, `seloFacilErp`, `nievoAiAgents`, `nievoSofiaSocial`) nas variantes `compact` (cards) e `large` (fallback no modal quando `preview` é `null` ou falha). |
+| `src/components/sections/ProjectsSection.jsx` e `src/components/ui/ProjectModal.jsx` | `ProjectsSection`, `ProjectModal` | Vitrine em grade 2x2 de 4 projetos (`easy-fin`, `selo-facil`, `nievo-ai`, `nievo-sofia`) com badges de status (`active`, `production`, `inProgress`), `ProjectArtwork`, badge **Código Privado** (`Lock`), ações condicionais (`Código` / `Site Oficial`) e modal acessível com preview de screenshot ou `ProjectArtwork` (`large`), `ProjectTechChip` (ícone PNG ou badge monoespaçado) e fechamento via `Escape` ou clique no backdrop. |
+| `src/components/sections/ExperienceSection.jsx` | `ExperienceSection` | Linha do tempo profissional em ordem cronológica reversa (`Dotz` 2 cargos, `Navya — Projeto Selo Fácil`, `O2B` 2 cargos) via `ExperienceCard` com logos/monograma e sub-bloco integrado de **Formação Acadêmica, Idiomas e Certificações** (`CERTIFICATIONS_META`). |
 | `src/components/sections/TestimonialsSection.jsx` | `TestimonialsSection` | Carrossel acessível de recomendações com contador zero-padded (`01 / 01`), `aria-live="polite"` e fallback automático de avatar por iniciais. |
+| `src/components/sections/ContactSection.jsx` | `ContactSection` | Formulário controlado (`subject`, `name`, `email`, `message`) com pré-validação client-side via `validateContactPayload`, envio `fetch('/api/contact')`, feedback acessível e link `mailto:`. |
 
 ### 3.2 Tratamento de Erros e Resiliência
 
 - **Fallback de armazenamento local**: tanto `ThemeProvider` quanto `LanguageProvider` encapsulam leituras e escritas de `window.localStorage` em blocos `try/catch`, evitando falhas em navegação privada ou ambientes restritos.
-- **Fallback visual de imagens**: `TechSection` (`TechCard`), `ExperienceSection` (`BrandCard`) e `TestimonialsSection` tratam `onError` em imagens exibindo badges monoespaçados, tipografia ou iniciais do autor.
+- **Fallback visual de imagens e previews**: `TechSection` (`TechCard`), `ExperienceSection` (`ExperienceCard`), `ProjectModal` (`ProjectTechChip` e `previewFailed` com fallback para `ProjectArtwork` `variant="large"`) e `TestimonialsSection` tratam `iconPath: null`, `preview: null` ou falhas `onError`, exibindo badges monoespaçados, arte arquitetural, monogramas tipográficos ou iniciais do autor.
 - **Validação em duas camadas**: `ContactSection` valida antes da requisição de rede e o Route Handler `POST /api/contact` revalida integralmente no servidor contra envios diretos ou maliciosos.
 
 ### 3.3 Arquivos Relacionados
@@ -289,6 +307,7 @@ classDiagram
 - `script/src/components/layout/Navbar.jsx`
 - `script/src/components/layout/Footer.jsx`
 - `script/src/components/ui/SectionHeader.jsx`
+- `script/src/components/ui/ProjectArtwork.jsx`
 - `script/src/components/ui/ProjectModal.jsx`
 - `script/src/components/ui/SocialIcons.jsx`
 - `script/src/components/sections/HeroSection.jsx`
