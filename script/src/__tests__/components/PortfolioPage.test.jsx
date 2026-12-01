@@ -97,6 +97,11 @@ describe('HomePage integration', () => {
     expect(screen.getByRole('heading', { name: 'Recomendações' })).toBeInTheDocument();
     expect(screen.getByText('Victor Machado')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Contato' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Entrar em contato' })).toHaveAttribute(
+      'href',
+      '#contato'
+    );
+    expect(document.getElementById('contato')).toBeInTheDocument();
     expect(screen.getByText('©pedrovotf')).toBeInTheDocument();
     expect(screen.getByText('Engenharia Backend, Cloud & Dados')).toBeInTheDocument();
     expect(screen.queryByText(/obsidian studio/i)).not.toBeInTheDocument();

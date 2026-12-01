@@ -205,33 +205,32 @@ export function buildContactMailtoUrl({
 }
 
 /**
- * Triggers the visitor's default email client for a validated mailto URL using
- * a transient hidden anchor element executed synchronously inside a user gesture.
+ * Triggers the visitor's default email client for a validated mailto URL by
+ * assigning window.location.href directly inside the user's submit gesture.
  *
  * @param {string} mailtoUrl - Encoded mailto URL starting with "mailto:".
- * @returns {boolean} True when the mailto anchor click was dispatched, false otherwise.
+ * @param {{ location?: { href?: string } }} [targetWindow] - Target window object (defaults to the global browser window when available).
+ * @returns {boolean} True when the mailto navigation was assigned, false otherwise.
  */
-export function openMailtoUrl(mailtoUrl) {
+export function openMailtoUrl(
+  mailtoUrl,
+  targetWindow = typeof window !== 'undefined' ? window : undefined
+) {
   if (
     typeof mailtoUrl !== 'string' ||
     !mailtoUrl.startsWith('mailto:') ||
-    typeof document === 'undefined' ||
-    !document.body
+    mailtoUrl.slice('mailto:'.length).trim().length === 0 ||
+    /[\r\n]/.test(mailtoUrl) ||
+    !targetWindow ||
+    !targetWindow.location
   ) {
     return false;
   }
 
-  const anchor = document.createElement('a');
-  anchor.href = mailtoUrl;
-  anchor.style.display = 'none';
-  document.body.appendChild(anchor);
-
   try {
-    anchor.click();
+    targetWindow.location.href = mailtoUrl;
     return true;
-  } finally {
-    if (anchor.parentNode) {
-      anchor.parentNode.removeChild(anchor);
-    }
+  } catch {
+    return false;
   }
 }

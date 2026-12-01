@@ -28,7 +28,7 @@ classDiagram
         +getContactErrorMessage(errorCode: String, locale: String) String
         +validateContactPayload(payload: Object, locale: String) ValidationOutcome
         +buildContactMailtoUrl(params: MailtoParams) MailtoDetails
-        +openMailtoUrl(mailtoUrl: String) boolean
+        +openMailtoUrl(mailtoUrl: String, targetWindow: Object) boolean
     }
 
     class ContactErrorCode {
@@ -74,9 +74,14 @@ classDiagram
 
     class ContactSection {
         <<service>>
+        +int MAILTO_COOLDOWN_MS
         -Object form
         -Map fieldErrors
         -Object statusFeedback
+        -boolean isSubmitting
+        -Object cooldownTimerRef
+        -handleFieldChange(field: String) Function
+        -handleSubmit(event: FormEvent) void
         +ContactSection(onOpenMailto: Function) JSX
     }
 
@@ -187,9 +192,12 @@ classDiagram
 
     class ContactSection {
         <<service>>
+        +int MAILTO_COOLDOWN_MS
         -Object form
         -Map fieldErrors
         -Object statusFeedback
+        -boolean isSubmitting
+        -Object cooldownTimerRef
         +ContactSection(onOpenMailto: Function) JSX
     }
 
@@ -219,7 +227,7 @@ classDiagram
         <<service>>
         +validateContactPayload(payload: Object, locale: String) ValidationOutcome
         +buildContactMailtoUrl(params: MailtoParams) MailtoDetails
-        +openMailtoUrl(mailtoUrl: String) boolean
+        +openMailtoUrl(mailtoUrl: String, targetWindow: Object) boolean
     }
 
     RootLayout "1" *-- "1" AppProviders : envolve aplicacao
@@ -260,9 +268,9 @@ classDiagram
 
 | Módulo | Símbolos Exportados | Responsabilidade |
 | :--- | :--- | :--- |
-| `src/lib/contactValidation.js` | `ContactErrorCode`, `CONTACT_LIMITS`, `sanitizeText`, `getContactErrorMessage`, `validateContactPayload`, `buildContactMailtoUrl`, `openMailtoUrl` | Regras de contato executadas no navegador: sanitização, validação acumulativa com códigos `1002`–`1006` e mensagens em `pt-BR`, `en` e `es`, montagem do `mailto:` com prefixo de assunto localizado e abertura do cliente de e-mail por meio de uma âncora oculta temporária, removida em bloco `finally`. |
+| `src/lib/contactValidation.js` | `ContactErrorCode`, `CONTACT_LIMITS`, `sanitizeText`, `getContactErrorMessage`, `validateContactPayload`, `buildContactMailtoUrl`, `openMailtoUrl` | Regras de contato executadas no navegador: sanitização, validação acumulativa com códigos `1002`–`1006` e mensagens em `pt-BR`, `en` e `es`, montagem do `mailto:` com prefixo de assunto localizado e abertura direta do cliente de e-mail via `openMailtoUrl(mailtoUrl, targetWindow)` atribuindo `targetWindow.location.href` em bloco `try/catch` após validar esquema `mailto:`, destino não vazio, ausência de `\r`/`\n` e disponibilidade de `targetWindow.location`. |
 | `src/data/portfolioData.js` | `DEFAULT_CONTACT_EMAIL`, `PORTFOLIO_PHOTOS`, `NAV_SECTION_IDS`, `SOCIAL_LINKS`, `TECH_GROUPS`, `TECH_STACK`, `PROJECTS_META`, `EXPERIENCE_BRANDS`, `CERTIFICATIONS_META` | Fonte única de verdade para links reais, caminhos de ativos em `/images/*`, âncoras de navegação, 4 grupos de stack técnica (`TECH_GROUPS`, 22 tecnologias com `TECH_STACK` derivado), 4 projetos em destaque, empresas em ordem cronológica reversa (`dotz`, `navya`, `o2b`) e certificações (`CERTIFICATIONS_META`). |
-| `src/data/translations.js` | `SUPPORTED_LOCALES`, `LOCALE_OPTIONS`, `translations`, `getTranslations` | Dicionário trilíngue (`pt-BR`, `en`, `es`) com paridade completa entre seções, metadados SEO (`meta.title`/`meta.description`) e fallback seguro para `pt-BR`. |
+| `src/data/translations.js` | `SUPPORTED_LOCALES`, `LOCALE_OPTIONS`, `translations`, `getTranslations` | Dicionário trilíngue (`pt-BR`, `en`, `es`) com paridade completa entre seções (incluindo `contact.submittingButton` e `contact.feedback.error`), metadados SEO (`meta.title`/`meta.description`) e fallback seguro para `pt-BR`. |
 | `src/providers/ThemeProvider.jsx` | `ThemeProvider`, `useTheme` | Gerencia classe `dark`/`light` em `document.documentElement`, `colorScheme` e persistência sob `portfolio-theme`. |
 | `src/providers/LanguageProvider.jsx` | `LanguageProvider`, `useLanguage` | Gerencia idioma ativo, atualiza `document.documentElement.lang`, sincroniza `document.title` com `meta.title` do idioma selecionado (`applyDocumentLocale`) e persiste sob `portfolio-locale`. |
 | `src/hooks/useActiveSection.js` | `useActiveSection` | Combina `IntersectionObserver` (`rootMargin: '-25% 0px -55% 0px'`) com listener passivo de `scroll` para destacar a âncora visível na `Navbar`. |
@@ -272,13 +280,13 @@ classDiagram
 | `src/components/sections/ProjectsSection.jsx` e `src/components/ui/ProjectModal.jsx` | `ProjectsSection`, `ProjectModal` | Vitrine em grade 2x2 de 4 projetos (`easy-fin`, `selo-facil`, `nievo-ai`, `nievo-sofia`) com badges de status (`active`, `production`, `inProgress`), `ProjectArtwork`, badge **Código Privado** (`Lock`), ações condicionais (`Código` / `Site Oficial`) e modal acessível com preview de screenshot ou `ProjectArtwork` (`large`), `ProjectTechChip` (ícone PNG ou badge monoespaçado) e fechamento via `Escape` ou clique no backdrop. |
 | `src/components/sections/ExperienceSection.jsx` | `ExperienceSection` | Linha do tempo profissional em ordem cronológica reversa (`Dotz` 2 cargos, `Navya — Projeto Selo Fácil`, `O2B` 2 cargos) via `ExperienceCard` com logos/monograma e sub-bloco integrado de **Formação Acadêmica, Idiomas e Certificações** (`CERTIFICATIONS_META`). |
 | `src/components/sections/TestimonialsSection.jsx` | `TestimonialsSection` | Carrossel acessível de recomendações com contador zero-padded (`01 / 01`), `aria-live="polite"` e fallback automático de avatar por iniciais. |
-| `src/components/sections/ContactSection.jsx` | `ContactSection` | Formulário controlado (`subject`, `name`, `email`, `message`) com validação síncrona via `validateContactPayload`, montagem do `mailto:` via `buildContactMailtoUrl` e abertura imediata do cliente de e-mail via `onOpenMailto` (padrão `openMailtoUrl`). Em caso de sucesso, limpa o formulário e exibe um banner `role="status"` com link `mailto:` clicável de reserva; o endereço `pedrovotf@gmail.com` permanece visível abaixo do botão. |
+| `src/components/sections/ContactSection.jsx` | `ContactSection`, `MAILTO_COOLDOWN_MS` | Formulário controlado (`subject`, `name`, `email`, `message`) com validação síncrona via `validateContactPayload`, montagem do `mailto:` via `buildContactMailtoUrl` e disparo de `onOpenMailto` (padrão `openMailtoUrl`) em `try/catch`. Em falha de abertura (exceção ou retorno `false`), limpa `fieldErrors`, **preserva os campos preenchidos**, mantém o botão habilitado e exibe banner `role="alert"` (`t.contact.feedback.error`) com link `mailto:` clicável de reserva. Em sucesso, redefine o formulário, ativa o cooldown `isSubmitting` de `2000ms` (`MAILTO_COOLDOWN_MS`, com `aria-busy="true"`, ícone `Loader2`, texto `t.contact.submittingButton` e `clearTimeout` no `unmount`) e exibe banner `role="status"` com o mesmo link de reserva; `pedrovotf@gmail.com` permanece sempre visível abaixo do botão. |
 
 ### 3.2 Tratamento de Erros e Resiliência
 
 - **Fallback de armazenamento local**: tanto `ThemeProvider` quanto `LanguageProvider` encapsulam leituras e escritas de `window.localStorage` em blocos `try/catch`, evitando falhas em navegação privada ou ambientes restritos.
 - **Fallback visual de imagens e previews**: `TechSection` (`TechCard`), `ExperienceSection` (`ExperienceCard`), `ProjectModal` (`ProjectTechChip` e `previewFailed` com fallback para `ProjectArtwork` `variant="large"`) e `TestimonialsSection` tratam `iconPath: null`, `preview: null` ou falhas `onError`, exibindo badges monoespaçados, arte arquitetural, monogramas tipográficos ou iniciais do autor.
-- **Contato sem servidor**: `ContactSection` valida e sanitiza os dados no navegador e abre o cliente de e-mail do visitante; nenhuma informação é enviada para um backend próprio. Se o visitante não tiver um cliente de e-mail padrão configurado, a abertura do `mailto:` pode não ter efeito; por isso o banner de sucesso mantém um link clicável de reserva e o endereço de e-mail fica sempre visível.
+- **Contato sem servidor e resiliência de abertura**: `ContactSection` valida e sanitiza os dados no navegador e aciona `window.location.href` via `openMailtoUrl` dentro de `try/catch`, sem enviar dados para nenhum backend próprio. Entradas inválidas, alvo vazio, caracteres `\r`/`\n` ou falhas de navegação retornam `false` sem quebrar a página; nesse caso, `ContactSection` preserva os campos preenchidos, mantém o botão de envio habilitado e renderiza `role="alert"` com link `mailto:` clicável de reserva. Em sucesso, um cooldown de `2000ms` (`MAILTO_COOLDOWN_MS`, limpo automaticamente no `unmount`) evita submissões duplicadas enquanto o banner `role="status"` e o endereço `pedrovotf@gmail.com` seguem disponíveis caso não haja cliente de e-mail padrão configurado.
 
 ### 3.3 Arquivos Relacionados
 

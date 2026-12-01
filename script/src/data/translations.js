@@ -273,6 +273,7 @@ export const translations = {
         messagePlaceholder: 'Escreva sua mensagem...',
       },
       submitButton: 'Enviar',
+      submittingButton: 'Abrindo...',
       subjectPrefix: 'Portfólio proposta - ',
       openEmailClient: 'Abrir cliente de e-mail',
       directEmailHint:
@@ -280,6 +281,8 @@ export const translations = {
       feedback: {
         success:
           'Abrindo seu cliente de e-mail com a mensagem preenchida! Caso não abra automaticamente, clique no link abaixo ou escreva para pedrovotf@gmail.com.',
+        error:
+          'Não foi possível abrir seu cliente de e-mail automaticamente. Tente novamente usando o link abaixo ou escreva para pedrovotf@gmail.com.',
       },
     },
     footer: {
@@ -548,6 +551,7 @@ export const translations = {
         messagePlaceholder: 'Type your message here...',
       },
       submitButton: 'Submit',
+      submittingButton: 'Opening...',
       subjectPrefix: 'Portfolio inquiry - ',
       openEmailClient: 'Open email client',
       directEmailHint:
@@ -555,6 +559,8 @@ export const translations = {
       feedback: {
         success:
           'Opening your email client with your pre-filled message! If it does not open automatically, click the link below or write to pedrovotf@gmail.com.',
+        error:
+          'Could not open your email client automatically. Please try again using the link below or write to pedrovotf@gmail.com.',
       },
     },
     footer: {
@@ -823,6 +829,7 @@ export const translations = {
         messagePlaceholder: 'Escribe tu mensaje aquí...',
       },
       submitButton: 'Enviar',
+      submittingButton: 'Abriendo...',
       subjectPrefix: 'Consulta sobre el portafolio - ',
       openEmailClient: 'Abrir cliente de correo',
       directEmailHint:
@@ -830,6 +837,8 @@ export const translations = {
       feedback: {
         success:
           '¡Abriendo tu cliente de correo con el mensaje completado! Si no se abre automáticamente, haz clic en el enlace de abajo o escribe a pedrovotf@gmail.com.',
+        error:
+          'No se pudo abrir tu cliente de correo automáticamente. Inténtalo de nuevo usando el enlace de abajo o escribe a pedrovotf@gmail.com.',
       },
     },
     footer: {

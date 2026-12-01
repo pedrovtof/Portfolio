@@ -31,7 +31,7 @@ Principais frameworks e runtime:
 Principais bibliotecas e ferramentas de qualidade:
 
 * `lucide-react` (ícones vetoriais)
-* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (suíte com 9 arquivos e 40 testes automatizados)
+* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (suíte com 9 arquivos e 46 testes automatizados)
 * `eslint` + `eslint-config-next` (`next/core-web-vitals`)
 * `postcss` + `autoprefixer`
 
@@ -75,9 +75,9 @@ Principais auxiliares:
 O portfólio é um site **estático e totalmente client-side**, sem nenhuma API HTTP interna. O formulário da seção de contato (`script/src/components/sections/ContactSection.jsx`) funciona assim:
 
 * **Validação síncrona no navegador** (`script/src/lib/contactValidation.js`): `sanitizeText` limpa os campos e `validateContactPayload` aplica os limites de `CONTACT_LIMITS`, acumulando erros por campo com os códigos `1002 MISSING_REQUIRED_FIELDS`, `1003 INVALID_SUBJECT_LENGTH`, `1004 INVALID_NAME_LENGTH`, `1005 INVALID_MESSAGE_LENGTH` e `1006 INVALID_EMAIL_FORMAT`, com mensagens em `pt-BR`, `en` e `es`
-* **Abertura direta do e-mail**: com os dados válidos, `buildContactMailtoUrl` monta o link `mailto:` com prefixo de assunto localizado e `openMailtoUrl` abre imediatamente o cliente de e-mail padrão do visitante
-* **Link de reserva**: após o envio, um aviso acessível (`role="status"`) exibe um link `mailto:` clicável, e o endereço `pedrovotf@gmail.com` fica sempre visível abaixo do botão
-* **Limitação conhecida**: se o visitante não tiver um cliente de e-mail padrão configurado, a abertura do `mailto:` pode não ter efeito; nesse caso, basta usar o endereço exibido
+* **Abertura direta via `window.location.href`**: com os dados válidos, `buildContactMailtoUrl` monta o link `mailto:` com prefixo de assunto localizado e `openMailtoUrl` atribui `targetWindow.location.href` diretamente dentro do gesto de envio (validando esquema `mailto:`, destino não vazio, ausência de `\r`/`\n` e disponibilidade de `targetWindow.location`)
+* **Tratamento de falhas e proteção contra duplo envio**: o disparo de `onOpenMailto` roda dentro de `try/catch`. Se falhar ou retornar `false`, o formulário **preserva os dados digitados**, mantém o botão habilitado para nova tentativa e exibe um alerta acessível (`role="alert"`) com link `mailto:` clicável de reserva. Em caso de sucesso, limpa o formulário, exibe o aviso acessível (`role="status"`) com o mesmo link de reserva e aplica um cooldown de `2000ms` (`MAILTO_COOLDOWN_MS`, com `aria-busy="true"` e limpeza automática no `unmount`) para evitar submissões duplicadas
+* **Contato direto e limitação conhecida**: o endereço `pedrovotf@gmail.com` permanece sempre visível abaixo do botão; se o visitante não tiver um cliente de e-mail padrão configurado no sistema ou navegador, a abertura automática pode não ter efeito e o visitante pode usar o link clicável de reserva ou escrever diretamente para o endereço exibido
 
 ---
 
@@ -165,7 +165,7 @@ Main frameworks and runtime:
 Key libraries and quality tooling:
 
 * `lucide-react` (vector iconography)
-* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (9 test suites / 40 automated tests)
+* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (9 test suites / 46 automated tests)
 * `eslint` + `eslint-config-next` (`next/core-web-vitals`)
 * `postcss` + `autoprefixer`
 
@@ -207,9 +207,9 @@ Development tools:
 The portfolio is a **static, fully client-side** site with no internal HTTP API. The contact section form (`script/src/components/sections/ContactSection.jsx`) works as follows:
 
 * **Synchronous in-browser validation** (`script/src/lib/contactValidation.js`): `sanitizeText` cleans each field and `validateContactPayload` enforces `CONTACT_LIMITS`, collecting per-field errors with codes `1002 MISSING_REQUIRED_FIELDS`, `1003 INVALID_SUBJECT_LENGTH`, `1004 INVALID_NAME_LENGTH`, `1005 INVALID_MESSAGE_LENGTH`, and `1006 INVALID_EMAIL_FORMAT`, with messages in `pt-BR`, `en`, and `es`
-* **Direct email handoff**: once the input is valid, `buildContactMailtoUrl` builds a `mailto:` link with a localized subject prefix and `openMailtoUrl` immediately opens the visitor's default email client
-* **Fallback link**: after submitting, an accessible notice (`role="status"`) shows a clickable `mailto:` link, and the `pedrovotf@gmail.com` address always stays visible below the button
-* **Known limitation**: if the visitor has no default email client configured, opening the `mailto:` link may do nothing; in that case, the displayed address can be used directly
+* **Direct `window.location.href` handoff**: once the input is valid, `buildContactMailtoUrl` builds a `mailto:` link with a localized subject prefix and `openMailtoUrl` assigns `targetWindow.location.href` directly inside the submit gesture (guarding against empty targets, `\r`/`\n` injection, and unavailable `targetWindow.location`)
+* **Launch-error resilience & double-submit cooldown**: `onOpenMailto` runs inside `try/catch`; if it throws or returns `false`, the form **preserves all entered inputs**, keeps the submit button enabled for retry, and shows an accessible alert (`role="alert"`) with a clickable `mailto:` fallback link. On success, it clears the fields, shows a `role="status"` notice with the fallback link, and applies a `2000ms` cooldown (`MAILTO_COOLDOWN_MS`, with `aria-busy="true"` and unmount cleanup) to prevent accidental duplicate submissions
+* **Direct contact & known limitation**: the `pedrovotf@gmail.com` address always remains visible below the button; if the visitor has no default email client configured in the OS or browser, automatic opening may have no effect and the fallback link or displayed address can be used directly
 
 ## How to Run, Test & Build
 

@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { AlertCircle, CheckCircle2, Mail, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, Mail, Send } from 'lucide-react';
 import { DEFAULT_CONTACT_EMAIL, PORTFOLIO_PHOTOS } from '@/data/portfolioData';
 import { useLanguage } from '@/providers/LanguageProvider';
 import {
@@ -19,13 +19,20 @@ const INITIAL_FORM = {
 };
 
 /**
+ * Brief cooldown duration (in milliseconds) after launching the mailto handler
+ * to prevent accidental duplicate submissions while the email client opens.
+ */
+export const MAILTO_COOLDOWN_MS = 2000;
+
+/**
  * Contact section ("06 // Vamos conversar") providing a client-side validated
  * contact form that opens the visitor's default email client via a localized
- * mailto URL, renders accessible field errors and live status feedback with a
- * direct mailto fallback link, and showcases Pedro Fonseca's GCP event portrait.
+ * mailto URL, handles launch errors without discarding user input, guards
+ * against accidental double-submission during launch, and showcases Pedro
+ * Fonseca's GCP event portrait.
  *
  * @param {object} [props] - Component properties.
- * @param {(mailtoUrl: string) => void} [props.onOpenMailto=openMailtoUrl] - Callback invoked synchronously with the generated mailto URL upon valid submission.
+ * @param {(mailtoUrl: string) => boolean | void} [props.onOpenMailto=openMailtoUrl] - Callback invoked synchronously with the generated mailto URL upon valid submission.
  * @returns {JSX.Element} Contact form and editorial photo section.
  */
 export function ContactSection({ onOpenMailto = openMailtoUrl } = {}) {
@@ -33,7 +40,25 @@ export function ContactSection({ onOpenMailto = openMailtoUrl } = {}) {
   const [form, setForm] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
   const [statusFeedback, setStatusFeedback] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const cooldownTimerRef = useRef(null);
 
+  useEffect(() => {
+    return () => {
+      if (cooldownTimerRef.current !== null) {
+        clearTimeout(cooldownTimerRef.current);
+        cooldownTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  /**
+   * Creates an input change handler that updates a form field and clears its
+   * corresponding validation error as soon as the visitor edits the field.
+   *
+   * @param {string} field - Target form field key.
+   * @returns {(event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void} Change event listener.
+   */
   const handleFieldChange = (field) => (event) => {
     const value = event.target.value;
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -46,8 +71,19 @@ export function ContactSection({ onOpenMailto = openMailtoUrl } = {}) {
     }
   };
 
+  /**
+   * Validates the contact payload, constructs the localized mailto URL,
+   * launches the visitor's email client inside the submit gesture, and updates
+   * accessible status or error feedback accordingly.
+   *
+   * @param {React.FormEvent<HTMLFormElement>} event - Form submission event.
+   */
   const handleSubmit = (event) => {
     event.preventDefault();
+    if (isSubmitting) {
+      return;
+    }
+
     setStatusFeedback(null);
 
     const validation = validateContactPayload(form, locale);
@@ -65,16 +101,43 @@ export function ContactSection({ onOpenMailto = openMailtoUrl } = {}) {
       ...validation.data,
     });
 
-    onOpenMailto(mailtoDetails.mailtoUrl);
+    let launched = false;
+    try {
+      const result = onOpenMailto(mailtoDetails.mailtoUrl);
+      launched = result !== false;
+    } catch {
+      launched = false;
+    }
 
     setFieldErrors({});
+
+    if (!launched) {
+      setIsSubmitting(false);
+      setStatusFeedback({
+        type: 'error',
+        message: t.contact.feedback.error,
+        mailtoUrl: mailtoDetails.mailtoUrl,
+        recipient: mailtoDetails.recipient,
+      });
+      return;
+    }
+
     setForm(INITIAL_FORM);
+    setIsSubmitting(true);
     setStatusFeedback({
       type: 'success',
       message: t.contact.feedback.success,
       mailtoUrl: mailtoDetails.mailtoUrl,
       recipient: mailtoDetails.recipient,
     });
+
+    if (cooldownTimerRef.current !== null) {
+      clearTimeout(cooldownTimerRef.current);
+    }
+    cooldownTimerRef.current = setTimeout(() => {
+      setIsSubmitting(false);
+      cooldownTimerRef.current = null;
+    }, MAILTO_COOLDOWN_MS);
   };
 
   return (
@@ -233,11 +296,15 @@ export function ContactSection({ onOpenMailto = openMailtoUrl } = {}) {
                   <p className="font-sans text-body-sm">{statusFeedback.message}</p>
                 </div>
 
-                {statusFeedback.type === 'success' && statusFeedback.mailtoUrl ? (
+                {statusFeedback.mailtoUrl ? (
                   <div className="pl-7">
                     <a
                       href={statusFeedback.mailtoUrl}
-                      className="inline-flex items-center gap-1.5 font-mono text-label-sm text-primary hover:underline"
+                      className={`inline-flex items-center gap-1.5 font-mono text-label-sm ${
+                        statusFeedback.type === 'error'
+                          ? 'text-error underline underline-offset-2 hover:opacity-80'
+                          : 'text-primary hover:underline'
+                      }`}
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
                       {t.contact.openEmailClient}
@@ -250,10 +317,16 @@ export function ContactSection({ onOpenMailto = openMailtoUrl } = {}) {
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <button
                 type="submit"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
                 className="btn-primary px-8 py-3.5"
               >
-                {t.contact.submitButton}
-                <Send className="w-4 h-4" aria-hidden="true" />
+                {isSubmitting ? t.contact.submittingButton : t.contact.submitButton}
+                {isSubmitting ? (
+                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Send className="w-4 h-4" aria-hidden="true" />
+                )}
               </button>
 
               <p className="font-sans text-body-sm text-on-surface-variant">

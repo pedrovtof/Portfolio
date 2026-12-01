@@ -17,10 +17,10 @@ O portfólio apresenta a trajetória profissional de Pedro Fonseca como **Desenv
 | **Internacionalização** | Suporte nativo a `pt-BR`, `en` e `es` com persistência em `localStorage` (`portfolio-locale`), atualização de `<html lang>` e sincronização automática de `document.title` (`meta.title`) |
 | **Tema** | Alternância Dark/Light com persistência em `localStorage` (`portfolio-theme`) |
 | **Renderização** | Site estático e totalmente client-side, sem API HTTP interna — o `next build` gera apenas as rotas estáticas `/` e `/_not-found` |
-| **Contato** | Validação síncrona no navegador (`sanitizeText`, códigos `1002`–`1006`), montagem do `mailto:` localizado e abertura imediata do cliente de e-mail via `openMailtoUrl`, com link de reserva para `pedrovotf@gmail.com` |
+| **Contato** | Validação síncrona no navegador (`sanitizeText`, códigos `1002`–`1006`), montagem do `mailto:` localizado, abertura direta via `window.location.href` (`openMailtoUrl`), proteção contra falha de abertura mantendo os dados (`role="alert"` + link clicável) e cooldown de `2000ms` (`MAILTO_COOLDOWN_MS`), além do endereço `pedrovotf@gmail.com` sempre visível |
 | **Banco de Dados** | **Não aplicável** — aplicação estática sem persistência SQL/NoSQL ou migrações (sem diagrama DBML) |
 | **Ativos Estáticos** | 29 ativos reais preservados em `script/public/` (`favicon.ico`, retratos, previews de projetos, logos de empresas e ícones de tecnologias) |
-| **Qualidade e CI** | ESLint (`next/core-web-vitals`), Vitest + React Testing Library (9 suítes / 40 testes) e workflow `.github/workflows/nextjs.yml` (Node 20) |
+| **Qualidade e CI** | ESLint (`next/core-web-vitals`), Vitest + React Testing Library (9 suítes / 46 testes) e workflow `.github/workflows/nextjs.yml` (Node 20) |
 
 ---
 
@@ -30,8 +30,8 @@ O sistema visual do portfólio (originado no projeto Stitch MCP `projects/109164
 
 - **Superfícies tonais alternadas**: `canvas`, `surface-container-low`, `surface-container`, `surface-container-high` e `surface-container-lowest`, criando separação visual limpa entre as seis seções editoriais sem poluição visual.
 - **Acentos e estados**: `primary` / `primary-container` (ciano técnico para CTAs, estado ativo e indicadores de nuvem), `tertiary` / `tertiary-container` (âmbar para projetos em construção) e `error` / `error-container` (alertas acessíveis de validação).
-- **Componentes utilitários**: `.nav-pill` (navbar flutuante glassmórfica), `.surface-card` (cartões com highlight superior e backdrop blur), `.form-input`, `.btn-primary` e `.btn-secondary`.
-- **Respeito a acessibilidade**: suporte a `prefers-reduced-motion`, atributos ARIA (`aria-current`, `aria-live`, `aria-invalid`, `aria-describedby`, `role="dialog"`, `role="alert"`, `role="status"`) e fechamento por tecla `Escape` em menus e modais.
+- **Componentes utilitários**: `.nav-pill` (navbar flutuante glassmórfica), `.surface-card` (cartões com highlight superior e backdrop blur), `.form-input`, `.btn-primary` (com utilitários de estado desabilitado para o cooldown de envio) e `.btn-secondary`.
+- **Respeito a acessibilidade**: suporte a `prefers-reduced-motion`, atributos ARIA (`aria-current`, `aria-live`, `aria-invalid`, `aria-describedby`, `aria-busy`, `role="dialog"`, `role="alert"`, `role="status"`) e fechamento por tecla `Escape` em menus e modais.
 
 ---
 
@@ -41,7 +41,7 @@ O sistema visual do portfólio (originado no projeto Stitch MCP `projects/109164
 | :--- | :--- | :--- |
 | **Arquitetura** | [Módulos e Componentes](backend/domain/portfolio-architecture.md) | Diagramas de classe (`classDiagram`) do domínio de contato client-side (`contactValidation.js`, `ContactSection`) e da camada App Router/Providers/UI |
 | **Regras de Negócio** | [Casos de Uso do Portfólio](business-rules/portfolio-use-cases.md) | Diagrama de casos de uso (`flowchart LR`) cobrindo navegação com scroll spy, tema, idioma, projetos/modal, recomendações e contato |
-| **Regras de Negócio** | [Validação Client-Side e Abertura do mailto](business-rules/contact-policy-decision-flow.md) | Fluxograma de decisão (`flowchart TD`) detalhando sanitização, validação acumulativa (`1002`–`1006`), montagem e abertura do `mailto:` e feedback do formulário de contato |
+| **Regras de Negócio** | [Validação Client-Side e Abertura do mailto](business-rules/contact-policy-decision-flow.md) | Fluxograma de decisão (`flowchart TD`) detalhando cooldown de `2000ms`, sanitização, validação acumulativa (`1002`–`1006`), abertura via `window.location.href`, tratamento de falha preservando o formulário e feedback do contato |
 
 ---
 
@@ -70,7 +70,7 @@ script/
 │   │   ├── AppProviders.jsx             # Composição de contextos client-side
 │   │   ├── ThemeProvider.jsx            # Estado de tema dark/light e persistência localStorage
 │   │   └── LanguageProvider.jsx         # Estado de idioma, sincronização de document.title e persistência localStorage
-│   └── __tests__/                       # 9 suítes Vitest + React Testing Library (40 testes)
+│   └── __tests__/                       # 9 suítes Vitest + React Testing Library (46 testes)
 ├── eslint.config.mjs                    # Configuração ESLint Flat Compat (next/core-web-vitals)
 ├── next.config.mjs                      # Configuração Next.js (reactStrictMode, images.unoptimized)
 ├── tailwind.config.mjs                  # Mapeamento de tokens semânticos de design

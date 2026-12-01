@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ### Changelog
 
+2026-12-01 - [FIX] - Fix client-side mailto launch, error handling, and submission cooldown in contact form
+
+Detalhes:
+
+- Replace transient hidden anchor click in openMailtoUrl (script/src/lib/contactValidation.js) with direct window.location.href assignment inside try/catch with target window and CRLF validation - pedrovotf - 2026-12-01 - N/A - PENDING
+- Add MAILTO_COOLDOWN_MS (2000ms) double-submit guard with unmount cleanup and error handling preserving form inputs with accessible role="alert" and clickable mailto fallback link in ContactSection.jsx - pedrovotf - 2026-12-01 - N/A - PENDING
+- Add localized submittingButton and feedback.error translations (pt-BR, en, es), disabled utility styles for .btn-primary in globals.css, and update Vitest suites (9 files, 46 passing tests) - pedrovotf - 2026-12-01 - N/A - PENDING
+- Synchronize MkDocs diagrams and docs (contact-policy-decision-flow.md, portfolio-architecture.md, portfolio-use-cases.md, index.md) and README.MD with the updated mailto flow, error resilience, cooldown, and test counts - pedrovotf - 2026-12-01 - N/A - PENDING
+
 2026-12-01 - [OTHER] - Ignore editor-specific .vscode directory
 
 Detalhes:

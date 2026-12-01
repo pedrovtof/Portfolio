@@ -71,6 +71,11 @@ describe('translations dictionary synchronization', () => {
 
       expect(bundle.about.location).toBe('Mogi das Cruzes, SP');
       expect(bundle.hero.roles).toHaveLength(3);
+      expect(bundle.contact.submitButton).toBeTruthy();
+      expect(bundle.contact.submittingButton).toBeTruthy();
+      expect(bundle.contact.openEmailClient).toBeTruthy();
+      expect(bundle.contact.feedback.success).toBeTruthy();
+      expect(bundle.contact.feedback.error).toBeTruthy();
     }
   });
 

@@ -146,60 +146,89 @@ describe('contactValidation', () => {
     expect(decodedUrl).not.toContain('Email:');
   });
 
-  it('opens a valid mailto URL via a transient hidden anchor without target=_blank and removes it', () => {
-    const mailtoUrl = 'mailto:pedrovotf@gmail.com?subject=Teste&body=Ol%C3%A1';
-    let clickedAnchor = null;
-    let wasConnectedDuringClick = false;
-
-    const clickSpy = vi
-      .spyOn(HTMLAnchorElement.prototype, 'click')
-      .mockImplementation(function mockAnchorClick() {
-        clickedAnchor = this;
-        wasConnectedDuringClick = document.body.contains(this);
-      });
-
-    const opened = openMailtoUrl(mailtoUrl);
-
-    expect(opened).toBe(true);
-    expect(clickSpy).toHaveBeenCalledTimes(1);
-    expect(clickedAnchor).not.toBeNull();
-    expect(clickedAnchor.getAttribute('href')).toBe(mailtoUrl);
-    expect(clickedAnchor.style.display).toBe('none');
-    expect(clickedAnchor.getAttribute('target')).toBeNull();
-    expect(wasConnectedDuringClick).toBe(true);
-    expect(document.body.contains(clickedAnchor)).toBe(false);
-  });
-
-  it('removes the transient anchor even if click throws an error', () => {
-    const mailtoUrl = 'mailto:pedrovotf@gmail.com?subject=Erro';
-    const initialAnchorCount = document.body.querySelectorAll('a').length;
-
-    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {
-      throw new Error('Simulated click failure');
+  it('keeps message body single-encoded without double-encoding spaces or special characters', () => {
+    const result = buildContactMailtoUrl({
+      subject: 'Arquitetura & Dados?',
+      name: 'Pedro Fonseca',
+      message: 'Olá mundo!\n100% pronto para começar & testar?',
+      locale: 'es',
     });
 
-    expect(() => openMailtoUrl(mailtoUrl)).toThrow('Simulated click failure');
+    expect(result.mailtoUrl).not.toContain('%2520');
+    expect(result.mailtoUrl).not.toContain('%250A');
+
+    const parsed = new URL(result.mailtoUrl);
+    expect(parsed.protocol).toBe('mailto:');
+    expect(parsed.pathname).toBe('pedrovotf@gmail.com');
+    expect(parsed.searchParams.get('subject')).toBe(
+      'Consulta sobre el portafolio - Arquitetura & Dados?'
+    );
+    expect(parsed.searchParams.get('body')).toBe(
+      'From: Pedro Fonseca\n\nOlá mundo!\n100% pronto para começar & testar?'
+    );
+  });
+
+  it('opens a valid mailto URL by assigning targetWindow.location.href directly without creating DOM anchors', () => {
+    const mailtoUrl = 'mailto:pedrovotf@gmail.com?subject=Teste&body=Ol%C3%A1';
+    const initialAnchorCount = document.body.querySelectorAll('a').length;
+    const mockWindow = {
+      location: {
+        href: 'https://portfolio.local/',
+      },
+    };
+
+    const opened = openMailtoUrl(mailtoUrl, mockWindow);
+
+    expect(opened).toBe(true);
+    expect(mockWindow.location.href).toBe(mailtoUrl);
     expect(document.body.querySelectorAll('a')).toHaveLength(initialAnchorCount);
   });
 
-  it('safely ignores non-mailto and invalid URL inputs', () => {
-    const clickSpy = vi
-      .spyOn(HTMLAnchorElement.prototype, 'click')
-      .mockImplementation(() => {});
-    const initialAnchorCount = document.body.querySelectorAll('a').length;
+  it('returns false when assigning targetWindow.location.href throws an error', () => {
+    const mailtoUrl = 'mailto:pedrovotf@gmail.com?subject=Erro';
+    const mockWindow = {
+      location: {},
+    };
+
+    Object.defineProperty(mockWindow.location, 'href', {
+      set() {
+        throw new Error('Blocked mailto navigation');
+      },
+    });
+
+    expect(openMailtoUrl(mailtoUrl, mockWindow)).toBe(false);
+  });
+
+  it('returns false when targetWindow or targetWindow.location is unavailable', () => {
+    const mailtoUrl = 'mailto:pedrovotf@gmail.com?subject=Teste';
+
+    expect(openMailtoUrl(mailtoUrl, null)).toBe(false);
+    expect(openMailtoUrl(mailtoUrl, {})).toBe(false);
+  });
+
+  it('safely ignores invalid, empty-target, CRLF-injected, and non-mailto URL inputs', () => {
+    const hrefSetter = vi.fn();
+    const mockWindow = {
+      location: {},
+    };
+    Object.defineProperty(mockWindow.location, 'href', {
+      set: hrefSetter,
+    });
 
     for (const invalidUrl of [
       '',
+      'mailto:',
+      'mailto:   ',
+      'mailto:pedrovotf@gmail.com\r\nBcc:evil@example.com',
       'https://example.com',
       'javascript:alert(1)',
       null,
       undefined,
       123,
     ]) {
-      expect(openMailtoUrl(invalidUrl)).toBe(false);
+      expect(openMailtoUrl(invalidUrl, mockWindow)).toBe(false);
     }
 
-    expect(clickSpy).not.toHaveBeenCalled();
-    expect(document.body.querySelectorAll('a')).toHaveLength(initialAnchorCount);
+    expect(hrefSetter).not.toHaveBeenCalled();
   });
 });
