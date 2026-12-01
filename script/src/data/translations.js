@@ -273,16 +273,13 @@ export const translations = {
         messagePlaceholder: 'Escreva sua mensagem...',
       },
       submitButton: 'Enviar',
-      submittingButton: 'Enviando...',
       subjectPrefix: 'Portfólio proposta - ',
       openEmailClient: 'Abrir cliente de e-mail',
       directEmailHint:
         'Se preferir, você também pode abrir diretamente seu cliente de e-mail ou escrever para',
       feedback: {
         success:
-          'Mensagem validada e registrada com sucesso! Você pode abrir o cliente de e-mail ou enviar diretamente para pedrovotf@gmail.com.',
-        networkError:
-          'Não foi possível processar o envio agora. Tente novamente ou envie diretamente para pedrovotf@gmail.com.',
+          'Abrindo seu cliente de e-mail com a mensagem preenchida! Caso não abra automaticamente, clique no link abaixo ou escreva para pedrovotf@gmail.com.',
       },
     },
     footer: {
@@ -551,16 +548,13 @@ export const translations = {
         messagePlaceholder: 'Type your message here...',
       },
       submitButton: 'Submit',
-      submittingButton: 'Sending...',
       subjectPrefix: 'Portfolio inquiry - ',
       openEmailClient: 'Open email client',
       directEmailHint:
         'If you prefer, you can also open your email client directly or write to',
       feedback: {
         success:
-          'Message validated and submitted! You can also open your email client or write directly to pedrovotf@gmail.com.',
-        networkError:
-          'Could not process your submission right now. Please try again or email pedrovotf@gmail.com directly.',
+          'Opening your email client with your pre-filled message! If it does not open automatically, click the link below or write to pedrovotf@gmail.com.',
       },
     },
     footer: {
@@ -829,16 +823,13 @@ export const translations = {
         messagePlaceholder: 'Escribe tu mensaje aquí...',
       },
       submitButton: 'Enviar',
-      submittingButton: 'Enviando...',
       subjectPrefix: 'Consulta sobre el portafolio - ',
       openEmailClient: 'Abrir cliente de correo',
       directEmailHint:
         'Si lo prefieres, también puedes abrir tu cliente de correo o escribir directamente a',
       feedback: {
         success:
-          '¡Mensaje validado y enviado con éxito! También puedes abrir tu cliente de correo o escribir a pedrovotf@gmail.com.',
-        networkError:
-          'No fue posible procesar el envío ahora. Inténtalo de nuevo o escribe a pedrovotf@gmail.com.',
+          '¡Abriendo tu cliente de correo con el mensaje completado! Si no se abre automáticamente, haz clic en el enlace de abajo o escribe a pedrovotf@gmail.com.',
       },
     },
     footer: {

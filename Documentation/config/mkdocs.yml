@@ -1,5 +1,5 @@
 site_name: Pedro Fonseca Portfolio — Documentação
-site_description: Arquitetura, contratos de API, casos de uso, políticas de decisão e coleção Postman do portfólio Pedro Fonseca.
+site_description: Arquitetura, casos de uso e políticas de decisão do portfólio estático e client-side de Pedro Fonseca.
 docs_dir: docs
 repo_url: https://github.com/pedrovtof/Portfolio
 repo_name: pedrovtof/Portfolio
@@ -42,9 +42,6 @@ nav:
   - Início: index.md
   - Arquitetura:
       - Módulos e Componentes: backend/domain/portfolio-architecture.md
-  - API:
-      - POST /api/contact: api/endpoints/contact.md
-      - Coleção Postman (LOCAL e cURL): api/postman/index.md
   - Regras de Negócio:
       - Casos de Uso do Portfólio: business-rules/portfolio-use-cases.md
-      - Política de Validação e Rate Limit (Contato): business-rules/contact-policy-decision-flow.md
+      - Validação Client-Side e Abertura do mailto (Contato): business-rules/contact-policy-decision-flow.md

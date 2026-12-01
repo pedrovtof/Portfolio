@@ -1,15 +1,18 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { AppProviders } from '@/providers/AppProviders';
 import { ContactSection } from '@/components/sections/ContactSection';
+import { buildContactMailtoUrl } from '@/lib/contactValidation';
 
 describe('ContactSection', () => {
-  it('shows accessible validation errors when submitting empty required fields', async () => {
+  it('shows accessible validation errors when submitting empty required fields without opening mailto', async () => {
     const user = userEvent.setup();
+    const onOpenMailto = vi.fn();
+
     render(
       <AppProviders>
-        <ContactSection />
+        <ContactSection onOpenMailto={onOpenMailto} />
       </AppProviders>
     );
 
@@ -17,17 +20,26 @@ describe('ContactSection', () => {
 
     expect(screen.getByRole('alert')).toBeInTheDocument();
     expect(screen.getByLabelText('Assunto')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Assunto')).toHaveAttribute('aria-describedby', 'assunto-error');
     expect(screen.getByLabelText('Nome')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Nome')).toHaveAttribute('aria-describedby', 'nome-error');
     expect(screen.getByLabelText('Mensagem')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Mensagem')).toHaveAttribute('aria-describedby', 'mensagem-error');
+    expect(onOpenMailto).not.toHaveBeenCalled();
+
+    // Typing into a field clears its individual accessible error state
+    await user.type(screen.getByLabelText('Assunto'), 'Consultoria Cloud');
+    expect(screen.getByLabelText('Assunto')).toHaveAttribute('aria-invalid', 'false');
+    expect(screen.getByLabelText('Assunto')).not.toHaveAttribute('aria-describedby');
   });
 
-  it('rejects invalid optional email format before sending network request', async () => {
+  it('rejects invalid optional email format before triggering mailto', async () => {
     const user = userEvent.setup();
-    const fetchSpy = vi.spyOn(global, 'fetch');
+    const onOpenMailto = vi.fn();
 
     render(
       <AppProviders>
-        <ContactSection />
+        <ContactSection onOpenMailto={onOpenMailto} />
       </AppProviders>
     );
 
@@ -38,27 +50,21 @@ describe('ContactSection', () => {
     await user.click(screen.getByRole('button', { name: 'Enviar' }));
 
     expect(screen.getByRole('alert')).toHaveTextContent(/e-mail válido/i);
-    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(screen.getByLabelText('E-mail (opcional)')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('E-mail (opcional)')).toHaveAttribute(
+      'aria-describedby',
+      'email-error'
+    );
+    expect(onOpenMailto).not.toHaveBeenCalled();
   });
 
-  it('submits valid data to POST /api/contact, shows success feedback with mailto link, and resets form', async () => {
+  it('invokes onOpenMailto synchronously with encoded mailto URL, shows status feedback with fallback link, and resets form', async () => {
     const user = userEvent.setup();
-    const fetchMock = vi.spyOn(global, 'fetch').mockResolvedValueOnce({
-      ok: true,
-      json: async () => ({
-        ok: true,
-        code: 'CONTACT_SUBMITTED',
-        message: 'Mensagem validada e registrada com sucesso!',
-        data: {
-          recipient: 'pedrovotf@gmail.com',
-          mailtoUrl: 'mailto:pedrovotf@gmail.com?subject=Teste',
-        },
-      }),
-    });
+    const onOpenMailto = vi.fn();
 
     render(
       <AppProviders>
-        <ContactSection />
+        <ContactSection onOpenMailto={onOpenMailto} />
       </AppProviders>
     );
 
@@ -73,51 +79,72 @@ describe('ContactSection', () => {
     await user.type(messageInput, 'Vamos conversar sobre uma nova arquitetura web.');
     await user.click(screen.getByRole('button', { name: 'Enviar' }));
 
-    await waitFor(() => {
-      expect(screen.getByRole('status')).toHaveTextContent('Mensagem validada e registrada com sucesso!');
-    });
+    const expectedMailto = buildContactMailtoUrl({
+      recipient: 'pedrovotf@gmail.com',
+      subject: 'Projeto Next.js',
+      name: 'Fernanda Lima',
+      email: 'fernanda@studio.dev',
+      message: 'Vamos conversar sobre uma nova arquitetura web.',
+      locale: 'pt-BR',
+    }).mailtoUrl;
 
-    expect(fetchMock).toHaveBeenCalledWith(
-      '/api/contact',
-      expect.objectContaining({ method: 'POST' })
+    expect(onOpenMailto).toHaveBeenCalledTimes(1);
+    expect(onOpenMailto).toHaveBeenCalledWith(expectedMailto);
+
+    const statusBanner = screen.getByRole('status');
+    expect(statusBanner).toHaveTextContent(
+      'Abrindo seu cliente de e-mail com a mensagem preenchida! Caso não abra automaticamente, clique no link abaixo ou escreva para pedrovotf@gmail.com.'
     );
     expect(screen.getByRole('link', { name: 'Abrir cliente de e-mail' })).toHaveAttribute(
       'href',
-      'mailto:pedrovotf@gmail.com?subject=Teste'
+      expectedMailto
     );
+
     expect(subjectInput).toHaveValue('');
     expect(nameInput).toHaveValue('');
     expect(emailInput).toHaveValue('');
     expect(messageInput).toHaveValue('');
   });
 
-  it('shows accessible error alert when API returns an error or network fails', async () => {
+  it('renders an always-visible direct mailto link for pedrovotf@gmail.com', () => {
+    render(
+      <AppProviders>
+        <ContactSection onOpenMailto={vi.fn()} />
+      </AppProviders>
+    );
+
+    const directLink = screen.getByRole('link', { name: 'pedrovotf@gmail.com' });
+    expect(directLink).toBeInTheDocument();
+    expect(directLink).toHaveAttribute('href', 'mailto:pedrovotf@gmail.com');
+  });
+
+  it('omits Email line from mailto body when optional email is left blank and still invokes onOpenMailto', async () => {
     const user = userEvent.setup();
-    vi.spyOn(global, 'fetch').mockResolvedValueOnce({
-      ok: false,
-      json: async () => ({
-        ok: false,
-        error: {
-          id: 1008,
-          code: 'RATE_LIMIT_EXCEEDED',
-          message: 'Muitas tentativas em sequência.',
-        },
-      }),
-    });
+    const onOpenMailto = vi.fn();
 
     render(
       <AppProviders>
-        <ContactSection />
+        <ContactSection onOpenMailto={onOpenMailto} />
       </AppProviders>
     );
 
     await user.type(screen.getByLabelText('Assunto'), 'Nova demanda');
     await user.type(screen.getByLabelText('Nome'), 'Rafael');
-    await user.type(screen.getByLabelText('Mensagem'), 'Mensagem de teste para erro 429.');
+    await user.type(screen.getByLabelText('Mensagem'), 'Mensagem enviada sem e-mail opcional.');
     await user.click(screen.getByRole('button', { name: 'Enviar' }));
 
-    await waitFor(() => {
-      expect(screen.getByRole('alert')).toHaveTextContent('Muitas tentativas em sequência.');
-    });
+    expect(onOpenMailto).toHaveBeenCalledTimes(1);
+    const [mailtoUrl] = onOpenMailto.mock.calls[0];
+    expect(mailtoUrl).toMatch(/^mailto:pedrovotf@gmail\.com\?subject=.*&body=.*/);
+
+    const decodedUrl = decodeURIComponent(mailtoUrl);
+    expect(decodedUrl).toContain('From: Rafael');
+    expect(decodedUrl).toContain('Mensagem enviada sem e-mail opcional.');
+    expect(decodedUrl).not.toContain('Email:');
+    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Abrir cliente de e-mail' })).toHaveAttribute(
+      'href',
+      mailtoUrl
+    );
   });
 });

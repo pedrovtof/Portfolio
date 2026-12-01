@@ -29,12 +29,12 @@ flowchart LR
         uc_view_experience(["Consultar Carreira, Formação e Certificações"])
         uc_testimonials(["Navegar no Carrossel de Recomendações"])
         uc_send_contact(["Enviar Mensagem pelo Formulário de Contato"])
-        uc_validate_contact(["Validar Campos e Aplicar Rate Limit"])
+        uc_validate_contact(["Validar e Sanitizar Campos no Navegador"])
         uc_open_mailto(["Abrir Cliente de E-mail Pré-Preenchido"])
 
         %% Relacoes include e extend
         uc_send_contact -.->|"<<include>>"| uc_validate_contact
-        uc_open_mailto -.->|"<<extend>>"| uc_send_contact
+        uc_send_contact -.->|"<<include>>"| uc_open_mailto
         uc_project_modal -.->|"<<extend>>"| uc_view_projects
         uc_mobile_drawer -.->|"<<extend>>"| uc_navigate
         uc_scroll_top -.->|"<<extend>>"| uc_navigate
@@ -77,9 +77,9 @@ flowchart LR
 | **Inspecionar Detalhes do Projeto no Modal** | Ler a descrição completa, preview visual e stack integral de um projeto. | `ProjectModal` abre como diálogo acessível (`role="dialog"`, `aria-modal="true"`), exibe screenshot real (quando disponível, com fallback para `ProjectArtwork` `large`), chips `ProjectTechChip` (ícone PNG ou badge monoespaçado), indicador de código privado e fecha via botão fechar, clique no backdrop ou tecla `Escape`. |
 | **Consultar Carreira, Formação e Certificações** | Conhecer a trajetória profissional multi-cargo e as credenciais acadêmicas/técnicas. | `ExperienceSection` renderiza cartões em ordem cronológica reversa para **Dotz** (2 cargos: Desenvolvedor Back-end e DBA / DBRE), **Navya — Projeto Selo Fácil** (Tech Lead Full Stack) e **O2B** (2 cargos: Analista de Sistemas/Suporte e Estagiário) com logos ou monograma, além do sub-bloco integrado de **Formação Acadêmica** (ADS — Universidade Cruzeiro do Sul, concluído em Jun/2026), **Idiomas** (Português nativo e Inglês B1) e **4 Certificações técnicas** (`CERTIFICATIONS_META`). |
 | **Navegar no Carrossel de Recomendações** | Ler depoimentos de colegas e lideranças. | `TestimonialsSection` oferece controles anterior/próximo (`#rec-prev`, `#rec-next`), contador acessível (`aria-live="polite"`, formato `01 / 01`), desabilitação automática quando há apenas 1 item e fallback de avatar para iniciais. |
-| **Enviar Mensagem pelo Formulário de Contato** | Iniciar uma proposta ou conversa profissional. | `ContactSection` executa pré-validação via `validateContactPayload`, envia `POST /api/contact`, limpa os campos em caso de sucesso e exibe feedback acessível (`role="status"` ou `role="alert"`). |
-| **Validar Campos e Aplicar Rate Limit** | Proteger o canal contra dados inválidos e spam. | Validação dupla (cliente + servidor) com limites `CONTACT_LIMITS`, sanitização `sanitizeText` e cota de 5 requisições por 60 segundos por IP (`rateLimit.js`). |
-| **Abrir Cliente de E-mail Pré-Preenchido** | Enviar a mensagem pelo aplicativo de e-mail local. | Após `200 OK`, o usuário recebe o link `mailtoUrl` já formatado com prefixo localizado de assunto e corpo, além do link direto para `pedrovotf@gmail.com`. |
+| **Enviar Mensagem pelo Formulário de Contato** | Iniciar uma proposta ou conversa profissional. | `ContactSection` valida os dados de forma síncrona no navegador, sem nenhuma requisição HTTP, abre o cliente de e-mail com a mensagem pré-preenchida, limpa os campos e exibe feedback acessível (`role="status"` em sucesso ou `role="alert"` em erro). |
+| **Validar e Sanitizar Campos no Navegador** | Corrigir dados incompletos ou inválidos antes de abrir o e-mail. | `validateContactPayload` aplica `sanitizeText` e os limites de `CONTACT_LIMITS`, acumulando erros por campo com os códigos `1002`–`1006` e mensagens no idioma ativo. Com erro, o formulário é mantido e nenhum `mailto:` é aberto. |
+| **Abrir Cliente de E-mail Pré-Preenchido** | Enviar a mensagem pelo aplicativo de e-mail local. | Com os dados válidos, `buildContactMailtoUrl` monta o link com prefixo de assunto localizado e corpo codificado, e `openMailtoUrl` abre o cliente de e-mail imediatamente. O banner de sucesso mantém um link clicável de reserva e o endereço `pedrovotf@gmail.com` fica visível abaixo do botão, caso o visitante não tenha cliente de e-mail padrão. |
 
 ### 3.2 Arquivos Relacionados
 
@@ -98,3 +98,4 @@ flowchart LR
 - `script/src/components/sections/ExperienceSection.jsx`
 - `script/src/components/sections/TestimonialsSection.jsx`
 - `script/src/components/sections/ContactSection.jsx`
+- `script/src/lib/contactValidation.js`

@@ -5,7 +5,11 @@ import Image from 'next/image';
 import { AlertCircle, CheckCircle2, Mail, Send } from 'lucide-react';
 import { DEFAULT_CONTACT_EMAIL, PORTFOLIO_PHOTOS } from '@/data/portfolioData';
 import { useLanguage } from '@/providers/LanguageProvider';
-import { validateContactPayload } from '@/lib/contactValidation';
+import {
+  buildContactMailtoUrl,
+  openMailtoUrl,
+  validateContactPayload,
+} from '@/lib/contactValidation';
 
 const INITIAL_FORM = {
   subject: '',
@@ -15,17 +19,19 @@ const INITIAL_FORM = {
 };
 
 /**
- * Contact section ("06 // Vamos conversar") providing a validated contact form
- * backed by POST /api/contact with accessible field errors, live submission status,
- * a direct mailto fallback link, and Pedro Fonseca's GCP event portrait.
+ * Contact section ("06 // Vamos conversar") providing a client-side validated
+ * contact form that opens the visitor's default email client via a localized
+ * mailto URL, renders accessible field errors and live status feedback with a
+ * direct mailto fallback link, and showcases Pedro Fonseca's GCP event portrait.
  *
+ * @param {object} [props] - Component properties.
+ * @param {(mailtoUrl: string) => void} [props.onOpenMailto=openMailtoUrl] - Callback invoked synchronously with the generated mailto URL upon valid submission.
  * @returns {JSX.Element} Contact form and editorial photo section.
  */
-export function ContactSection() {
+export function ContactSection({ onOpenMailto = openMailtoUrl } = {}) {
   const { locale, t } = useLanguage();
   const [form, setForm] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
-  const [submitting, setSubmitting] = useState(false);
   const [statusFeedback, setStatusFeedback] = useState(null);
 
   const handleFieldChange = (field) => (event) => {
@@ -40,7 +46,7 @@ export function ContactSection() {
     }
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
     setStatusFeedback(null);
 
@@ -54,49 +60,21 @@ export function ContactSection() {
       return;
     }
 
+    const mailtoDetails = buildContactMailtoUrl({
+      recipient: DEFAULT_CONTACT_EMAIL,
+      ...validation.data,
+    });
+
+    onOpenMailto(mailtoDetails.mailtoUrl);
+
     setFieldErrors({});
-    setSubmitting(true);
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...validation.data,
-          locale,
-        }),
-      });
-
-      const body = await response.json();
-
-      if (!response.ok || !body?.ok) {
-        if (body?.error?.fieldErrors) {
-          setFieldErrors(body.error.fieldErrors);
-        }
-        setStatusFeedback({
-          type: 'error',
-          message: body?.error?.message || t.contact.feedback.networkError,
-        });
-        return;
-      }
-
-      setForm(INITIAL_FORM);
-      setStatusFeedback({
-        type: 'success',
-        message: body.message || t.contact.feedback.success,
-        mailtoUrl: body.data?.mailtoUrl || `mailto:${DEFAULT_CONTACT_EMAIL}`,
-        recipient: body.data?.recipient || DEFAULT_CONTACT_EMAIL,
-      });
-    } catch {
-      setStatusFeedback({
-        type: 'error',
-        message: t.contact.feedback.networkError,
-      });
-    } finally {
-      setSubmitting(false);
-    }
+    setForm(INITIAL_FORM);
+    setStatusFeedback({
+      type: 'success',
+      message: t.contact.feedback.success,
+      mailtoUrl: mailtoDetails.mailtoUrl,
+      recipient: mailtoDetails.recipient,
+    });
   };
 
   return (
@@ -272,10 +250,9 @@ export function ContactSection() {
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <button
                 type="submit"
-                disabled={submitting}
-                className="btn-primary px-8 py-3.5 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="btn-primary px-8 py-3.5"
               >
-                {submitting ? t.contact.submittingButton : t.contact.submitButton}
+                {t.contact.submitButton}
                 <Send className="w-4 h-4" aria-hidden="true" />
               </button>
 

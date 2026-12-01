@@ -10,7 +10,7 @@ Lista:
 
 O código contido neste repositório corresponde ao **Portfólio de Pedro Fonseca — Desenvolvedor Back-end, DBA / DBRE Multicloud e Engenharia DevOps & AI-First** (`v2.0.0`), localizado em `script/`.
 
-A aplicação foi reconstruída sobre **Next.js 15 (App Router)**, **React 19**, **JavaScript** e **Tailwind CSS**, utilizando tokens semânticos de design próprios em Dark/Light Mode (Google Stitch MCP `projects/10916442710989272651`), preservando os 29 ativos reais do portfólio, com suporte a **tema escuro/claro**, **três idiomas (`pt-BR`, `en`, `es`)** com sincronização automática de `document.title`, navegação flutuante com **scroll spy**, **stack técnica agrupada em 4 domínios (22 tecnologias)**, **vitrine 2x2 de 4 projetos em destaque** (`Easy Fin`, `Selo Fácil`, `Nievo-AI` e `Nievo-Sofia`) com arte esquemática `ProjectArtwork` e modal interativo acessível, **linha do tempo profissional multi-cargo (`Dotz`, `Navya — Projeto Selo Fácil` e `O2B`) com formação, idiomas e certificações**, carrossel acessível de recomendações e endpoint dedicado **`POST /api/contact`**.
+A aplicação foi reconstruída sobre **Next.js 15 (App Router)**, **React 19**, **JavaScript** e **Tailwind CSS**, utilizando tokens semânticos de design próprios em Dark/Light Mode (Google Stitch MCP `projects/10916442710989272651`), preservando os 29 ativos reais do portfólio, com suporte a **tema escuro/claro**, **três idiomas (`pt-BR`, `en`, `es`)** com sincronização automática de `document.title`, navegação flutuante com **scroll spy**, **stack técnica agrupada em 4 domínios (22 tecnologias)**, **vitrine 2x2 de 4 projetos em destaque** (`Easy Fin`, `Selo Fácil`, `Nievo-AI` e `Nievo-Sofia`) com arte esquemática `ProjectArtwork` e modal interativo acessível, **linha do tempo profissional multi-cargo (`Dotz`, `Navya — Projeto Selo Fácil` e `O2B`) com formação, idiomas e certificações**, carrossel acessível de recomendações e **formulário de contato validado no navegador que abre diretamente o cliente de e-mail via `mailto:`**, em um site estático e totalmente client-side, sem API HTTP interna.
 
 ---
 
@@ -31,7 +31,7 @@ Principais frameworks e runtime:
 Principais bibliotecas e ferramentas de qualidade:
 
 * `lucide-react` (ícones vetoriais)
-* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (suíte com 11 arquivos e 40 testes automatizados)
+* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (suíte com 9 arquivos e 40 testes automatizados)
 * `eslint` + `eslint-config-next` (`next/core-web-vitals`)
 * `postcss` + `autoprefixer`
 
@@ -70,15 +70,14 @@ Principais auxiliares:
 
 ---
 
-## Endpoint `POST /api/contact`
+## Formulário de contato (client-side, sem API)
 
-A aplicação expõe um Route Handler stateless em `script/src/app/api/contact/route.js` com:
+O portfólio é um site **estático e totalmente client-side**, sem nenhuma API HTTP interna. O formulário da seção de contato (`script/src/components/sections/ContactSection.jsx`) funciona assim:
 
-* **Contrato JSON**: `{ subject, name, email?, message, locale? }`
-* **Proteções**: rate limiting em memória de **5 requisições a cada 60 segundos por IP** (`Retry-After`) e teto de **10 KB** (`10.240` bytes UTF-8)
-* **Códigos de erro estruturados (`ContactErrorCode`)**: `1001 INVALID_JSON` (`400`), `1002 MISSING_REQUIRED_FIELDS` (`400`), `1003 INVALID_SUBJECT_LENGTH` (`400`), `1004 INVALID_NAME_LENGTH` (`400`), `1005 INVALID_MESSAGE_LENGTH` (`400`), `1006 INVALID_EMAIL_FORMAT` (`400`), `1007 PAYLOAD_TOO_LARGE` (`413`) e `1008 RATE_LIMIT_EXCEEDED` (`429`)
-* **Resposta de sucesso (`200 OK`)**: retorna `requestId`, `recipient`, `formattedSubject`, `mailtoUrl` pré-formatado e `submittedAt`
-* **Configuração opcional**: copie `script/.env.example` para definir `CONTACT_RECIPIENT_EMAIL` (padrão: `pedrovotf@gmail.com`)
+* **Validação síncrona no navegador** (`script/src/lib/contactValidation.js`): `sanitizeText` limpa os campos e `validateContactPayload` aplica os limites de `CONTACT_LIMITS`, acumulando erros por campo com os códigos `1002 MISSING_REQUIRED_FIELDS`, `1003 INVALID_SUBJECT_LENGTH`, `1004 INVALID_NAME_LENGTH`, `1005 INVALID_MESSAGE_LENGTH` e `1006 INVALID_EMAIL_FORMAT`, com mensagens em `pt-BR`, `en` e `es`
+* **Abertura direta do e-mail**: com os dados válidos, `buildContactMailtoUrl` monta o link `mailto:` com prefixo de assunto localizado e `openMailtoUrl` abre imediatamente o cliente de e-mail padrão do visitante
+* **Link de reserva**: após o envio, um aviso acessível (`role="status"`) exibe um link `mailto:` clicável, e o endereço `pedrovotf@gmail.com` fica sempre visível abaixo do botão
+* **Limitação conhecida**: se o visitante não tiver um cliente de e-mail padrão configurado, a abertura do `mailto:` pode não ter efeito; nesse caso, basta usar o endereço exibido
 
 ---
 
@@ -98,7 +97,7 @@ Com as dependências instaladas, utilize os comandos abaixo:
 | `npm run dev` | Inicia o servidor de desenvolvimento em `http://localhost:3000` |
 | `npm run lint` | Executa a validação ESLint (`next/core-web-vitals`) |
 | `npm test` | Executa a suíte completa Vitest + React Testing Library (`vitest run`) |
-| `npm run build` | Gera o build de produção otimizado do Next.js (`/`, `/_not-found`, `/api/contact`) |
+| `npm run build` | Gera o build de produção otimizado do Next.js (`/`, `/_not-found`) |
 | `npm start` | Inicia o servidor de produção após o build |
 
 Ao rodar `npm run dev`, a saída esperada indica o servidor ativo:
@@ -114,14 +113,12 @@ Abra `http://localhost:3000` no navegador para visualizar a aplicação.
 
 ## Documentação Técnica e Diagramas (MkDocs)
 
-A arquitetura detalhada, os diagramas Mermaid e a coleção Postman estão versionados em `Documentation/config/`:
+A arquitetura detalhada e os diagramas Mermaid estão versionados em `Documentation/config/`:
 
 * [Índice da Documentação](Documentation/config/docs/index.md) (configuração MkDocs em [mkdocs.yml](Documentation/config/mkdocs.yml))
 * [Arquitetura de Módulos e Componentes (`classDiagram`)](Documentation/config/docs/backend/domain/portfolio-architecture.md)
-* [Contrato e Fluxo de `POST /api/contact` (`sequenceDiagram`)](Documentation/config/docs/api/endpoints/contact.md)
-* [Coleção Postman v2.1.0, Ambiente `LOCAL` e Referência `cURL`](Documentation/config/docs/api/postman/index.md)
 * [Casos de Uso do Portfólio (`flowchart LR`)](Documentation/config/docs/business-rules/portfolio-use-cases.md)
-* [Política de Validação e Rate Limit (`flowchart TD`)](Documentation/config/docs/business-rules/contact-policy-decision-flow.md)
+* [Validação Client-Side e Abertura do `mailto:` (`flowchart TD`)](Documentation/config/docs/business-rules/contact-policy-decision-flow.md)
 
 ## Documentação oficial
 
@@ -149,7 +146,7 @@ This project has an official partnership with:
 
 The code in this repository is the **Portfolio of Pedro Fonseca — Backend Developer, Multicloud DBA / DBRE & DevOps / AI-First Engineer** (`v2.0.0`), located inside `script/`.
 
-The application has been rebuilt using **Next.js 15 (App Router)**, **React 19**, **JavaScript**, and **Tailwind CSS**, using a custom dark/light design system built on semantic Tailwind CSS tokens (Google Stitch MCP `projects/10916442710989272651`), preserving all 29 original static assets, with **dark/light theme persistence**, **trilingual localization (`pt-BR`, `en`, `es`)** with automatic `document.title` sync, a floating glassmorphic **scroll-spy navbar**, a **4-domain grouped technical stack (22 technologies)**, a **2x2 showcase of 4 featured projects** (`Easy Fin`, `Selo Fácil`, `Nievo-AI`, and `Nievo-Sofia`) with bespoke `ProjectArtwork` schematics and an accessible detail modal, a **reverse-chronological multi-role career timeline (`Dotz`, `Navya — Projeto Selo Fácil`, and `O2B`) with education, languages, and certifications**, an accessible recommendations carousel, and a dedicated **`POST /api/contact`** API endpoint.
+The application has been rebuilt using **Next.js 15 (App Router)**, **React 19**, **JavaScript**, and **Tailwind CSS**, using a custom dark/light design system built on semantic Tailwind CSS tokens (Google Stitch MCP `projects/10916442710989272651`), preserving all 29 original static assets, with **dark/light theme persistence**, **trilingual localization (`pt-BR`, `en`, `es`)** with automatic `document.title` sync, a floating glassmorphic **scroll-spy navbar**, a **4-domain grouped technical stack (22 technologies)**, a **2x2 showcase of 4 featured projects** (`Easy Fin`, `Selo Fácil`, `Nievo-AI`, and `Nievo-Sofia`) with bespoke `ProjectArtwork` schematics and an accessible detail modal, a **reverse-chronological multi-role career timeline (`Dotz`, `Navya — Projeto Selo Fácil`, and `O2B`) with education, languages, and certifications**, an accessible recommendations carousel, and a **browser-validated contact form that opens the visitor's email client directly via `mailto:`**, all in a static, fully client-side site with no internal HTTP API.
 
 ## Technologies
 
@@ -168,7 +165,7 @@ Main frameworks and runtime:
 Key libraries and quality tooling:
 
 * `lucide-react` (vector iconography)
-* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (11 test suites / 40 automated tests)
+* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (9 test suites / 40 automated tests)
 * `eslint` + `eslint-config-next` (`next/core-web-vitals`)
 * `postcss` + `autoprefixer`
 
@@ -205,15 +202,14 @@ Development tools:
 
 *(Next.js resolves to `15.5.29` in `script/package-lock.json`.)*
 
-## `POST /api/contact` Endpoint
+## Contact Form (Client-Side, No API)
 
-The app exposes a stateless Next.js App Router handler at `script/src/app/api/contact/route.js`:
+The portfolio is a **static, fully client-side** site with no internal HTTP API. The contact section form (`script/src/components/sections/ContactSection.jsx`) works as follows:
 
-* **JSON Contract**: `{ subject, name, email?, message, locale? }`
-* **Guards**: in-memory sliding-window rate limiter (**5 requests / 60s per IP** with `Retry-After`) and a **10 KB** (`10,240` UTF-8 bytes) body size ceiling
-* **Structured Error Codes (`ContactErrorCode`)**: `1001 INVALID_JSON` (`400`), `1002 MISSING_REQUIRED_FIELDS` (`400`), `1003 INVALID_SUBJECT_LENGTH` (`400`), `1004 INVALID_NAME_LENGTH` (`400`), `1005 INVALID_MESSAGE_LENGTH` (`400`), `1006 INVALID_EMAIL_FORMAT` (`400`), `1007 PAYLOAD_TOO_LARGE` (`413`), and `1008 RATE_LIMIT_EXCEEDED` (`429`)
-* **Success Response (`200 OK`)**: returns `requestId`, `recipient`, `formattedSubject`, a ready-to-open `mailtoUrl`, and `submittedAt`
-* **Optional Configuration**: reference `script/.env.example` to set `CONTACT_RECIPIENT_EMAIL` (defaults to `pedrovotf@gmail.com`)
+* **Synchronous in-browser validation** (`script/src/lib/contactValidation.js`): `sanitizeText` cleans each field and `validateContactPayload` enforces `CONTACT_LIMITS`, collecting per-field errors with codes `1002 MISSING_REQUIRED_FIELDS`, `1003 INVALID_SUBJECT_LENGTH`, `1004 INVALID_NAME_LENGTH`, `1005 INVALID_MESSAGE_LENGTH`, and `1006 INVALID_EMAIL_FORMAT`, with messages in `pt-BR`, `en`, and `es`
+* **Direct email handoff**: once the input is valid, `buildContactMailtoUrl` builds a `mailto:` link with a localized subject prefix and `openMailtoUrl` immediately opens the visitor's default email client
+* **Fallback link**: after submitting, an accessible notice (`role="status"`) shows a clickable `mailto:` link, and the `pedrovotf@gmail.com` address always stays visible below the button
+* **Known limitation**: if the visitor has no default email client configured, opening the `mailto:` link may do nothing; in that case, the displayed address can be used directly
 
 ## How to Run, Test & Build
 
@@ -231,7 +227,7 @@ Available commands:
 | `npm run dev` | Starts the local development server at `http://localhost:3000` |
 | `npm run lint` | Runs ESLint validation (`next/core-web-vitals`) |
 | `npm test` | Runs the full Vitest + React Testing Library suite (`vitest run`) |
-| `npm run build` | Builds the production Next.js bundle (`/`, `/_not-found`, `/api/contact`) |
+| `npm run build` | Builds the production Next.js bundle (`/`, `/_not-found`) |
 | `npm start` | Starts the production server after building |
 
 When running `npm run dev`, you should see:
@@ -245,14 +241,12 @@ Open `http://localhost:3000` in your browser to access the application.
 
 ## Technical Documentation & Diagrams (MkDocs)
 
-Full architecture docs, Mermaid diagrams, and Postman artifacts are available under `Documentation/config/`:
+Full architecture docs and Mermaid diagrams are available under `Documentation/config/`:
 
 * [Documentation Home](Documentation/config/docs/index.md) (MkDocs configuration at [mkdocs.yml](Documentation/config/mkdocs.yml))
 * [Module & Component Architecture (`classDiagram`)](Documentation/config/docs/backend/domain/portfolio-architecture.md)
-* [`POST /api/contact` Contract & Sequence (`sequenceDiagram`)](Documentation/config/docs/api/endpoints/contact.md)
-* [Postman v2.1.0 Collection, `LOCAL` Environment & `cURL` Reference](Documentation/config/docs/api/postman/index.md)
 * [Portfolio Use Cases (`flowchart LR`)](Documentation/config/docs/business-rules/portfolio-use-cases.md)
-* [Contact Validation & Rate-Limit Policy (`flowchart TD`)](Documentation/config/docs/business-rules/contact-policy-decision-flow.md)
+* [Client-Side Contact Validation & `mailto:` Flow (`flowchart TD`)](Documentation/config/docs/business-rules/contact-policy-decision-flow.md)
 
 ## Official Documentation
 

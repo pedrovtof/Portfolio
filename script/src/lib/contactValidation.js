@@ -1,26 +1,23 @@
 /**
- * Shared validation rules, business error codes, text sanitization, and mailto
- * builder for the portfolio contact workflow (client form and POST /api/contact).
+ * Client-side validation rules, business error codes, text sanitization, mailto
+ * URL builder, and mailto launcher for the portfolio contact workflow.
  */
 
 import { DEFAULT_CONTACT_EMAIL } from '@/data/portfolioData';
 
 /**
- * Business error codes returned by contact validation and the /api/contact route.
+ * Business error codes returned by client-side contact form validation.
  */
 export const ContactErrorCode = Object.freeze({
-  INVALID_JSON: { id: 1001, code: 'INVALID_JSON', status: 400 },
   MISSING_REQUIRED_FIELDS: { id: 1002, code: 'MISSING_REQUIRED_FIELDS', status: 400 },
   INVALID_SUBJECT_LENGTH: { id: 1003, code: 'INVALID_SUBJECT_LENGTH', status: 400 },
   INVALID_NAME_LENGTH: { id: 1004, code: 'INVALID_NAME_LENGTH', status: 400 },
   INVALID_MESSAGE_LENGTH: { id: 1005, code: 'INVALID_MESSAGE_LENGTH', status: 400 },
   INVALID_EMAIL_FORMAT: { id: 1006, code: 'INVALID_EMAIL_FORMAT', status: 400 },
-  PAYLOAD_TOO_LARGE: { id: 1007, code: 'PAYLOAD_TOO_LARGE', status: 413 },
-  RATE_LIMIT_EXCEEDED: { id: 1008, code: 'RATE_LIMIT_EXCEEDED', status: 429 },
 });
 
 /**
- * Length and payload boundaries enforced across client and server validation.
+ * Field length boundaries enforced during client-side contact validation.
  */
 export const CONTACT_LIMITS = Object.freeze({
   subjectMin: 4,
@@ -30,41 +27,31 @@ export const CONTACT_LIMITS = Object.freeze({
   messageMin: 4,
   messageMax: 2000,
   emailMax: 254,
-  maxBodyBytes: 10 * 1024,
 });
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const LOCALIZED_ERROR_MESSAGES = {
   'pt-BR': {
-    INVALID_JSON: 'O corpo da requisição precisa ser um JSON válido.',
     MISSING_REQUIRED_FIELDS: 'Preencha todos os campos obrigatórios (Assunto, Nome e Mensagem).',
     INVALID_SUBJECT_LENGTH: `O assunto deve ter entre ${CONTACT_LIMITS.subjectMin} e ${CONTACT_LIMITS.subjectMax} caracteres.`,
     INVALID_NAME_LENGTH: `O nome deve ter entre ${CONTACT_LIMITS.nameMin} e ${CONTACT_LIMITS.nameMax} caracteres.`,
     INVALID_MESSAGE_LENGTH: `A mensagem deve ter entre ${CONTACT_LIMITS.messageMin} e ${CONTACT_LIMITS.messageMax} caracteres.`,
     INVALID_EMAIL_FORMAT: 'Informe um endereço de e-mail válido.',
-    PAYLOAD_TOO_LARGE: 'O tamanho da requisição excede o limite permitido de 10 KB.',
-    RATE_LIMIT_EXCEEDED: 'Muitas tentativas em sequência. Aguarde alguns instantes e tente novamente.',
   },
   en: {
-    INVALID_JSON: 'Request body must be valid JSON.',
     MISSING_REQUIRED_FIELDS: 'Please fill out all required fields (Subject, Name, and Message).',
     INVALID_SUBJECT_LENGTH: `Subject must be between ${CONTACT_LIMITS.subjectMin} and ${CONTACT_LIMITS.subjectMax} characters.`,
     INVALID_NAME_LENGTH: `Name must be between ${CONTACT_LIMITS.nameMin} and ${CONTACT_LIMITS.nameMax} characters.`,
     INVALID_MESSAGE_LENGTH: `Message must be between ${CONTACT_LIMITS.messageMin} and ${CONTACT_LIMITS.messageMax} characters.`,
     INVALID_EMAIL_FORMAT: 'Please provide a valid email address.',
-    PAYLOAD_TOO_LARGE: 'Request payload exceeds the maximum allowed limit of 10 KB.',
-    RATE_LIMIT_EXCEEDED: 'Too many requests in a short period. Please wait a moment and try again.',
   },
   es: {
-    INVALID_JSON: 'El cuerpo de la solicitud debe ser un JSON válido.',
     MISSING_REQUIRED_FIELDS: 'Completa todos los campos obligatorios (Asunto, Nombre y Mensaje).',
     INVALID_SUBJECT_LENGTH: `El asunto debe tener entre ${CONTACT_LIMITS.subjectMin} y ${CONTACT_LIMITS.subjectMax} caracteres.`,
     INVALID_NAME_LENGTH: `El nombre debe tener entre ${CONTACT_LIMITS.nameMin} y ${CONTACT_LIMITS.nameMax} caracteres.`,
     INVALID_MESSAGE_LENGTH: `El mensaje debe tener entre ${CONTACT_LIMITS.messageMin} y ${CONTACT_LIMITS.messageMax} caracteres.`,
     INVALID_EMAIL_FORMAT: 'Ingresa una dirección de correo electrónico válida.',
-    PAYLOAD_TOO_LARGE: 'El tamaño de la solicitud supera el límite permitido de 10 KB.',
-    RATE_LIMIT_EXCEEDED: 'Demasiados intentos seguidos. Espera unos instantes e inténtalo de nuevo.',
   },
 };
 
@@ -95,7 +82,7 @@ export function sanitizeText(value) {
  * Resolves a human-readable localized error message for a ContactErrorCode.
  *
  * @param {string} errorCode - One of the keys in ContactErrorCode.
- * @param {string} [locale='pt-BR'] - Target UI or API locale.
+ * @param {string} [locale='pt-BR'] - Target UI locale.
  * @returns {string} Localized error message.
  */
 export function getContactErrorMessage(errorCode, locale = 'pt-BR') {
@@ -215,4 +202,36 @@ export function buildContactMailtoUrl({
     formattedSubject,
     mailtoUrl,
   };
+}
+
+/**
+ * Triggers the visitor's default email client for a validated mailto URL using
+ * a transient hidden anchor element executed synchronously inside a user gesture.
+ *
+ * @param {string} mailtoUrl - Encoded mailto URL starting with "mailto:".
+ * @returns {boolean} True when the mailto anchor click was dispatched, false otherwise.
+ */
+export function openMailtoUrl(mailtoUrl) {
+  if (
+    typeof mailtoUrl !== 'string' ||
+    !mailtoUrl.startsWith('mailto:') ||
+    typeof document === 'undefined' ||
+    !document.body
+  ) {
+    return false;
+  }
+
+  const anchor = document.createElement('a');
+  anchor.href = mailtoUrl;
+  anchor.style.display = 'none';
+  document.body.appendChild(anchor);
+
+  try {
+    anchor.click();
+    return true;
+  } finally {
+    if (anchor.parentNode) {
+      anchor.parentNode.removeChild(anchor);
+    }
+  }
 }

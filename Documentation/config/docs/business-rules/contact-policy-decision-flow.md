@@ -1,10 +1,10 @@
-# Política de Decisão — Validação e Rate Limit (`POST /api/contact`)
+# Política de Decisão — Validação Client-Side e Abertura do `mailto:` (Contato)
 
 ## 1. Visão Geral
 
-Este documento especifica a árvore de decisão determinística executada pelo endpoint `POST /api/contact` (`script/src/app/api/contact/route.js`), combinando proteção contra abuso em janela deslizante (`script/src/lib/rateLimit.js`), limite de tamanho de corpo HTTP, parsing seguro de JSON e validação acumulativa de campos (`script/src/lib/contactValidation.js`).
+Este documento descreve a árvore de decisão executada inteiramente no navegador quando o visitante envia o formulário da seção de contato (`script/src/components/sections/ContactSection.jsx`).
 
-A ordem das portas de proteção garante que requisições abusivas (`429`) ou excessivamente grandes (`413`) sejam rejeitadas antes do parsing JSON ou da validação de domínio.
+O portfólio é um site estático, sem API HTTP interna: os dados digitados não são enviados para nenhum servidor próprio. O fluxo sanitiza e valida os campos de forma síncrona (`script/src/lib/contactValidation.js`), monta um link `mailto:` localizado e abre imediatamente o cliente de e-mail padrão do visitante. Se não houver cliente de e-mail configurado, a abertura pode não ter efeito; nesse caso o visitante ainda conta com um link clicável de reserva e com o endereço `pedrovotf@gmail.com` visível abaixo do botão de envio.
 
 ---
 
@@ -12,94 +12,91 @@ A ordem das portas de proteção garante que requisições abusivas (`429`) ou e
 
 ```mermaid
 flowchart TD
-    start_req(["Início: Requisição POST /api/contact"]) --> receive_http[/"Receber Headers (Accept-Language, IP) e Corpo HTTP"/]
-    receive_http --> resolve_context["Resolver headerLocale e clientIp (x-forwarded-for / x-real-ip / anonymous)"]
-    resolve_context --> call_ratelimit[["Executar checkRateLimit (janela 60s, max 5 req)"]]
+    start_submit(["Início: visitante clica em Enviar no formulário de contato"]) --> prevent_default["Bloquear envio nativo (event.preventDefault) e limpar feedback anterior"]
+    prevent_default --> read_form[/"Ler subject, name, email e message do estado do formulário e locale ativo"/]
+    read_form --> sanitize_inputs["Sanitizar campos com sanitizeText: normaliza quebras de linha, remove caracteres de controle e aplica trim"]
 
-    %% Porta 1: Rate Limit
-    call_ratelimit --> check_quota{"Requisições ativas do IP >= 5?"}
-    check_quota -->|"Sim (cota excedida)"| end_429(["Fim: 429 Too Many Requests - 1008 RATE_LIMIT_EXCEEDED + Retry-After"])
-    check_quota -->|"Não (cota permitida)"| read_body["Registrar timestamp no bucket e ler rawBody UTF-8"]
-
-    %% Porta 2: Limite de payload
-    read_body --> check_size{"Tamanho UTF-8 > 10.240 bytes (10 KB)?"}
-    check_size -->|"Sim (> 10 KB)"| end_413(["Fim: 413 Payload Too Large - 1007 PAYLOAD_TOO_LARGE"])
-    check_size -->|"Não (<= 10 KB)"| parse_json["Executar JSON.parse(rawBody)"]
-
-    %% Porta 3: Parsing JSON
-    parse_json --> check_json{"JSON válido e objeto não-nulo (não array)?"}
-    check_json -->|"Não"| end_400_json(["Fim: 400 Bad Request - 1001 INVALID_JSON"])
-    check_json -->|"Sim"| sanitize_inputs["Resolver locale e sanitizar campos com sanitizeText()"]
-
-    %% Porta 4: Cadeia acumulativa de validacao (validateContactPayload)
+    %% Cadeia acumulativa de validacao (validateContactPayload)
     sanitize_inputs --> check_required{"subject, name e message preenchidos?"}
     check_required -->|"Não"| mark_1002["Acumular 1002 MISSING_REQUIRED_FIELDS em fieldErrors"]
-    check_required -->|"Sim"| check_subject_len{"subject preenchido com tamanho < 4 ou > 150?"}
+    check_required -->|"Sim"| check_subject_len{"subject preenchido com tamanho menor que 4 ou maior que 150?"}
     mark_1002 --> check_subject_len
 
-    check_subject_len -->|"Sim (< 4 ou > 150)"| mark_1003["Acumular 1003 INVALID_SUBJECT_LENGTH em fieldErrors"]
-    check_subject_len -->|"Não"| check_name_len{"name preenchido com tamanho < 2 ou > 100?"}
+    check_subject_len -->|"Sim"| mark_1003["Acumular 1003 INVALID_SUBJECT_LENGTH em fieldErrors"]
+    check_subject_len -->|"Não"| check_name_len{"name preenchido com tamanho menor que 2 ou maior que 100?"}
     mark_1003 --> check_name_len
 
-    check_name_len -->|"Sim (< 2 ou > 100)"| mark_1004["Acumular 1004 INVALID_NAME_LENGTH em fieldErrors"]
-    check_name_len -->|"Não"| check_message_len{"message preenchido com tamanho < 4 ou > 2000?"}
+    check_name_len -->|"Sim"| mark_1004["Acumular 1004 INVALID_NAME_LENGTH em fieldErrors"]
+    check_name_len -->|"Não"| check_message_len{"message preenchida com tamanho menor que 4 ou maior que 2000?"}
     mark_1004 --> check_message_len
 
-    check_message_len -->|"Sim (< 4 ou > 2000)"| mark_1005["Acumular 1005 INVALID_MESSAGE_LENGTH em fieldErrors"]
+    check_message_len -->|"Sim"| mark_1005["Acumular 1005 INVALID_MESSAGE_LENGTH em fieldErrors"]
     check_message_len -->|"Não"| check_email_present{"email opcional foi informado?"}
     mark_1005 --> check_email_present
 
     check_email_present -->|"Não (vazio)"| check_any_error{"Algum erro registrado em primaryError?"}
-    check_email_present -->|"Sim"| check_email_valid{"email <= 254 chars e formato regex válido?"}
+    check_email_present -->|"Sim"| check_email_valid{"email com até 254 caracteres e formato válido?"}
 
     check_email_valid -->|"Não"| mark_1006["Acumular 1006 INVALID_EMAIL_FORMAT em fieldErrors"]
     check_email_valid -->|"Sim"| check_any_error
     mark_1006 --> check_any_error
 
     %% Decisao final
-    check_any_error -->|"Sim (inválido)"| end_400_fields(["Fim: 400 Bad Request - primaryError (1002..1006) + fieldErrors"])
-    check_any_error -->|"Não (válido)"| build_mailto[["Gerar mailtoUrl (buildContactMailtoUrl) e traduzir sucesso"]]
-    build_mailto --> emit_success[/"Emitir requestId UUID, recipient, formattedSubject e submittedAt"/]
-    emit_success --> end_200(["Fim: 200 OK - CONTACT_SUBMITTED"])
+    check_any_error -->|"Sim (inválido)"| show_errors["Exibir erros por campo (aria-invalid) e banner role=alert com a mensagem de primaryError"]
+    show_errors --> end_invalid(["Fim: formulário mantido para correção, nenhum mailto aberto"])
+
+    check_any_error -->|"Não (válido)"| build_mailto[["buildContactMailtoUrl: prefixo de assunto localizado e corpo From/Email/mensagem codificados"]]
+    build_mailto --> open_mailto[["openMailtoUrl: âncora oculta temporária, clique síncrono e remoção em finally"]]
+    open_mailto --> reset_form["Limpar fieldErrors e redefinir o formulário"]
+    reset_form --> show_success[/"Exibir banner role=status com mensagem de sucesso e link mailto de reserva"/]
+    show_success --> end_success(["Fim: cliente de e-mail do visitante aberto com a mensagem pré-preenchida"])
 ```
 
 ---
 
 ## 3. Especificações e Regras da Política
 
-### 3.1 Precedência de Portas de Proteção
+### 3.1 Etapas do Fluxo
 
-| Ordem | Porta de Decisão | Critério Exato | Código e Status em Caso de Falha |
+| Ordem | Etapa | Responsável | Comportamento |
 | :---: | :--- | :--- | :--- |
-| **1** | **Rate Limit por IP** | Janela deslizante de `60.000 ms`, limite de `5` requisições por chave (`x-forwarded-for`, `x-real-ip` ou `anonymous`). | `1008` `RATE_LIMIT_EXCEEDED` (`429`) + cabeçalho `Retry-After` (mínimo `1` segundo). |
-| **2** | **Tamanho Máximo de Payload** | `Buffer.byteLength(rawBody, 'utf8') > 10240`. | `1007` `PAYLOAD_TOO_LARGE` (`413`). |
-| **3** | **Integridade do JSON** | `JSON.parse(rawBody)` bem-sucedido, valor truthy, `typeof === 'object'` e `!Array.isArray(...)`. | `1001` `INVALID_JSON` (`400`). |
-| **4** | **Validação Acumulativa de Campos** | Executada após `sanitizeText()` (normaliza `\r\n` -> `\n`, remove caracteres de controle não imprimíveis exceto tab/newline e aplica `.trim()`). | Primeiro erro define `primaryError` (`1002`–`1006`, HTTP `400`), enquanto `fieldErrors` acumula todos os campos com falha simultaneamente. |
+| **1** | **Sanitização** | `sanitizeText` | Converte `\r\n` em `\n`, remove caracteres de controle não imprimíveis (preservando tab e quebra de linha) e aplica `.trim()`. Valores que não são texto viram string vazia. |
+| **2** | **Validação acumulativa** | `validateContactPayload` | Avalia todos os campos de uma vez. `fieldErrors` reúne todos os campos com falha, enquanto `primaryError` guarda o primeiro erro encontrado (`1002`–`1006`). |
+| **3** | **Montagem do `mailto:`** | `buildContactMailtoUrl` | Usa `DEFAULT_CONTACT_EMAIL` (`pedrovotf@gmail.com`) como destinatário, aplica o prefixo de assunto do idioma e codifica assunto e corpo com `encodeURIComponent`. |
+| **4** | **Abertura do cliente de e-mail** | `openMailtoUrl` (injetável via prop `onOpenMailto`) | Ignora valores que não começam com `mailto:` ou quando não há `document.body`. Caso contrário, cria uma âncora oculta, dispara `click()` dentro do mesmo gesto do usuário e remove o elemento no bloco `finally`. |
+| **5** | **Feedback** | `ContactSection` | Sucesso: limpa o formulário e exibe banner `role="status"` com link clicável para o mesmo `mailto:`. Erro: mantém os dados, marca os campos com `aria-invalid` e exibe banner `role="alert"`. |
 
 ### 3.2 Precedência de Erros Acumulativos (`validateContactPayload`)
 
-Quando múltiplos campos falham na mesma requisição, todos os campos inválidos são retornados em `error.fieldErrors`, porém `error.id` e `error.code` refletem o **primeiro erro encontrado** na seguinte ordem determinística:
+Quando vários campos falham ao mesmo tempo, todos aparecem em `error.fieldErrors`, mas `error.id` e `error.code` refletem o **primeiro erro encontrado**, nesta ordem:
 
 1. `1002` — `MISSING_REQUIRED_FIELDS` (`subject`, `name`, `message`)
-2. `1003` — `INVALID_SUBJECT_LENGTH` (`< 4` ou `> 150` caracteres)
-3. `1004` — `INVALID_NAME_LENGTH` (`< 2` ou `> 100` caracteres)
-4. `1005` — `INVALID_MESSAGE_LENGTH` (`< 4` ou `> 2000` caracteres)
-5. `1006` — `INVALID_EMAIL_FORMAT` (quando `email` é não vazio e excede `254` caracteres ou não corresponde a `/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/`)
+2. `1003` — `INVALID_SUBJECT_LENGTH` (menos de `4` ou mais de `150` caracteres)
+3. `1004` — `INVALID_NAME_LENGTH` (menos de `2` ou mais de `100` caracteres)
+4. `1005` — `INVALID_MESSAGE_LENGTH` (menos de `4` ou mais de `2000` caracteres)
+5. `1006` — `INVALID_EMAIL_FORMAT` (quando `email` não está vazio e passa de `254` caracteres ou não corresponde a `/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/`)
 
-### 3.3 Resolução de Idioma e Prefixo de Assunto
+Os limites vêm de `CONTACT_LIMITS` (`subjectMin`, `subjectMax`, `nameMin`, `nameMax`, `messageMin`, `messageMax`, `emailMax`). Cada descritor de `ContactErrorCode` mantém `id`, `code` e `status` (`400`) como referência semântica, embora nenhuma requisição HTTP seja feita.
 
-- **Antes do parsing JSON** (`429`, `413`, `1001`): utiliza `Accept-Language` (`en*` -> `en`, `es*` -> `es`, demais -> `pt-BR`).
-- **Após o parsing JSON** (`1002`–`1006` e `200 OK`): prioriza `parsedBody.locale` se suportado (`pt-BR`, `en`, `es`), caindo para `headerLocale` e, por fim, `pt-BR`.
+### 3.3 Idioma, Mensagens e Prefixo de Assunto
+
+- **Mensagens de erro**: `getContactErrorMessage` usa o idioma ativo do `LanguageProvider` (`pt-BR`, `en` ou `es`) e cai para `pt-BR` quando o idioma não é suportado.
 - **Prefixo aplicado ao assunto em `buildContactMailtoUrl`**:
   - `pt-BR`: `"Portfólio proposta - "`
   - `en`: `"Portfolio inquiry - "`
   - `es`: `"Consulta sobre el portafolio - "`
+- **Corpo do e-mail**: `From: <nome>`, seguido de `Email: <email>` quando informado, uma linha em branco e a mensagem.
 
-### 3.4 Arquivos Relacionados
+### 3.4 Limitações Conhecidas
 
-- `script/src/app/api/contact/route.js`
+- A abertura do `mailto:` depende de o visitante ter um cliente de e-mail padrão configurado no sistema ou navegador. Sem ele, o clique pode não produzir efeito visível; o link de reserva e o endereço exibido permitem copiar o contato manualmente.
+- Como não existe backend, não há rate limit nem validação no servidor. O envio real da mensagem acontece somente se o visitante confirmar no próprio cliente de e-mail.
+
+### 3.5 Arquivos Relacionados
+
+- `script/src/components/sections/ContactSection.jsx`
 - `script/src/lib/contactValidation.js`
-- `script/src/lib/rateLimit.js`
-- `script/src/__tests__/api/contactRoute.test.js`
+- `script/src/data/portfolioData.js`
+- `script/src/data/translations.js`
+- `script/src/__tests__/components/ContactSection.test.jsx`
 - `script/src/__tests__/lib/contactValidation.test.js`
-- `script/src/__tests__/lib/rateLimit.test.js`

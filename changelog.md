@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ### Changelog
 
+2026-11-30 - [REFACTOR] - Remove internal contact API and rate limiter, making the contact form fully client-side via mailto
+
+Detalhes:
+
+- Remove the internal POST /api/contact route, the in-memory rate limiter (rateLimit.js), their test suites, and script/.env.example - pedrovotf - 2026-11-30 - N/A - PENDING
+- Validate the contact form synchronously on the client and open the visitor's email client directly through openMailtoUrl in contactValidation.js, showing a fallback mailto link and resetting the form; drop server-only validation codes (1001, 1007, 1008) and maxBodyBytes - pedrovotf - 2026-11-30 - N/A - PENDING
+- Remove submittingButton and networkError translations and update the success message in pt-BR, en, and es; update ContactSection and contactValidation tests (9 suites, 40 passing tests) - pedrovotf - 2026-11-30 - N/A - PENDING
+- Remove the contact endpoint and Postman documentation from MkDocs and update portfolio-architecture.md, contact-policy-decision-flow.md, portfolio-use-cases.md, index.md, mkdocs.yml, and README.MD to describe the client-side mailto contact flow - pedrovotf - 2026-12-01 - N/A - PENDING
+
 2026-11-30 - [DOC] - Align MkDocs, README, and changelog with semantic Tailwind CSS design tokens
 
 Detalhes:
