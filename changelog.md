@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ### Changelog
 
+2026-11-30 - [DOC] - Align MkDocs, README, and changelog with semantic Tailwind CSS design tokens
+
+Detalhes:
+
+- Update Documentation/config/mkdocs.yml, Documentation/config/docs/index.md, portfolio-architecture.md, portfolio-use-cases.md, and README.MD to reference semantic Tailwind CSS design tokens (surface-card, nav-pill, form-input, btn-primary, btn-secondary) - pedrovotf - 2026-11-30 - N/A - PENDING
+- Standardize historical design system phrasing in changelog.md to reference the custom Tailwind CSS design system consistently - pedrovotf - 2026-11-30 - N/A - PENDING
+
 2026-11-30 - [REFACTOR] - Standardize semantic CSS utility tokens and clean footer tagline across locales
 
 Detalhes:
@@ -33,13 +40,13 @@ Detalhes:
 
 - Create MkDocs portal configuration (Documentation/config/mkdocs.yml) and Mermaid documentation covering architecture class diagram, POST /api/contact sequence diagram, portfolio use cases, and contact policy decision flow - pedrovotf - 2026-11-30 - N/A - PENDING
 - Add Postman v2.1.0 collection and LOCAL environment JSON templates with cURL documentation under Documentation/config/docs/api/postman/ - pedrovotf - 2026-11-30 - N/A - PENDING
-- Update README.MD in PT-BR and EN with the Next.js 15 App Router architecture, Obsidian Studio design system, testing commands, and documentation map - pedrovotf - 2026-11-30 - N/A - PENDING
+- Update README.MD in PT-BR and EN with the Next.js 15 App Router architecture, custom Tailwind CSS design system, testing commands, and documentation map - pedrovotf - 2026-11-30 - N/A - PENDING
 
-2026-11-30 - [NEW] - Recreate Pedro Fonseca Portfolio with Next.js 15 App Router, Obsidian Studio design system, contact API, and Vitest suite
+2026-11-30 - [NEW] - Recreate Pedro Fonseca Portfolio with Next.js 15 App Router, custom Tailwind CSS design system, contact API, and Vitest suite
 
 Detalhes:
 
-- Migrate script/ from legacy Next.js Pages Router components (script/src/core/ and script/src/pages/) to Next.js 15 App Router with Tailwind CSS and Obsidian Studio design system while preserving all real public assets and project links - pedrovotf - 2026-11-30 - N/A - PENDING
+- Migrate script/ from legacy Next.js Pages Router components (script/src/core/ and script/src/pages/) to Next.js 15 App Router with custom Tailwind CSS design system while preserving all real public assets and project links - pedrovotf - 2026-11-30 - N/A - PENDING
 - Add POST /api/contact route handler (script/src/app/api/contact/route.js) with shared ContactErrorCode validation (1001-1008) and in-memory IP rate limiting (429) - pedrovotf - 2026-11-30 - N/A - PENDING
 - Add ESLint flat config, script/.env.example template, and 8 Vitest + React Testing Library test suites covering validation, rate limiting, API route, UI sections, and full page rendering - pedrovotf - 2026-11-30 - N/A - PENDING
 

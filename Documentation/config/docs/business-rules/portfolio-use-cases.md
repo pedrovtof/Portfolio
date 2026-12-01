@@ -2,7 +2,7 @@
 
 ## 1. Visão Geral
 
-Este documento estabelece o perímetro funcional do **Pedro Fonseca Portfolio** (Design System **Obsidian Studio**), detalhando como visitantes e recrutadores interagem com a aplicação web e com serviços externos (GitHub, demonstrações ao vivo, redes sociais e cliente de e-mail nativo).
+Este documento estabelece o perímetro funcional do **Pedro Fonseca Portfolio**, detalhando como visitantes e recrutadores interagem com a aplicação web e com serviços externos (GitHub, demonstrações ao vivo, redes sociais e cliente de e-mail nativo).
 
 ---
 
@@ -16,7 +16,7 @@ flowchart LR
     actor_email_client["📧 Cliente de E-mail (Externo)"]
 
     %% Perimetro do sistema
-    subgraph PortfolioSystem ["Sistema: Pedro Fonseca Portfolio (Obsidian Studio)"]
+    subgraph PortfolioSystem ["Sistema: Pedro Fonseca Portfolio"]
         uc_navigate(["Navegar entre Seções com Scroll Spy"])
         uc_mobile_drawer(["Abrir Menu Mobile Responsivo"])
         uc_scroll_top(["Retornar ao Topo da Página"])
@@ -69,7 +69,7 @@ flowchart LR
 | **Navegar entre Seções com Scroll Spy** | Percorrer rapidamente as 6 seções (`#sobre-mim`, `#tecnologias`, `#projetos`, `#experiencia`, `#recomendacoes`, `#contato`). | A barra flutuante `Navbar` utiliza `useActiveSection` (`IntersectionObserver` + fallback de scroll) destacando o link ativo com `aria-current="location"`. |
 | **Abrir Menu Mobile Responsivo** | Navegar em telas menores que `md`. | Alterna o drawer `#mobile-navigation-drawer` (`aria-expanded`), fechando automaticamente ao selecionar uma âncora ou pressionar `Escape`. |
 | **Retornar ao Topo da Página** | Voltar imediatamente ao Hero. | Botão de perfil na `Navbar` executa `window.scrollTo({ top: 0, behavior: 'smooth' })` e fecha o menu mobile se aberto. |
-| **Alternar Tema Escuro e Claro** | Ajustar o contraste visual conforme preferência. | `ThemeProvider` inicia em `dark` (padrão Obsidian Studio), alterna classe `dark`/`light` e `colorScheme` no elemento raiz `<html>` e persiste em `localStorage` (`portfolio-theme`). |
+| **Alternar Tema Escuro e Claro** | Ajustar o contraste visual conforme preferência. | `ThemeProvider` inicia em `dark` (tema padrão do portfólio), alterna classe `dark`/`light` e `colorScheme` no elemento raiz `<html>` e persiste em `localStorage` (`portfolio-theme`). |
 | **Selecionar Idioma (PT-BR, EN, ES)** | Ler o portfólio no idioma preferido. | `LanguageProvider` alterna dinamicamente todo o conteúdo via `translations.js`, atualiza `<html lang="...">`, sincroniza `document.title` com `meta.title` e persiste em `localStorage` (`portfolio-locale`). Fecha menu ao clicar fora ou pressionar `Escape`. |
 | **Consultar Hero, Trajetória e Redes Sociais** | Conhecer o perfil técnico, atuação em back-end/multicloud e redes profissionais. | `HeroSection` apresenta disponibilidade, 3 chips dinâmicos de atuação (`Desenvolvedor Back-end`, `DBA / DBRE Multicloud`, `DevOps & AI-First`), badge técnico (`C# • Python • K8s • GCP & OCI`) e CTAs para `#projetos` e `#contato`; `AboutSection` exibe biografia (localização `Mogi das Cruzes, SP`, ADS concluído em `06/2026`) e 6 links externos (`GitHub`, `LinkedIn`, `Instagram`, `Facebook`, `X / Twitter`, `Discord`) com `rel="noopener noreferrer"`. |
 | **Explorar Stack Técnica por Domínios** | Avaliar linguagens, bancos de dados, cloud/DevOps e práticas AI-First dominadas. | `TechSection` exibe **22 tecnologias organizadas em 4 domínios** (`Backend & Frontend`, `Dados & Cache`, `Cloud & DevOps`, `Arquitetura, Observabilidade & AI-First`) a partir de `TECH_GROUPS`, com ícones PNG ou badges monoespaçados nativos (`iconPath: null`) e fallback em `onError`. |

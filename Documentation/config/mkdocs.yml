@@ -1,5 +1,5 @@
 site_name: Pedro Fonseca Portfolio — Documentação
-site_description: Arquitetura, contratos de API, casos de uso, políticas de decisão e coleção Postman do portfólio Pedro Fonseca (Obsidian Studio).
+site_description: Arquitetura, contratos de API, casos de uso, políticas de decisão e coleção Postman do portfólio Pedro Fonseca.
 docs_dir: docs
 repo_url: https://github.com/pedrovtof/Portfolio
 repo_name: pedrovtof/Portfolio
