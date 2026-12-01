@@ -1,0 +1,47 @@
+site_name: Pedro Fonseca Portfolio — Documentação
+site_description: Arquitetura, casos de uso e políticas de decisão do portfólio estático e client-side de Pedro Fonseca.
+docs_dir: docs
+repo_url: https://github.com/pedrovtof/Portfolio
+repo_name: pedrovtof/Portfolio
+
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    - scheme: slate
+      primary: cyan
+      accent: light blue
+      toggle:
+        icon: material/brightness-4
+        name: Alternar para modo claro
+    - scheme: default
+      primary: cyan
+      accent: light blue
+      toggle:
+        icon: material/brightness-7
+        name: Alternar para modo escuro
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Início: index.md
+  - Arquitetura:
+      - Módulos e Componentes: backend/domain/portfolio-architecture.md
+  - Regras de Negócio:
+      - Casos de Uso do Portfólio: business-rules/portfolio-use-cases.md
+      - Validação Client-Side, Gmail Web e Fallbacks (Contato): business-rules/contact-policy-decision-flow.md
