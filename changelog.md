@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ### Changelog
 
+2026-12-01 - [OTHER] - Ignore editor-specific .vscode directory
+
+Detalhes:
+
+- Add .vscode/ to .gitignore so local editor settings are never committed - pedrovotf - 2026-12-01 - N/A - PENDING
+
 2026-11-30 - [REFACTOR] - Remove internal contact API and rate limiter, making the contact form fully client-side via mailto
 
 Detalhes:

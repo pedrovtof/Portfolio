@@ -1,3 +1,6 @@
 # NIEVO MCP local secrets and machine-local plugin config (project-scoped, never commit)
 mcp_secrets.env
 .agents/plugins/nievo/mcp_config.json
+
+# Editor-specific local settings
+.vscode/
