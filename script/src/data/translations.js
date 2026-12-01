@@ -275,14 +275,20 @@ export const translations = {
       submitButton: 'Enviar',
       submittingButton: 'Abrindo...',
       subjectPrefix: 'Portfólio proposta - ',
+      openGmail: 'Abrir no Gmail',
       openEmailClient: 'Abrir cliente de e-mail',
+      copyMessage: 'Copiar mensagem',
+      copiedMessage: 'Mensagem copiada!',
+      copyEmail: 'Copiar e-mail',
+      copiedEmail: 'E-mail copiado!',
+      copyError: 'Não foi possível copiar automaticamente.',
       directEmailHint:
         'Se preferir, você também pode abrir diretamente seu cliente de e-mail ou escrever para',
       feedback: {
         success:
-          'Abrindo seu cliente de e-mail com a mensagem preenchida! Caso não abra automaticamente, clique no link abaixo ou escreva para pedrovotf@gmail.com.',
+          'Abrimos o Gmail Web em uma nova aba com sua mensagem preenchida! Caso não tenha aberto automaticamente, use as opções abaixo ou escreva para pedrovotf@gmail.com.',
         error:
-          'Não foi possível abrir seu cliente de e-mail automaticamente. Tente novamente usando o link abaixo ou escreva para pedrovotf@gmail.com.',
+          'O navegador bloqueou a abertura automática do Gmail em uma nova aba. Use os botões abaixo para abrir no Gmail, usar seu cliente de e-mail ou copiar a mensagem.',
       },
     },
     footer: {
@@ -553,14 +559,20 @@ export const translations = {
       submitButton: 'Submit',
       submittingButton: 'Opening...',
       subjectPrefix: 'Portfolio inquiry - ',
+      openGmail: 'Open in Gmail',
       openEmailClient: 'Open email client',
+      copyMessage: 'Copy message',
+      copiedMessage: 'Message copied!',
+      copyEmail: 'Copy email',
+      copiedEmail: 'Email copied!',
+      copyError: 'Could not copy automatically.',
       directEmailHint:
         'If you prefer, you can also open your email client directly or write to',
       feedback: {
         success:
-          'Opening your email client with your pre-filled message! If it does not open automatically, click the link below or write to pedrovotf@gmail.com.',
+          'Gmail Web opened in a new tab with your pre-filled message! If it did not open automatically, use the options below or write to pedrovotf@gmail.com.',
         error:
-          'Could not open your email client automatically. Please try again using the link below or write to pedrovotf@gmail.com.',
+          'Your browser may have blocked opening Gmail automatically in a new tab. Use the actions below to open Gmail directly, launch your email client, or copy your message.',
       },
     },
     footer: {
@@ -831,14 +843,20 @@ export const translations = {
       submitButton: 'Enviar',
       submittingButton: 'Abriendo...',
       subjectPrefix: 'Consulta sobre el portafolio - ',
+      openGmail: 'Abrir en Gmail',
       openEmailClient: 'Abrir cliente de correo',
+      copyMessage: 'Copiar mensaje',
+      copiedMessage: '¡Mensaje copiado!',
+      copyEmail: 'Copiar correo',
+      copiedEmail: '¡Correo copiado!',
+      copyError: 'No se pudo copiar automáticamente.',
       directEmailHint:
         'Si lo prefieres, también puedes abrir tu cliente de correo o escribir directamente a',
       feedback: {
         success:
-          '¡Abriendo tu cliente de correo con el mensaje completado! Si no se abre automáticamente, haz clic en el enlace de abajo o escribe a pedrovotf@gmail.com.',
+          '¡Abrimos Gmail Web en una nueva pestaña con tu mensaje completado! Si no se abrió automáticamente, usa las opciones de abajo o escribe a pedrovotf@gmail.com.',
         error:
-          'No se pudo abrir tu cliente de correo automáticamente. Inténtalo de nuevo usando el enlace de abajo o escribe a pedrovotf@gmail.com.',
+          'Tu navegador pudo haber bloqueado la apertura automática de Gmail en una nueva pestaña. Usa las acciones de abajo para abrir Gmail, usar tu cliente de correo o copiar el mensaje.',
       },
     },
     footer: {

@@ -73,7 +73,13 @@ describe('translations dictionary synchronization', () => {
       expect(bundle.hero.roles).toHaveLength(3);
       expect(bundle.contact.submitButton).toBeTruthy();
       expect(bundle.contact.submittingButton).toBeTruthy();
+      expect(bundle.contact.openGmail).toBeTruthy();
       expect(bundle.contact.openEmailClient).toBeTruthy();
+      expect(bundle.contact.copyMessage).toBeTruthy();
+      expect(bundle.contact.copiedMessage).toBeTruthy();
+      expect(bundle.contact.copyEmail).toBeTruthy();
+      expect(bundle.contact.copiedEmail).toBeTruthy();
+      expect(bundle.contact.copyError).toBeTruthy();
       expect(bundle.contact.feedback.success).toBeTruthy();
       expect(bundle.contact.feedback.error).toBeTruthy();
     }

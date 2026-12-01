@@ -6,7 +6,7 @@ Bem-vindo à documentação arquitetural do **Pedro Fonseca Portfolio** (`v2.0.0
 
 ## 1. Visão Geral da Arquitetura
 
-O portfólio apresenta a trajetória profissional de Pedro Fonseca como **Desenvolvedor Back-end** (Dotz), **DBA / DBRE Multicloud** (GCP, OCI e AWS) e engenheiro **DevOps & AI-First**, combinando uma experiência editorial responsiva (stack técnica em 4 domínios, 4 projetos em destaque, linha do tempo profissional multi-cargo e bloco de formação, idiomas e certificações) com um formulário de contato validado no navegador que abre diretamente o cliente de e-mail do visitante via `mailto:`. O site é estático e totalmente client-side, sem API HTTP interna.
+O portfólio apresenta a trajetória profissional de Pedro Fonseca como **Desenvolvedor Back-end** (Dotz), **DBA / DBRE Multicloud** (GCP, OCI e AWS) e engenheiro **DevOps & AI-First**, combinando uma experiência editorial responsiva (stack técnica em 4 domínios, 4 projetos em destaque, linha do tempo profissional multi-cargo e bloco de formação, idiomas e certificações) com um formulário de contato validado no navegador que abre uma tela de composição pré-preenchida do **Gmail Web** em nova aba, apoiado por fallbacks de `mailto:`, cópia da mensagem formatada e cópia em 1 clique do endereço de e-mail. O site é estático e totalmente client-side, sem API HTTP interna.
 
 | Dimensão | Especificação |
 | :--- | :--- |
@@ -17,10 +17,10 @@ O portfólio apresenta a trajetória profissional de Pedro Fonseca como **Desenv
 | **Internacionalização** | Suporte nativo a `pt-BR`, `en` e `es` com persistência em `localStorage` (`portfolio-locale`), atualização de `<html lang>` e sincronização automática de `document.title` (`meta.title`) |
 | **Tema** | Alternância Dark/Light com persistência em `localStorage` (`portfolio-theme`) |
 | **Renderização** | Site estático e totalmente client-side, sem API HTTP interna — o `next build` gera apenas as rotas estáticas `/` e `/_not-found` |
-| **Contato** | Validação síncrona no navegador (`sanitizeText`, códigos `1002`–`1006`), montagem do `mailto:` localizado, abertura direta via `window.location.href` (`openMailtoUrl`), proteção contra falha de abertura mantendo os dados (`role="alert"` + link clicável) e cooldown de `2000ms` (`MAILTO_COOLDOWN_MS`), além do endereço `pedrovotf@gmail.com` sempre visível |
+| **Contato** | Validação síncrona no navegador (`sanitizeText`, códigos `1002`–`1006`), montagem da URL do Gmail Web (`buildContactGmailComposeUrl`), fallback `mailto:` (`buildContactMailtoUrl`) e texto pronto para cópia (`buildContactCopyText`), abertura síncrona em nova aba via `openGmailComposeUrl` (com detecção real de bloqueio de pop-up e neutralização de reverse tabnabbing), preservação dos dados em bloqueio/falha (`role="alert"` + 3 ações: **Abrir no Gmail**, **Abrir cliente de e-mail** e **Copiar mensagem**), cooldown de `2000ms` (`CONTACT_SUBMIT_COOLDOWN_MS`), confirmação de cópia por `2500ms` (`COPY_FEEDBACK_DURATION_MS`) e barra direta com `pedrovotf@gmail.com` + botão **Copiar e-mail** em 1 clique |
 | **Banco de Dados** | **Não aplicável** — aplicação estática sem persistência SQL/NoSQL ou migrações (sem diagrama DBML) |
 | **Ativos Estáticos** | 29 ativos reais preservados em `script/public/` (`favicon.ico`, retratos, previews de projetos, logos de empresas e ícones de tecnologias) |
-| **Qualidade e CI** | ESLint (`next/core-web-vitals`), Vitest + React Testing Library (9 suítes / 46 testes) e workflow `.github/workflows/nextjs.yml` (Node 20) |
+| **Qualidade e CI** | ESLint (`next/core-web-vitals`), Vitest + React Testing Library (9 suítes / 56 testes) e workflow `.github/workflows/nextjs.yml` (Node 20) |
 
 ---
 
@@ -41,7 +41,7 @@ O sistema visual do portfólio (originado no projeto Stitch MCP `projects/109164
 | :--- | :--- | :--- |
 | **Arquitetura** | [Módulos e Componentes](backend/domain/portfolio-architecture.md) | Diagramas de classe (`classDiagram`) do domínio de contato client-side (`contactValidation.js`, `ContactSection`) e da camada App Router/Providers/UI |
 | **Regras de Negócio** | [Casos de Uso do Portfólio](business-rules/portfolio-use-cases.md) | Diagrama de casos de uso (`flowchart LR`) cobrindo navegação com scroll spy, tema, idioma, projetos/modal, recomendações e contato |
-| **Regras de Negócio** | [Validação Client-Side e Abertura do mailto](business-rules/contact-policy-decision-flow.md) | Fluxograma de decisão (`flowchart TD`) detalhando cooldown de `2000ms`, sanitização, validação acumulativa (`1002`–`1006`), abertura via `window.location.href`, tratamento de falha preservando o formulário e feedback do contato |
+| **Regras de Negócio** | [Validação Client-Side, Gmail Web e Fallbacks (Contato)](business-rules/contact-policy-decision-flow.md) | Fluxograma de decisão (`flowchart TD`) detalhando cooldown de `2000ms`, sanitização, validação acumulativa (`1002`–`1006`), abertura do Gmail Web em nova aba (`openGmailComposeUrl`), tratamento de bloqueio de pop-up preservando o formulário e fluxos de cópia da mensagem e do e-mail (`copyTextToClipboard`) |
 
 ---
 
@@ -65,12 +65,12 @@ script/
 │   ├── hooks/
 │   │   └── useActiveSection.js          # Scroll spy via IntersectionObserver + fallback scroll
 │   ├── lib/
-│   │   └── contactValidation.js         # ContactErrorCode, CONTACT_LIMITS, sanitizeText, validação, buildContactMailtoUrl e openMailtoUrl
+│   │   └── contactValidation.js         # ContactErrorCode, CONTACT_LIMITS, sanitizeText, validação, builders Gmail/mailto/cópia, openGmailComposeUrl, copyTextToClipboard e openMailtoUrl
 │   ├── providers/
 │   │   ├── AppProviders.jsx             # Composição de contextos client-side
 │   │   ├── ThemeProvider.jsx            # Estado de tema dark/light e persistência localStorage
 │   │   └── LanguageProvider.jsx         # Estado de idioma, sincronização de document.title e persistência localStorage
-│   └── __tests__/                       # 9 suítes Vitest + React Testing Library (46 testes)
+│   └── __tests__/                       # 9 suítes Vitest + React Testing Library (56 testes)
 ├── eslint.config.mjs                    # Configuração ESLint Flat Compat (next/core-web-vitals)
 ├── next.config.mjs                      # Configuração Next.js (reactStrictMode, images.unoptimized)
 ├── tailwind.config.mjs                  # Mapeamento de tokens semânticos de design

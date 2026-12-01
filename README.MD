@@ -10,7 +10,7 @@ Lista:
 
 O código contido neste repositório corresponde ao **Portfólio de Pedro Fonseca — Desenvolvedor Back-end, DBA / DBRE Multicloud e Engenharia DevOps & AI-First** (`v2.0.0`), localizado em `script/`.
 
-A aplicação foi reconstruída sobre **Next.js 15 (App Router)**, **React 19**, **JavaScript** e **Tailwind CSS**, utilizando tokens semânticos de design próprios em Dark/Light Mode (Google Stitch MCP `projects/10916442710989272651`), preservando os 29 ativos reais do portfólio, com suporte a **tema escuro/claro**, **três idiomas (`pt-BR`, `en`, `es`)** com sincronização automática de `document.title`, navegação flutuante com **scroll spy**, **stack técnica agrupada em 4 domínios (22 tecnologias)**, **vitrine 2x2 de 4 projetos em destaque** (`Easy Fin`, `Selo Fácil`, `Nievo-AI` e `Nievo-Sofia`) com arte esquemática `ProjectArtwork` e modal interativo acessível, **linha do tempo profissional multi-cargo (`Dotz`, `Navya — Projeto Selo Fácil` e `O2B`) com formação, idiomas e certificações**, carrossel acessível de recomendações e **formulário de contato validado no navegador que abre diretamente o cliente de e-mail via `mailto:`**, em um site estático e totalmente client-side, sem API HTTP interna.
+A aplicação foi reconstruída sobre **Next.js 15 (App Router)**, **React 19**, **JavaScript** e **Tailwind CSS**, utilizando tokens semânticos de design próprios em Dark/Light Mode (Google Stitch MCP `projects/10916442710989272651`), preservando os 29 ativos reais do portfólio, com suporte a **tema escuro/claro**, **três idiomas (`pt-BR`, `en`, `es`)** com sincronização automática de `document.title`, navegação flutuante com **scroll spy**, **stack técnica agrupada em 4 domínios (22 tecnologias)**, **vitrine 2x2 de 4 projetos em destaque** (`Easy Fin`, `Selo Fácil`, `Nievo-AI` e `Nievo-Sofia`) com arte esquemática `ProjectArtwork` e modal interativo acessível, **linha do tempo profissional multi-cargo (`Dotz`, `Navya — Projeto Selo Fácil` e `O2B`) com formação, idiomas e certificações**, carrossel acessível de recomendações e **formulário de contato validado no navegador que abre uma tela de composição pré-preenchida do Gmail Web em nova aba, apoiado por fallbacks de `mailto:`, cópia da mensagem e cópia do e-mail em 1 clique**, em um site estático e totalmente client-side, sem API HTTP interna.
 
 ---
 
@@ -31,7 +31,7 @@ Principais frameworks e runtime:
 Principais bibliotecas e ferramentas de qualidade:
 
 * `lucide-react` (ícones vetoriais)
-* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (suíte com 9 arquivos e 46 testes automatizados)
+* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (suíte com 9 arquivos e 56 testes automatizados)
 * `eslint` + `eslint-config-next` (`next/core-web-vitals`)
 * `postcss` + `autoprefixer`
 
@@ -75,9 +75,9 @@ Principais auxiliares:
 O portfólio é um site **estático e totalmente client-side**, sem nenhuma API HTTP interna. O formulário da seção de contato (`script/src/components/sections/ContactSection.jsx`) funciona assim:
 
 * **Validação síncrona no navegador** (`script/src/lib/contactValidation.js`): `sanitizeText` limpa os campos e `validateContactPayload` aplica os limites de `CONTACT_LIMITS`, acumulando erros por campo com os códigos `1002 MISSING_REQUIRED_FIELDS`, `1003 INVALID_SUBJECT_LENGTH`, `1004 INVALID_NAME_LENGTH`, `1005 INVALID_MESSAGE_LENGTH` e `1006 INVALID_EMAIL_FORMAT`, com mensagens em `pt-BR`, `en` e `es`
-* **Abertura direta via `window.location.href`**: com os dados válidos, `buildContactMailtoUrl` monta o link `mailto:` com prefixo de assunto localizado e `openMailtoUrl` atribui `targetWindow.location.href` diretamente dentro do gesto de envio (validando esquema `mailto:`, destino não vazio, ausência de `\r`/`\n` e disponibilidade de `targetWindow.location`)
-* **Tratamento de falhas e proteção contra duplo envio**: o disparo de `onOpenMailto` roda dentro de `try/catch`. Se falhar ou retornar `false`, o formulário **preserva os dados digitados**, mantém o botão habilitado para nova tentativa e exibe um alerta acessível (`role="alert"`) com link `mailto:` clicável de reserva. Em caso de sucesso, limpa o formulário, exibe o aviso acessível (`role="status"`) com o mesmo link de reserva e aplica um cooldown de `2000ms` (`MAILTO_COOLDOWN_MS`, com `aria-busy="true"` e limpeza automática no `unmount`) para evitar submissões duplicadas
-* **Contato direto e limitação conhecida**: o endereço `pedrovotf@gmail.com` permanece sempre visível abaixo do botão; se o visitante não tiver um cliente de e-mail padrão configurado no sistema ou navegador, a abertura automática pode não ter efeito e o visitante pode usar o link clicável de reserva ou escrever diretamente para o endereço exibido
+* **Abertura pré-preenchida no Gmail Web em nova aba**: com os dados válidos, `buildContactGmailComposeUrl` gera a URL single-encoded (`https://mail.google.com/mail/?view=cm&fs=1&to=...&su=...&body=...`) com prefixo de assunto localizado, e `openGmailComposeUrl` executa `window.open(gmailUrl, '_blank')` dentro do gesto de envio (validando prefixo, query não vazia, ausência de `\r`/`\n`, detectando bloqueio real de pop-up sem passar `'noopener'` na feature string e neutralizando reverse tabnabbing via `openedWindow.opener = null`)
+* **Fallbacks de envio, cópia e proteção contra duplo envio**: `buildContactMailtoUrl` e `buildContactCopyText` preparam o link `mailto:` e o texto pronto para colar (`copyTextToClipboard` usa `navigator.clipboard.writeText` com fallback para `<textarea readonly>` + `document.execCommand('copy')` e limpeza no `finally`). Se o pop-up for bloqueado ou `onOpenGmail` retornar `false`/lançar exceção, o formulário **preserva os dados digitados**, mantém o botão habilitado e exibe alerta acessível (`role="alert"`) com 3 ações: **Abrir no Gmail** (`target="_blank" rel="noopener noreferrer"`), **Abrir cliente de e-mail** (`mailto:`) e **Copiar mensagem**. Em sucesso, limpa o formulário, ativa o cooldown de `2000ms` (`CONTACT_SUBMIT_COOLDOWN_MS`, com `aria-busy="true"` e `Loader2`) e exibe aviso `role="status"` com as mesmas 3 ações
+* **Contato direto em 1 clique e limpeza de timers**: a barra direta abaixo do botão mantém sempre visível o link `mailto:pedrovotf@gmail.com` ao lado do botão **Copiar e-mail** em 1 clique (confirmação visual de `2500ms` via `COPY_FEEDBACK_DURATION_MS` ou aviso `copyError`), com limpeza de todos os 3 timers e da guarda de montagem (`isMountedRef`) no `unmount`
 
 ---
 
@@ -118,7 +118,7 @@ A arquitetura detalhada e os diagramas Mermaid estão versionados em `Documentat
 * [Índice da Documentação](Documentation/config/docs/index.md) (configuração MkDocs em [mkdocs.yml](Documentation/config/mkdocs.yml))
 * [Arquitetura de Módulos e Componentes (`classDiagram`)](Documentation/config/docs/backend/domain/portfolio-architecture.md)
 * [Casos de Uso do Portfólio (`flowchart LR`)](Documentation/config/docs/business-rules/portfolio-use-cases.md)
-* [Validação Client-Side e Abertura do `mailto:` (`flowchart TD`)](Documentation/config/docs/business-rules/contact-policy-decision-flow.md)
+* [Validação Client-Side, Gmail Web e Fallbacks (Contato) (`flowchart TD`)](Documentation/config/docs/business-rules/contact-policy-decision-flow.md)
 
 ## Documentação oficial
 
@@ -146,7 +146,7 @@ This project has an official partnership with:
 
 The code in this repository is the **Portfolio of Pedro Fonseca — Backend Developer, Multicloud DBA / DBRE & DevOps / AI-First Engineer** (`v2.0.0`), located inside `script/`.
 
-The application has been rebuilt using **Next.js 15 (App Router)**, **React 19**, **JavaScript**, and **Tailwind CSS**, using a custom dark/light design system built on semantic Tailwind CSS tokens (Google Stitch MCP `projects/10916442710989272651`), preserving all 29 original static assets, with **dark/light theme persistence**, **trilingual localization (`pt-BR`, `en`, `es`)** with automatic `document.title` sync, a floating glassmorphic **scroll-spy navbar**, a **4-domain grouped technical stack (22 technologies)**, a **2x2 showcase of 4 featured projects** (`Easy Fin`, `Selo Fácil`, `Nievo-AI`, and `Nievo-Sofia`) with bespoke `ProjectArtwork` schematics and an accessible detail modal, a **reverse-chronological multi-role career timeline (`Dotz`, `Navya — Projeto Selo Fácil`, and `O2B`) with education, languages, and certifications**, an accessible recommendations carousel, and a **browser-validated contact form that opens the visitor's email client directly via `mailto:`**, all in a static, fully client-side site with no internal HTTP API.
+The application has been rebuilt using **Next.js 15 (App Router)**, **React 19**, **JavaScript**, and **Tailwind CSS**, using a custom dark/light design system built on semantic Tailwind CSS tokens (Google Stitch MCP `projects/10916442710989272651`), preserving all 29 original static assets, with **dark/light theme persistence**, **trilingual localization (`pt-BR`, `en`, `es`)** with automatic `document.title` sync, a floating glassmorphic **scroll-spy navbar**, a **4-domain grouped technical stack (22 technologies)**, a **2x2 showcase of 4 featured projects** (`Easy Fin`, `Selo Fácil`, `Nievo-AI`, and `Nievo-Sofia`) with bespoke `ProjectArtwork` schematics and an accessible detail modal, a **reverse-chronological multi-role career timeline (`Dotz`, `Navya — Projeto Selo Fácil`, and `O2B`) with education, languages, and certifications**, an accessible recommendations carousel, and a **browser-validated contact form that opens a pre-filled Gmail Web compose screen in a new tab backed by `mailto:`, copy-message, and 1-click copy-email fallbacks**, all in a static, fully client-side site with no internal HTTP API.
 
 ## Technologies
 
@@ -165,7 +165,7 @@ Main frameworks and runtime:
 Key libraries and quality tooling:
 
 * `lucide-react` (vector iconography)
-* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (9 test suites / 46 automated tests)
+* `vitest` + `@testing-library/react` + `@testing-library/user-event` + `@testing-library/jest-dom` + `jsdom` (9 test suites / 56 automated tests)
 * `eslint` + `eslint-config-next` (`next/core-web-vitals`)
 * `postcss` + `autoprefixer`
 
@@ -207,9 +207,9 @@ Development tools:
 The portfolio is a **static, fully client-side** site with no internal HTTP API. The contact section form (`script/src/components/sections/ContactSection.jsx`) works as follows:
 
 * **Synchronous in-browser validation** (`script/src/lib/contactValidation.js`): `sanitizeText` cleans each field and `validateContactPayload` enforces `CONTACT_LIMITS`, collecting per-field errors with codes `1002 MISSING_REQUIRED_FIELDS`, `1003 INVALID_SUBJECT_LENGTH`, `1004 INVALID_NAME_LENGTH`, `1005 INVALID_MESSAGE_LENGTH`, and `1006 INVALID_EMAIL_FORMAT`, with messages in `pt-BR`, `en`, and `es`
-* **Direct `window.location.href` handoff**: once the input is valid, `buildContactMailtoUrl` builds a `mailto:` link with a localized subject prefix and `openMailtoUrl` assigns `targetWindow.location.href` directly inside the submit gesture (guarding against empty targets, `\r`/`\n` injection, and unavailable `targetWindow.location`)
-* **Launch-error resilience & double-submit cooldown**: `onOpenMailto` runs inside `try/catch`; if it throws or returns `false`, the form **preserves all entered inputs**, keeps the submit button enabled for retry, and shows an accessible alert (`role="alert"`) with a clickable `mailto:` fallback link. On success, it clears the fields, shows a `role="status"` notice with the fallback link, and applies a `2000ms` cooldown (`MAILTO_COOLDOWN_MS`, with `aria-busy="true"` and unmount cleanup) to prevent accidental duplicate submissions
-* **Direct contact & known limitation**: the `pedrovotf@gmail.com` address always remains visible below the button; if the visitor has no default email client configured in the OS or browser, automatic opening may have no effect and the fallback link or displayed address can be used directly
+* **Pre-filled Gmail Web compose in a new tab**: once the input is valid, `buildContactGmailComposeUrl` builds a single-encoded URL (`https://mail.google.com/mail/?view=cm&fs=1&to=...&su=...&body=...`) with a localized subject prefix, and `openGmailComposeUrl` invokes `window.open(gmailUrl, '_blank')` inside the submit gesture (guarding prefix, non-empty query, and `\r`/`\n` injection, detecting real popup blocking by omitting `'noopener'` from the feature string, and neutralizing reverse tabnabbing via `openedWindow.opener = null`)
+* **Fallback actions, clipboard copy & double-submit cooldown**: `buildContactMailtoUrl` and `buildContactCopyText` prepare the `mailto:` fallback and ready-to-paste text (`copyTextToClipboard` tries `navigator.clipboard.writeText` first and falls back to an off-screen `<textarea readonly>` + `document.execCommand('copy')` with `finally` cleanup). If a popup blocker intervenes or `onOpenGmail` returns `false`/throws, the form **preserves all entered inputs**, keeps the submit button enabled, and shows an accessible alert (`role="alert"`) with 3 actions: **Open in Gmail** (`target="_blank" rel="noopener noreferrer"`), **Open email client** (`mailto:`), and **Copy message**. On success, it clears the fields, applies a `2000ms` cooldown (`CONTACT_SUBMIT_COOLDOWN_MS`, with `aria-busy="true"` and `Loader2`), and shows a `role="status"` notice with the same 3 actions
+* **1-click direct contact & unmount cleanup**: the always-visible direct bar keeps the `mailto:pedrovotf@gmail.com` link alongside a 1-click **Copy email** button (`2500ms` confirmation via `COPY_FEEDBACK_DURATION_MS` or `copyError` notice), clearing all 3 timers and the mount guard (`isMountedRef`) on unmount
 
 ## How to Run, Test & Build
 
@@ -246,7 +246,7 @@ Full architecture docs and Mermaid diagrams are available under `Documentation/c
 * [Documentation Home](Documentation/config/docs/index.md) (MkDocs configuration at [mkdocs.yml](Documentation/config/mkdocs.yml))
 * [Module & Component Architecture (`classDiagram`)](Documentation/config/docs/backend/domain/portfolio-architecture.md)
 * [Portfolio Use Cases (`flowchart LR`)](Documentation/config/docs/business-rules/portfolio-use-cases.md)
-* [Client-Side Contact Validation & `mailto:` Flow (`flowchart TD`)](Documentation/config/docs/business-rules/contact-policy-decision-flow.md)
+* [Client-Side Contact Validation, Gmail Web & Fallbacks (`flowchart TD`)](Documentation/config/docs/business-rules/contact-policy-decision-flow.md)
 
 ## Official Documentation
 

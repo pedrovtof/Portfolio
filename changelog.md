@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ### Changelog
 
+2026-12-01 - [NEW] - Switch contact form to Gmail Web compose with mailto and clipboard copy fallbacks
+
+Detalhes:
+
+- Add Gmail Web compose URL builder (buildContactGmailComposeUrl), popup-safe opener (openGmailComposeUrl), message formatter (formatContactMessageParts), clipboard payload builder (buildContactCopyText), and Clipboard API + textarea fallback helper (copyTextToClipboard) in script/src/lib/contactValidation.js - pedrovotf - 2026-12-01 - N/A - PENDING
+- Update ContactSection.jsx to launch Gmail Web compose synchronously on submit with CONTACT_SUBMIT_COOLDOWN_MS (2000ms), add banner fallback actions (Open in Gmail, Open email client, Copy message) plus 1-click Copy email button with COPY_FEEDBACK_DURATION_MS (2500ms) and unmount timer/mount-ref cleanup - pedrovotf - 2026-12-01 - N/A - PENDING
+- Add localized contact action and feedback translations across pt-BR, en, and es in script/src/data/translations.js and expand Vitest coverage (9 suites, 56 passing tests) in contactValidation.test.js, ContactSection.test.jsx, and translations.test.js - pedrovotf - 2026-12-01 - N/A - PENDING
+- Synchronize MkDocs architecture, use-case, decision-flow diagrams, navigation, and README.MD (PT-BR and EN) with the Gmail Web compose flow, fallback actions, and updated test counts - pedrovotf - 2026-12-01 - N/A - PENDING
+
 2026-12-01 - [FIX] - Fix client-side mailto launch, error handling, and submission cooldown in contact form
 
 Detalhes:
