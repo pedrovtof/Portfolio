@@ -146,7 +146,7 @@ export function ContactSection() {
                   placeholder={t.contact.fields.subjectPlaceholder}
                   aria-invalid={Boolean(fieldErrors.subject)}
                   aria-describedby={fieldErrors.subject ? 'assunto-error' : undefined}
-                  className="obsidian-input"
+                  className="form-input"
                 />
                 {fieldErrors.subject ? (
                   <p id="assunto-error" className="font-mono text-label-sm text-error">
@@ -172,7 +172,7 @@ export function ContactSection() {
                   placeholder={t.contact.fields.namePlaceholder}
                   aria-invalid={Boolean(fieldErrors.name)}
                   aria-describedby={fieldErrors.name ? 'nome-error' : undefined}
-                  className="obsidian-input"
+                  className="form-input"
                 />
                 {fieldErrors.name ? (
                   <p id="nome-error" className="font-mono text-label-sm text-error">
@@ -198,7 +198,7 @@ export function ContactSection() {
                 placeholder={t.contact.fields.emailPlaceholder}
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={fieldErrors.email ? 'email-error' : undefined}
-                className="obsidian-input"
+                className="form-input"
               />
               {fieldErrors.email ? (
                 <p id="email-error" className="font-mono text-label-sm text-error">
@@ -224,7 +224,7 @@ export function ContactSection() {
                 placeholder={t.contact.fields.messagePlaceholder}
                 aria-invalid={Boolean(fieldErrors.message)}
                 aria-describedby={fieldErrors.message ? 'mensagem-error' : undefined}
-                className="obsidian-input resize-none"
+                className="form-input resize-none"
               />
               {fieldErrors.message ? (
                 <p id="mensagem-error" className="font-mono text-label-sm text-error">
@@ -273,7 +273,7 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="obsidian-btn-primary px-8 py-3.5 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="btn-primary px-8 py-3.5 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {submitting ? t.contact.submittingButton : t.contact.submitButton}
                 <Send className="w-4 h-4" aria-hidden="true" />
@@ -294,7 +294,7 @@ export function ContactSection() {
 
         {/* Right GCP event editorial photo */}
         <div className="lg:col-span-5">
-          <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-surface-container-high border border-hairline shadow-obsidian-card">
+          <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-surface-container-high border border-hairline shadow-surface-card">
             <Image
               src={PORTFOLIO_PHOTOS.contact}
               alt={t.contact.photoAlt}

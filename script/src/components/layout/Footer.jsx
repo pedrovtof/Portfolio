@@ -3,8 +3,8 @@
 import { useLanguage } from '@/providers/LanguageProvider';
 
 /**
- * Minimal Obsidian Studio footer presenting copyright ownership
- * and concise studio signature.
+ * Minimal portfolio footer presenting copyright ownership
+ * and concise engineering discipline signature.
  *
  * @returns {JSX.Element} Page footer band.
  */

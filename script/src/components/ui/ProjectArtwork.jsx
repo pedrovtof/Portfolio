@@ -1,5 +1,5 @@
 /**
- * Bespoke Obsidian Studio architectural vector and schematic artwork shared
+ * Bespoke architectural vector and schematic artwork shared
  * between project cards (compact variant) and the project detail modal when
  * no static screenshot asset is provided (large variant).
  *

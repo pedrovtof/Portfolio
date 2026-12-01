@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Obsidian Studio — Dark Mode (Default) */
+/* Portfolio Design System — Dark Mode (Default) */
 :root,
 .dark {
   --color-canvas: 10 13 18;
@@ -26,7 +26,7 @@
   --shadow-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* Obsidian Studio — Light Mode Harmonic Palette */
+/* Portfolio Design System — Light Mode Harmonic Palette */
 .light {
   --color-canvas: 248 250 252;
   --color-surface: 248 250 252;
@@ -68,23 +68,23 @@
 }
 
 @layer components {
-  .obsidian-card {
-    @apply bg-surface-container/80 backdrop-blur-md border border-hairline rounded-xl shadow-obsidian-card;
+  .surface-card {
+    @apply bg-surface-container/80 backdrop-blur-md border border-hairline rounded-xl shadow-surface-card;
   }
 
-  .obsidian-pill {
-    @apply bg-surface-container/80 backdrop-blur-xl border border-hairline rounded-full shadow-obsidian-pill;
+  .nav-pill {
+    @apply bg-surface-container/80 backdrop-blur-xl border border-hairline rounded-full shadow-nav-pill;
   }
 
-  .obsidian-input {
+  .form-input {
     @apply w-full px-4 py-3 rounded-lg bg-surface-container-lowest border border-hairline text-on-surface placeholder:text-on-surface-variant/60 font-sans text-body-md transition-all focus:outline-none focus:border-primary-container focus:ring-[3px] focus:ring-primary-container/20;
   }
 
-  .obsidian-btn-primary {
+  .btn-primary {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary-container text-on-primary-container font-sans text-body-sm font-semibold transition-all hover:brightness-110 hover:shadow-cyan-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
   }
 
-  .obsidian-btn-secondary {
+  .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-surface-container/80 border border-hairline text-on-surface font-sans text-body-sm font-medium transition-all hover:border-primary-container/50 hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
   }
 }

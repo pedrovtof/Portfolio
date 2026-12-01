@@ -5,7 +5,7 @@ import { AppProviders } from '@/providers/AppProviders';
 import HomePage from '@/app/page';
 
 describe('HomePage integration', () => {
-  it('renders every Obsidian Studio portfolio section with Pedro Fonseca updated real content', () => {
+  it('renders every portfolio section with Pedro Fonseca updated real content', () => {
     render(
       <AppProviders>
         <HomePage />
@@ -98,9 +98,8 @@ describe('HomePage integration', () => {
     expect(screen.getByText('Victor Machado')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Contato' })).toBeInTheDocument();
     expect(screen.getByText('©pedrovotf')).toBeInTheDocument();
-    expect(
-      screen.getByText('Obsidian Studio • Backend, Cloud & Data Engineering')
-    ).toBeInTheDocument();
+    expect(screen.getByText('Engenharia Backend, Cloud & Dados')).toBeInTheDocument();
+    expect(screen.queryByText(/obsidian studio/i)).not.toBeInTheDocument();
   });
 
   it('translates the entire page when switching language to English and Spanish', async () => {
@@ -129,6 +128,8 @@ describe('HomePage integration', () => {
     expect(screen.getByRole('heading', { name: 'Recommendations' })).toBeInTheDocument();
     expect(screen.getByText('Data Analyst • Dotz')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Contact' })).toBeInTheDocument();
+    expect(screen.getByText('Backend, Cloud & Data Engineering')).toBeInTheDocument();
+    expect(screen.queryByText(/obsidian studio/i)).not.toBeInTheDocument();
     expect(document.title).toBe('Pedro Fonseca — Backend Developer & Cloud DBA / DBRE');
 
     // Switch to Spanish
@@ -147,6 +148,8 @@ describe('HomePage integration', () => {
     expect(screen.getByText('Finalizado')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Recomendaciones' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Contacto' })).toBeInTheDocument();
+    expect(screen.getByText('Ingeniería Backend, Cloud y Datos')).toBeInTheDocument();
+    expect(screen.queryByText(/obsidian studio/i)).not.toBeInTheDocument();
     expect(document.title).toBe('Pedro Fonseca — Desarrollador Backend y DBA / DBRE Cloud');
   });
 

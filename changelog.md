@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ### Changelog
 
+2026-11-30 - [REFACTOR] - Standardize semantic CSS utility tokens and clean footer tagline across locales
+
+Detalhes:
+
+- Rename custom CSS utility classes and Tailwind shadow tokens to semantic names (surface-card, nav-pill, form-input, btn-primary, btn-secondary, shadow-surface-card, shadow-nav-pill) across globals.css, tailwind.config.mjs, and UI components - pedrovotf - 2026-11-30 - N/A - PENDING
+- Simplify localized footer tagline across pt-BR, en, and es in translations.js and clean component JSDoc/comments - pedrovotf - 2026-11-30 - N/A - PENDING
+- Add regression assertions in PortfolioPage.test.jsx verifying clean localized footer rendering across all supported languages (11 suites, 40 passing tests) - pedrovotf - 2026-11-30 - N/A - PENDING
+
 2026-11-30 - [DOC] - Synchronize MkDocs architecture, use cases, and README with 2026 portfolio profile
 
 Detalhes:

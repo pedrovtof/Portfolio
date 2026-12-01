@@ -6,7 +6,7 @@ import { Code2, ExternalLink, Lock, X } from 'lucide-react';
 import { ProjectArtwork } from '@/components/ui/ProjectArtwork';
 
 /**
- * Returns the Obsidian Studio status badge class palette for a project status type.
+ * Returns the status badge class palette for a project status type.
  *
  * @param {'active' | 'production' | 'inProgress'} statusType - Project lifecycle status key.
  * @returns {string} Tailwind utility classes for status badge styling.
@@ -60,7 +60,7 @@ function ProjectTechChip({ tech }) {
 
 /**
  * Accessible detail modal for portfolio projects displaying the full project
- * description, preview screenshot or bespoke Obsidian Studio architectural artwork,
+ * description, preview screenshot or bespoke architectural artwork,
  * technology stack badges (icon or monospace fallback), and external/privacy actions.
  * Supports closing via Escape key, close button, or backdrop click.
  *
@@ -108,7 +108,7 @@ export function ProjectModal({ project, labels, onClose }) {
       onClick={onClose}
     >
       <div
-        className="obsidian-card relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface-container p-6 sm:p-8 flex flex-col gap-6"
+        className="surface-card relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface-container p-6 sm:p-8 flex flex-col gap-6"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -173,7 +173,7 @@ export function ProjectModal({ project, labels, onClose }) {
               href={project.linkCode}
               target="_blank"
               rel="noopener noreferrer"
-              className="obsidian-btn-secondary"
+              className="btn-secondary"
             >
               <Code2 className="w-4 h-4" aria-hidden="true" />
               {labels.codeButton}
@@ -190,7 +190,7 @@ export function ProjectModal({ project, labels, onClose }) {
               href={project.linkDemo}
               target="_blank"
               rel="noopener noreferrer"
-              className="obsidian-btn-primary"
+              className="btn-primary"
             >
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
               {externalActionLabel}

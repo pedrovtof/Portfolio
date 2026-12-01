@@ -26,8 +26,8 @@ function applyThemeClass(theme) {
 }
 
 /**
- * Manages the Obsidian Studio dark/light color theme with localStorage persistence.
- * Defaults to dark mode to match the primary Obsidian Studio design specification.
+ * Manages the portfolio dark/light color theme with localStorage persistence.
+ * Defaults to dark mode to match the primary portfolio visual specification.
  *
  * @param {object} props - Component properties.
  * @param {React.ReactNode} props.children - Nested application tree.

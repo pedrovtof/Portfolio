@@ -23,7 +23,7 @@ function ExperienceCard({ brand, content }) {
   const fallbackLabel = brand.logo ? brand.name : brand.monogram;
 
   return (
-    <article className="obsidian-card p-6 sm:p-8 flex flex-col gap-6 transition-all duration-300 hover:border-primary-container/50 hover:bg-surface-container-high/50">
+    <article className="surface-card p-6 sm:p-8 flex flex-col gap-6 transition-all duration-300 hover:border-primary-container/50 hover:bg-surface-container-high/50">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-hairline/70">
         <div className="flex items-center gap-4">
           <div className="w-16 h-16 rounded-xl bg-surface-container-lowest border border-hairline flex items-center justify-center shrink-0 p-2.5 overflow-hidden">
@@ -173,7 +173,7 @@ export function ExperienceSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Academic degree & languages column */}
             <div className="lg:col-span-5 flex flex-col gap-6">
-              <article className="obsidian-card p-6 flex flex-col gap-4">
+              <article className="surface-card p-6 flex flex-col gap-4">
                 <div className="flex items-center justify-between gap-2">
                   <div className="inline-flex items-center gap-2 font-mono text-label-sm text-primary uppercase">
                     <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -197,7 +197,7 @@ export function ExperienceSection() {
                 </div>
               </article>
 
-              <article className="obsidian-card p-6 flex flex-col gap-4">
+              <article className="surface-card p-6 flex flex-col gap-4">
                 <div className="inline-flex items-center gap-2 font-mono text-label-sm text-primary uppercase">
                   <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{credentials.languagesHeading}</span>
@@ -222,7 +222,7 @@ export function ExperienceSection() {
             </div>
 
             {/* Technical certifications column */}
-            <article className="lg:col-span-7 obsidian-card p-6 flex flex-col gap-5">
+            <article className="lg:col-span-7 surface-card p-6 flex flex-col gap-5">
               <div className="flex items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2 font-mono text-label-sm text-primary uppercase">
                   <Award className="w-4 h-4 shrink-0" aria-hidden="true" />

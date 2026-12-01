@@ -9,7 +9,7 @@ import { useLanguage } from '@/providers/LanguageProvider';
 import { useActiveSection } from '@/hooks/useActiveSection';
 
 /**
- * Floating glassmorphic pill navigation bar implementing the Obsidian Studio
+ * Floating glassmorphic pill navigation bar implementing the portfolio
  * header specification. Includes desktop scroll-spy section links, responsive
  * mobile drawer, dark/light theme switcher, language dropdown (pt-BR/en/es),
  * and a profile avatar button to smoothly scroll back to the top.
@@ -60,7 +60,7 @@ export function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
       <div className="max-w-studio mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex flex-col items-center">
-        <div className="pointer-events-auto obsidian-pill flex items-center justify-between md:justify-center gap-2 px-3 sm:px-4 py-1.5 w-full md:w-auto">
+        <div className="pointer-events-auto nav-pill flex items-center justify-between md:justify-center gap-2 px-3 sm:px-4 py-1.5 w-full md:w-auto">
           {/* Mobile menu toggle */}
           <button
             type="button"
@@ -134,7 +134,7 @@ export function Navbar() {
                 <div
                   role="menu"
                   aria-label={t.nav.selectLanguageLabel}
-                  className="obsidian-card absolute right-0 mt-2 w-40 p-1.5 bg-surface-container flex flex-col gap-0.5 z-50"
+                  className="surface-card absolute right-0 mt-2 w-40 p-1.5 bg-surface-container flex flex-col gap-0.5 z-50"
                 >
                   {LOCALE_OPTIONS.map((option) => {
                     const selected = option.code === locale;
@@ -176,7 +176,7 @@ export function Navbar() {
           <nav
             id="mobile-navigation-drawer"
             aria-label="Navegação mobile"
-            className="pointer-events-auto md:hidden obsidian-card mt-2 w-full p-3 bg-surface-container/95 flex flex-col gap-1"
+            className="pointer-events-auto md:hidden surface-card mt-2 w-full p-3 bg-surface-container/95 flex flex-col gap-1"
           >
             {NAV_SECTION_IDS.map((sectionId) => {
               const isActive = activeSection === sectionId;

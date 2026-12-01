@@ -9,7 +9,7 @@ import { ProjectArtwork } from '@/components/ui/ProjectArtwork';
 import { ProjectModal } from '@/components/ui/ProjectModal';
 
 /**
- * Returns the Obsidian Studio status badge styling for each lifecycle status.
+ * Returns the status badge styling for each lifecycle status.
  *
  * @param {'active' | 'production' | 'inProgress'} statusType - Project lifecycle status key.
  * @returns {string} Tailwind classes for the status badge.
@@ -26,7 +26,7 @@ function getCardStatusClasses(statusType) {
 
 /**
  * Portfolio projects section ("03 // Portfólio") showcasing four featured
- * software engineering projects in a balanced 2x2 grid with Obsidian Studio
+ * software engineering projects in a balanced 2x2 grid with semantic
  * status badges, bespoke architectural artwork, repository or privacy actions,
  * and an interactive detail modal.
  *
@@ -71,7 +71,7 @@ export function ProjectsSection() {
             return (
               <article
                 key={project.id}
-                className="obsidian-card group overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-primary-container/50"
+                className="surface-card group overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-primary-container/50"
               >
                 {/* Clickable visual header opens detailed modal */}
                 <button

@@ -60,8 +60,8 @@ const config = {
         studio: '1200px',
       },
       boxShadow: {
-        'obsidian-card': 'var(--shadow-top-highlight), 0 8px 30px rgba(0, 0, 0, 0.14)',
-        'obsidian-pill': 'var(--shadow-top-highlight), 0 4px 24px rgba(0, 0, 0, 0.2)',
+        'surface-card': 'var(--shadow-top-highlight), 0 8px 30px rgba(0, 0, 0, 0.14)',
+        'nav-pill': 'var(--shadow-top-highlight), 0 4px 24px rgba(0, 0, 0, 0.2)',
         'cyan-glow': '0 0 20px rgba(56, 189, 248, 0.28)',
       },
     },

@@ -33,7 +33,7 @@ export const metadata = {
 };
 
 /**
- * Root Next.js App Router layout that loads the Obsidian Studio Google Fonts
+ * Root Next.js App Router layout that loads the portfolio Google Fonts
  * (Space Grotesk, Inter, JetBrains Mono), initializes default dark styling,
  * and mounts client-side theme and language providers.
  *

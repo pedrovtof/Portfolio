@@ -21,7 +21,7 @@ function TechCard({ tech, category }) {
   const showImage = Boolean(tech.iconPath) && !imgFailed;
 
   return (
-    <article className="obsidian-card group p-5 sm:p-6 flex items-start gap-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary-container/50 hover:bg-surface-container-high/80">
+    <article className="surface-card group p-5 sm:p-6 flex items-start gap-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary-container/50 hover:bg-surface-container-high/80">
       <div className="w-12 h-12 rounded-lg bg-surface-container-lowest border border-hairline flex items-center justify-center text-primary group-hover:scale-105 group-hover:border-primary-container/40 transition-all overflow-hidden shrink-0">
         {showImage ? (
           <Image

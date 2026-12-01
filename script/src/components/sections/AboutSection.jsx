@@ -23,7 +23,7 @@ export function AboutSection() {
       <div className="max-w-studio mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Editorial photo with bottom metadata overlay */}
         <div className="lg:col-span-5 relative">
-          <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-surface-container-high border border-hairline shadow-obsidian-card">
+          <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-surface-container-high border border-hairline shadow-surface-card">
             <Image
               src={PORTFOLIO_PHOTOS.about}
               alt={t.about.photoAlt}
@@ -75,7 +75,7 @@ export function AboutSection() {
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 title={social.label}
-                className="w-11 h-11 rounded-lg bg-surface-container border border-hairline flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:border-primary-container hover:text-on-primary-container transition-all shadow-obsidian-card"
+                className="w-11 h-11 rounded-lg bg-surface-container border border-hairline flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:border-primary-container hover:text-on-primary-container transition-all shadow-surface-card"
               >
                 <SocialIcon name={social.icon} className="w-5 h-5" />
               </a>

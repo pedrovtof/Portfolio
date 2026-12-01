@@ -98,7 +98,7 @@ export function TestimonialsSection({ items }) {
           }
         />
 
-        <div className="obsidian-card p-6 sm:p-8 lg:p-12 flex flex-col gap-8">
+        <div className="surface-card p-6 sm:p-8 lg:p-12 flex flex-col gap-8">
           <Quote className="w-9 h-9 text-primary" aria-hidden="true" />
 
           <blockquote

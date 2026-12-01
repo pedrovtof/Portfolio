@@ -10,7 +10,7 @@ import { ContactSection } from '@/components/sections/ContactSection';
 
 /**
  * Main portfolio landing page composing the floating navigation bar,
- * all six Obsidian Studio portfolio bands plus Hero, and the footer.
+ * all six portfolio sections plus Hero, and the footer.
  *
  * @returns {JSX.Element} Complete Pedro Fonseca portfolio page.
  */

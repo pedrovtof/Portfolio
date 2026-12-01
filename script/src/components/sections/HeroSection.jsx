@@ -8,7 +8,7 @@ import { useLanguage } from '@/providers/LanguageProvider';
 const ROLE_ICONS = [Code2, Database, Sparkles];
 
 /**
- * Hero banner section implementing the Obsidian Studio above-the-fold layout.
+ * Hero banner section implementing the portfolio above-the-fold layout.
  * Presents availability status, display typography, three engineering role chips,
  * primary/secondary CTAs, ambient cyan radial glows, and Pedro Fonseca's
  * workstation portrait framed with a floating multicloud engineering highlight.
@@ -36,7 +36,7 @@ export function HeroSection() {
       <div className="max-w-studio mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
         <div className="lg:col-span-7 flex flex-col items-start gap-6">
           {/* Live availability pill */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container/90 border border-hairline shadow-obsidian-card">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container/90 border border-hairline shadow-surface-card">
             <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse" />
             <span className="font-mono text-label-sm text-primary uppercase">
               {t.hero.availability}
@@ -60,7 +60,7 @@ export function HeroSection() {
               return (
                 <span
                   key={role}
-                  className="px-4 py-2 rounded-lg bg-surface-container/90 border border-hairline text-on-surface font-mono text-label-md flex items-center gap-2 shadow-obsidian-card"
+                  className="px-4 py-2 rounded-lg bg-surface-container/90 border border-hairline text-on-surface font-mono text-label-md flex items-center gap-2 shadow-surface-card"
                 >
                   <Icon className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
                   {role}
@@ -75,11 +75,11 @@ export function HeroSection() {
 
           {/* Primary & secondary CTAs */}
           <div className="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#projetos" className="obsidian-btn-primary">
+            <a href="#projetos" className="btn-primary">
               {t.hero.ctaProjects}
               <ArrowDown className="w-4 h-4" aria-hidden="true" />
             </a>
-            <a href="#contato" className="obsidian-btn-secondary">
+            <a href="#contato" className="btn-secondary">
               {t.hero.ctaContact}
             </a>
           </div>
@@ -91,7 +91,7 @@ export function HeroSection() {
             aria-hidden="true"
             className="absolute inset-0 bg-primary-container/15 rounded-full blur-3xl scale-90 pointer-events-none"
           />
-          <div className="relative w-full max-w-md aspect-[4/5] rounded-xl p-1.5 bg-gradient-to-br from-primary-container/40 via-hairline to-surface-container-lowest border border-hairline shadow-obsidian-card">
+          <div className="relative w-full max-w-md aspect-[4/5] rounded-xl p-1.5 bg-gradient-to-br from-primary-container/40 via-hairline to-surface-container-lowest border border-hairline shadow-surface-card">
             <div className="relative w-full h-full rounded-[10px] overflow-hidden bg-surface-container-lowest">
               <Image
                 src={PORTFOLIO_PHOTOS.hero}
@@ -104,7 +104,7 @@ export function HeroSection() {
             </div>
 
             {/* Floating Backend & Multicloud highlight badge */}
-            <div className="obsidian-card absolute -bottom-4 -left-2 sm:-left-4 bg-surface-container/95 px-4 py-3 flex items-center gap-3">
+            <div className="surface-card absolute -bottom-4 -left-2 sm:-left-4 bg-surface-container/95 px-4 py-3 flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary shrink-0">
                 <Cloud className="w-5 h-5" aria-hidden="true" />
               </div>

@@ -287,7 +287,7 @@ export const translations = {
     },
     footer: {
       copyright: '©pedrovotf',
-      tagline: 'Obsidian Studio • Backend, Cloud & Data Engineering',
+      tagline: 'Engenharia Backend, Cloud & Dados',
     },
   },
 
@@ -565,7 +565,7 @@ export const translations = {
     },
     footer: {
       copyright: '©pedrovotf',
-      tagline: 'Obsidian Studio • Backend, Cloud & Data Engineering',
+      tagline: 'Backend, Cloud & Data Engineering',
     },
   },
 
@@ -843,7 +843,7 @@ export const translations = {
     },
     footer: {
       copyright: '©pedrovotf',
-      tagline: 'Obsidian Studio • Ingeniería Backend, Cloud y Datos',
+      tagline: 'Ingeniería Backend, Cloud y Datos',
     },
   },
 };
